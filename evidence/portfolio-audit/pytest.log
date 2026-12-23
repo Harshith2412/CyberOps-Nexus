@@ -1,0 +1,61 @@
+python3 -m pytest -q -p no:warnings --junitxml=reports/test_results.xml --cov=backend --cov-report=json:reports/coverage_report.json --cov-report=term
+........................................................................ [ 15%]
+........................................................................ [ 31%]
+........................................................................ [ 47%]
+........................................................................ [ 63%]
+........................................................................ [ 79%]
+........................................................................ [ 94%]
+.......................                                                  [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                  Stmts   Miss  Cover
+---------------------------------------------------------
+backend/__init__.py                       0      0   100%
+backend/api/__init__.py                   0      0   100%
+backend/api/app.py                      560    216    61%
+backend/auth/__init__.py                  0      0   100%
+backend/auth/rbac.py                     43      1    98%
+backend/common/__init__.py                0      0   100%
+backend/common/util.py                   96     28    71%
+backend/context.py                       74      4    95%
+backend/correlation/__init__.py           0      0   100%
+backend/correlation/engine.py           121      1    99%
+backend/detection/__init__.py             0      0   100%
+backend/detection/dsl.py                109     16    85%
+backend/detection/engine.py             317     11    97%
+backend/detection/testing.py             63      1    98%
+backend/evidence/__init__.py              0      0   100%
+backend/evidence/service.py             107      5    95%
+backend/forensics/__init__.py             0      0   100%
+backend/forensics/analysis.py           111      6    95%
+backend/hunting/__init__.py               0      0   100%
+backend/hunting/engine.py                89      3    97%
+backend/incidents/__init__.py             0      0   100%
+backend/incidents/service.py            119      3    97%
+backend/ingestion/__init__.py             0      0   100%
+backend/ingestion/parsers.py            215     37    83%
+backend/ingestion/pipeline.py           129      6    95%
+backend/integrations/__init__.py          0      0   100%
+backend/integrations/registry.py         14      1    93%
+backend/intelligence/__init__.py          0      0   100%
+backend/intelligence/service.py         171     14    92%
+backend/migrations/__init__.py            0      0   100%
+backend/normalization/__init__.py         0      0   100%
+backend/normalization/schema.py          56      6    89%
+backend/platform.py                     180     18    90%
+backend/reporting/__init__.py             0      0   100%
+backend/reporting/reports.py             32      5    84%
+backend/response/__init__.py              0      0   100%
+backend/response/engine.py              311     19    94%
+backend/response/workflows.py           135     12    91%
+backend/risk/__init__.py                  0      0   100%
+backend/risk/engine.py                  102      1    99%
+backend/storage/__init__.py               0      0   100%
+backend/storage/db.py                    69     11    84%
+backend/vulnerabilities/__init__.py       0      0   100%
+backend/vulnerabilities/service.py      119      3    97%
+---------------------------------------------------------
+TOTAL                                  3342    428    87%
+Coverage JSON written to file reports/coverage_report.json
+455 passed in 34.19s

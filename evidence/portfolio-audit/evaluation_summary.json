@@ -1,0 +1,701 @@
+{
+  "run": "20261223T005626Z",
+  "profile": "simulation",
+  "verification_class": "SIMULATED",
+  "rules": 101,
+  "rule_test_cases": 202,
+  "rule_test_cases_passed": 202,
+  "variants": {
+    "dev": {
+      "sequence_level": {
+        "unit": "labelled sequence (scenario or hard-benign sequence); positive = >=1 alert attributed",
+        "TP": 42,
+        "FN": 0,
+        "FP": 18,
+        "TN": 32,
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.8235,
+        "fpr": 0.36
+      },
+      "expected_rule_level": {
+        "unit": "(scenario, expected rule) pair",
+        "pairs": 51,
+        "detected": 51,
+        "recall": 1.0
+      },
+      "alert_level": {
+        "unit": "alert",
+        "alerts": 81,
+        "tp_alerts": 68,
+        "fp_alerts": 13,
+        "precision": 0.8395,
+        "fp_by_rule": {
+          "NX-A-007": 2,
+          "NX-A-008": 4,
+          "NX-A-001": 1,
+          "NX-A-003": 1,
+          "NX-C-025": 4,
+          "NX-H-074": 1
+        },
+        "fp_by_source": {
+          "HB-ONCALL": 2,
+          "HB-TRAVEL": 4,
+          "HB-TYPO": 2,
+          "HB-SAAS": 4,
+          "HB-MONTHEND": 1
+        },
+        "severity_distribution": {
+          "low": 8,
+          "medium": 37,
+          "high": 28,
+          "critical": 8
+        }
+      },
+      "event_level": {
+        "unit": "benign normalized event",
+        "benign_events": 29417,
+        "benign_events_in_fp_alerts": 49,
+        "fpr": 0.001666
+      },
+      "correlation": {
+        "j_alerts": 6,
+        "j_alerts_single_scenario": 6,
+        "precision": 1.0,
+        "expected_j_detections": 3,
+        "expected_j_detected": 3,
+        "recall": 1.0
+      },
+      "incident_grouping": {
+        "scenarios_evaluated": 42,
+        "grouping_accuracy": 0.9524,
+        "groups_mixing_scenarios": 1,
+        "groups": 53,
+        "incident_candidates": 28,
+        "per_scenario": {
+          "SCN-01": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-02": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-03": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-04": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-05": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-06": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-07": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-08": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-09": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-10": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-11": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-12": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-13": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-14": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-15": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-16": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-17": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-18": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-19": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-20": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-21": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-22": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-23": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-24": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-25": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-26": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-27": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-28": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-29": {
+            "groups": 1,
+            "complete": true,
+            "pure": false
+          },
+          "SCN-30": {
+            "groups": 1,
+            "complete": true,
+            "pure": false
+          },
+          "SCN-31": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-32": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-33": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-34": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-35": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-36": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-37": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-38": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-39": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-40": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-41": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-42": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          }
+        }
+      },
+      "dedup": {
+        "alerts_created": 81,
+        "duplicate_merges": 441,
+        "dedup_rate": 0.8448,
+        "ingestion_duplicates_dropped": 322,
+        "late_rejected": 0
+      },
+      "mttd_sim": {
+        "unit": "seconds from scenario onset to first attributed alert (event-time watermark)",
+        "n": 42,
+        "median": 0.0,
+        "p95": 219.5,
+        "max": 810.0
+      },
+      "mttr_sim": {
+        "unit": "seconds, simulated clock; human steps modeled at 120s each",
+        "resolved": 3,
+        "values": [
+          1200.0,
+          1080.0,
+          1200.0
+        ],
+        "median": 1200.0,
+        "declared_but_unresolved": [
+          "INC-1E8CB26F6C"
+        ],
+        "never_declared": 24,
+        "note": "Only exercised incidents were declared; the remainder were auto-created and left in new_alert for analysts. Unresolved incidents are disclosed, not excluded silently."
+      },
+      "response": {
+        "jobs": 7,
+        "states": {
+          "succeeded": 5,
+          "rolled_back": 1,
+          "expired": 1
+        },
+        "executions": 6,
+        "success_rate": 0.8333,
+        "execution_ms_median": 1.733
+      },
+      "performance_wall": {
+        "stream_seconds": 2.991,
+        "throughput_events_per_sec": 9997.4,
+        "detection_latency_ms_median": 0.0158,
+        "detection_latency_ms_p95": 0.0806,
+        "detection_latency_ms_max": 13.844,
+        "correlation_seconds": 0.1427,
+        "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "note": "single-process Python, 1 vCPU sandbox; includes ingestion + detection"
+      }
+    },
+    "heldout": {
+      "sequence_level": {
+        "unit": "labelled sequence (scenario or hard-benign sequence); positive = >=1 alert attributed",
+        "TP": 41,
+        "FN": 1,
+        "FP": 19,
+        "TN": 31,
+        "precision": 0.6833,
+        "recall": 0.9762,
+        "f1": 0.8039,
+        "fpr": 0.38
+      },
+      "expected_rule_level": {
+        "unit": "(scenario, expected rule) pair",
+        "pairs": 51,
+        "detected": 50,
+        "recall": 0.9804
+      },
+      "alert_level": {
+        "unit": "alert",
+        "alerts": 86,
+        "tp_alerts": 69,
+        "fp_alerts": 17,
+        "precision": 0.8023,
+        "fp_by_rule": {
+          "NX-A-007": 4,
+          "NX-A-008": 5,
+          "NX-A-001": 1,
+          "NX-A-003": 1,
+          "NX-C-025": 5,
+          "NX-H-074": 1
+        },
+        "fp_by_source": {
+          "HB-ONCALL": 4,
+          "HB-TRAVEL": 5,
+          "HB-TYPO": 2,
+          "HB-SAAS": 5,
+          "HB-MONTHEND": 1
+        },
+        "severity_distribution": {
+          "low": 11,
+          "medium": 37,
+          "high": 30,
+          "critical": 8
+        }
+      },
+      "event_level": {
+        "unit": "benign normalized event",
+        "benign_events": 29211,
+        "benign_events_in_fp_alerts": 50,
+        "fpr": 0.001712
+      },
+      "correlation": {
+        "j_alerts": 8,
+        "j_alerts_single_scenario": 6,
+        "precision": 0.75,
+        "expected_j_detections": 3,
+        "expected_j_detected": 3,
+        "recall": 1.0
+      },
+      "incident_grouping": {
+        "scenarios_evaluated": 41,
+        "grouping_accuracy": 0.7073,
+        "groups_mixing_scenarios": 6,
+        "groups": 55,
+        "incident_candidates": 29,
+        "per_scenario": {
+          "SCN-01": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-02": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-03": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-04": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-05": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-06": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-07": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-08": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-09": {
+            "groups": 1,
+            "complete": true,
+            "pure": false
+          },
+          "SCN-10": {
+            "groups": 1,
+            "complete": true,
+            "pure": false
+          },
+          "SCN-11": {
+            "groups": 1,
+            "complete": true,
+            "pure": false
+          },
+          "SCN-12": {
+            "groups": 1,
+            "complete": true,
+            "pure": false
+          },
+          "SCN-13": {
+            "groups": 2,
+            "complete": false,
+            "pure": true
+          },
+          "SCN-14": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-15": {
+            "groups": 2,
+            "complete": false,
+            "pure": true
+          },
+          "SCN-16": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-17": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-18": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-19": {
+            "groups": 2,
+            "complete": false,
+            "pure": true
+          },
+          "SCN-20": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-21": {
+            "groups": 2,
+            "complete": false,
+            "pure": true
+          },
+          "SCN-22": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-23": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-24": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-25": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-26": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-27": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-28": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-29": {
+            "groups": 1,
+            "complete": true,
+            "pure": false
+          },
+          "SCN-30": {
+            "groups": 1,
+            "complete": true,
+            "pure": false
+          },
+          "SCN-31": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-32": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-33": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-35": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-36": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-37": {
+            "groups": 1,
+            "complete": true,
+            "pure": false
+          },
+          "SCN-38": {
+            "groups": 1,
+            "complete": true,
+            "pure": false
+          },
+          "SCN-39": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-40": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-41": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          },
+          "SCN-42": {
+            "groups": 1,
+            "complete": true,
+            "pure": true
+          }
+        }
+      },
+      "dedup": {
+        "alerts_created": 86,
+        "duplicate_merges": 454,
+        "dedup_rate": 0.8407,
+        "ingestion_duplicates_dropped": 895,
+        "late_rejected": 0
+      },
+      "mttd_sim": {
+        "unit": "seconds from scenario onset to first attributed alert (event-time watermark)",
+        "n": 41,
+        "median": 0.0,
+        "p95": 225.0,
+        "max": 1021.7
+      },
+      "mttr_sim": {
+        "unit": "seconds, simulated clock; human steps modeled at 120s each",
+        "resolved": 3,
+        "values": [
+          1200.0,
+          1080.0,
+          1200.0
+        ],
+        "median": 1200.0,
+        "declared_but_unresolved": [
+          "INC-88234F8BD3"
+        ],
+        "never_declared": 25,
+        "note": "Only exercised incidents were declared; the remainder were auto-created and left in new_alert for analysts. Unresolved incidents are disclosed, not excluded silently."
+      },
+      "response": {
+        "jobs": 7,
+        "states": {
+          "succeeded": 5,
+          "rolled_back": 1,
+          "expired": 1
+        },
+        "executions": 6,
+        "success_rate": 0.8333,
+        "execution_ms_median": 4.281499999999999
+      },
+      "performance_wall": {
+        "stream_seconds": 3.625,
+        "throughput_events_per_sec": 8193.6,
+        "detection_latency_ms_median": 0.0168,
+        "detection_latency_ms_p95": 0.08,
+        "detection_latency_ms_max": 138.243,
+        "correlation_seconds": 0.0117,
+        "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "note": "single-process Python, 1 vCPU sandbox; includes ingestion + detection"
+      }
+    }
+  },
+  "benchmark": {
+    "ingestion_only_events_per_sec": 13644.1,
+    "events": 29703,
+    "wall_seconds": 2.177
+  },
+  "hunts_executed": 30,
+  "investigations": 10,
+  "safety_checks": {
+    "dev": {
+      "total": 16,
+      "passed": 16
+    },
+    "heldout": {
+      "total": 16,
+      "passed": 16
+    }
+  },
+  "attack_techniques": 46,
+  "charts": [
+    "precision_recall.png",
+    "coverage_by_category_dev.png",
+    "alert_severity_dev.png",
+    "false_positives_dev.png",
+    "false_negatives_dev.png",
+    "coverage_by_category_heldout.png",
+    "alert_severity_heldout.png",
+    "false_positives_heldout.png",
+    "false_negatives_heldout.png",
+    "detection_latency.png",
+    "throughput.png",
+    "response_execution.png",
+    "incident_lifecycle.png",
+    "workflow_outcomes.png",
+    "integration_status.png",
+    "attack_coverage.png"
+  ]
+}

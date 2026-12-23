@@ -8,12 +8,21 @@ platform built and evaluated in a **deterministic simulation** of a fictional en
 > carries a verification class: `LIVE_LOCAL`, `LIVE_CLOUD`, `SIMULATED`, `CONTRACT_TESTED`, `NOT_RUN`, `BLOCKED`,
 > `FAILED`. Nothing in this build is `LIVE_CLOUD`.
 
+## Independent portfolio review
+
+The revised correlation engine limits incident episodes to 30 minutes, prevents unrelated
+multi-user linkage, and uses shared raw evidence to associate alerts. The audit reran 455
+tests (all passed); historical held-out synthetic grouping accuracy improved from 31.7%
+to 70.7%. Raw detection precision/false-positive limitations remain unchanged.
+See [portfolio audit and verification evidence](docs/PORTFOLIO_AUDIT.md). The results below
+are the original baseline.
+
 ## Quick start (Simulation profile)
 ```bash
 make bootstrap     # Python 3.11+; installs requirements.lock
 make demo          # 19-step end-to-end incident + failure/rollback path
 make serve         # API + dashboard at http://127.0.0.1:8080
-make test          # 452 tests with coverage
+make test          # 455 tests with coverage after audit
 make evaluate      # full evaluation → evaluation/results, evidence/runs, reports/charts
 ```
 

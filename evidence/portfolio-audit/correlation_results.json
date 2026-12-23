@@ -1,0 +1,455 @@
+{
+  "dev": {
+    "correlation": {
+      "j_alerts": 6,
+      "j_alerts_single_scenario": 6,
+      "precision": 1.0,
+      "expected_j_detections": 3,
+      "expected_j_detected": 3,
+      "recall": 1.0
+    },
+    "incident_grouping": {
+      "scenarios_evaluated": 42,
+      "grouping_accuracy": 0.9524,
+      "groups_mixing_scenarios": 1,
+      "groups": 53,
+      "incident_candidates": 28,
+      "per_scenario": {
+        "SCN-01": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-02": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-03": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-04": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-05": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-06": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-07": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-08": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-09": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-10": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-11": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-12": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-13": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-14": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-15": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-16": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-17": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-18": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-19": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-20": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-21": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-22": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-23": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-24": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-25": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-26": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-27": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-28": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-29": {
+          "groups": 1,
+          "complete": true,
+          "pure": false
+        },
+        "SCN-30": {
+          "groups": 1,
+          "complete": true,
+          "pure": false
+        },
+        "SCN-31": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-32": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-33": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-34": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-35": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-36": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-37": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-38": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-39": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-40": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-41": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-42": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        }
+      }
+    }
+  },
+  "heldout": {
+    "correlation": {
+      "j_alerts": 8,
+      "j_alerts_single_scenario": 6,
+      "precision": 0.75,
+      "expected_j_detections": 3,
+      "expected_j_detected": 3,
+      "recall": 1.0
+    },
+    "incident_grouping": {
+      "scenarios_evaluated": 41,
+      "grouping_accuracy": 0.7073,
+      "groups_mixing_scenarios": 6,
+      "groups": 55,
+      "incident_candidates": 29,
+      "per_scenario": {
+        "SCN-01": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-02": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-03": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-04": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-05": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-06": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-07": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-08": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-09": {
+          "groups": 1,
+          "complete": true,
+          "pure": false
+        },
+        "SCN-10": {
+          "groups": 1,
+          "complete": true,
+          "pure": false
+        },
+        "SCN-11": {
+          "groups": 1,
+          "complete": true,
+          "pure": false
+        },
+        "SCN-12": {
+          "groups": 1,
+          "complete": true,
+          "pure": false
+        },
+        "SCN-13": {
+          "groups": 2,
+          "complete": false,
+          "pure": true
+        },
+        "SCN-14": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-15": {
+          "groups": 2,
+          "complete": false,
+          "pure": true
+        },
+        "SCN-16": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-17": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-18": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-19": {
+          "groups": 2,
+          "complete": false,
+          "pure": true
+        },
+        "SCN-20": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-21": {
+          "groups": 2,
+          "complete": false,
+          "pure": true
+        },
+        "SCN-22": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-23": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-24": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-25": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-26": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-27": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-28": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-29": {
+          "groups": 1,
+          "complete": true,
+          "pure": false
+        },
+        "SCN-30": {
+          "groups": 1,
+          "complete": true,
+          "pure": false
+        },
+        "SCN-31": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-32": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-33": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-35": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-36": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-37": {
+          "groups": 1,
+          "complete": true,
+          "pure": false
+        },
+        "SCN-38": {
+          "groups": 1,
+          "complete": true,
+          "pure": false
+        },
+        "SCN-39": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-40": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-41": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        },
+        "SCN-42": {
+          "groups": 1,
+          "complete": true,
+          "pure": true
+        }
+      }
+    }
+  }
+}

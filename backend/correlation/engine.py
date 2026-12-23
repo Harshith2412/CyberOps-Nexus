@@ -1,8 +1,8 @@
 """Alert-to-incident correlation (grouping) engine.
 
 Alerts are linked when they share a *linking entity* and occur within `window` seconds of each other.
-Linking entities are chosen per rule category so infrastructure hubs (e.g. the domain controller that
-receives every logon) do not glue unrelated identity alerts together.
+Linking entities are selected per rule category. Multi-valued entities are not used as generic links,
+and the complete episode is bounded by the configured window rather than permitting unlimited transitive chaining.
 Group confidence = 1 - prod(1 - c_r) over DISTINCT rules (duplicates cannot inflate it), reduced when the
 group involves assets with degraded monitoring or telemetry-gap detections.
 """
@@ -20,7 +20,7 @@ TELEMETRY_GAP_RULES = {"NX-B-018", "NX-I-081", "NX-I-082", "NX-F-060"}
 
 @dataclass
 class CorrelationConfig:
-    window: int = 14400
+    window: int = 1800
     incident_min_severity: str = "high"
     incident_min_distinct_rules: int = 2
     telemetry_gap_penalty: float = 0.8
@@ -58,11 +58,12 @@ def linking_entities(alert: dict) -> list[str]:
     if cat == "F":
         fields += ["workload_id"]
     for f in fields:
-        for v in ents.get(f, [])[:3]:
-            keys.append(f"{f}={v}")
+        values = list(dict.fromkeys(ents.get(f, [])))
+        if len(values) == 1:
+            keys.append(f"{f}={values[0]}")
     gk = alert.get("group_key")
     if gk and gk != "*":
-        keys.append(f"gk:{alert['rule_id'].split('-')[1]}={gk}")
+        keys.append(f"gk:{alert['rule_id']}={gk}")
     return keys
 
 
@@ -75,15 +76,36 @@ class CorrelationEngine:
         alerts = sorted(alerts, key=lambda a: a["_first_ts"])
         uf = _UF()
         last: dict[str, tuple[str, float]] = {}
+        spans: dict[str, tuple[float, float]] = {}
+        source_owners: dict[str, str] = {}
+
+        def merge(aid: str, bid: str) -> None:
+            left, right = uf.find(aid), uf.find(bid)
+            if left == right:
+                return
+            lo = min(spans[left][0], spans[right][0])
+            hi = max(spans[left][1], spans[right][1])
+            if hi - lo > self.cfg.window:
+                return
+            uf.union(left, right)
+            spans[uf.find(left)] = (lo, hi)
+
         for a in alerts:
-            uf.find(a["alert_id"])
+            aid = a["alert_id"]
+            uf.find(aid)
+            spans[aid] = (a["_first_ts"], a["_last_ts"])
+            # Explicit shared raw evidence is stronger than a shared identity; still enforce the episode bound.
+            for source in a.get("source_event_ids", []):
+                if source in source_owners:
+                    merge(source_owners[source], aid)
+                source_owners[source] = aid
             for ent in linking_entities(a):
                 if ent.split("=", 1)[-1] in self.cfg.ignore_entities:
                     continue
                 prev = last.get(ent)
                 if prev and a["_first_ts"] - prev[1] <= self.cfg.window:
-                    uf.union(prev[0], a["alert_id"])
-                last[ent] = (a["alert_id"], max(a["_last_ts"], prev[1] if prev else 0))
+                    merge(prev[0], aid)
+                last[ent] = (aid, a["_last_ts"])
         groups: dict[str, list[dict]] = {}
         for a in alerts:
             groups.setdefault(uf.find(a["alert_id"]), []).append(a)

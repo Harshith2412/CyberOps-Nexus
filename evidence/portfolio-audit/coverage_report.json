@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "format": 3,
+    "version": "7.18.0",
+    "timestamp": "2026-12-23T00:56:24.774031",
+    "branch_coverage": false,
+    "show_contexts": false
+  },
+  "totals": {
+    "covered_lines": 2914,
+    "num_statements": 3342,
+    "percent_covered": 87.1932974266906,
+    "percent_covered_display": "87",
+    "missing_lines": 428,
+    "excluded_lines": 0,
+    "percent_statements_covered": 87.1932974266906,
+    "percent_statements_covered_display": "87"
+  }
+}

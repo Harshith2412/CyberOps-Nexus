@@ -1,0 +1,7 @@
+{"title": "CyberOps Nexus overview (NOT_RUN)", "schemaVersion": 39,
+ "panels": [
+  {"type": "stat", "title": "Events ingested", "targets": [{"expr": "nexus_events_ingested"}]},
+  {"type": "stat", "title": "Dead-lettered", "targets": [{"expr": "nexus_events_dead_lettered"}]},
+  {"type": "bargauge", "title": "Alerts by severity", "targets": [{"expr": "nexus_alerts_by_severity"}]},
+  {"type": "stat", "title": "Incidents", "targets": [{"expr": "nexus_incidents"}]},
+  {"type": "stat", "title": "API errors", "targets": [{"expr": "nexus_api_errors"}]}]}

@@ -1,0 +1,418 @@
+[
+  {
+    "incident_id": "INC-A44C08B82C",
+    "state": "post_incident_review",
+    "severity": "critical",
+    "rules": [
+      "NX-A-001",
+      "NX-A-002",
+      "NX-A-003",
+      "NX-A-005",
+      "NX-A-008",
+      "NX-E-041",
+      "NX-G-070",
+      "NX-H-072",
+      "NX-H-073",
+      "NX-J-091",
+      "NX-J-098"
+    ],
+    "disposition": "true_positive",
+    "confidence": 1.0,
+    "recommendations": [
+      {
+        "area": "identity",
+        "auto_apply": false,
+        "evidence_alerts": [
+          "alr-eb58cb0cf5c4b1a9",
+          "alr-e0cf6e8b0a49fbed",
+          "alr-5a8d4a2f32e543d8",
+          "alr-14b0f80497209550",
+          "alr-90e8f333649f858d"
+        ],
+        "id": "rec-b79731d5aad8b8e2",
+        "recommendation": "Enforce phishing-resistant MFA and smart lockout for affected identities; review sign-in policy.",
+        "rules": [
+          "NX-A-001",
+          "NX-A-002",
+          "NX-A-003",
+          "NX-A-005",
+          "NX-A-008"
+        ],
+        "status": "proposed"
+      },
+      {
+        "area": "cloud_infra",
+        "auto_apply": false,
+        "evidence_alerts": [
+          "alr-fb0b39876c351a72"
+        ],
+        "id": "rec-7d4db102e0ca63fb",
+        "recommendation": "Add preventive guardrails (SCP / public-access block / config rules) for the changed resources.",
+        "rules": [
+          "NX-E-041"
+        ],
+        "status": "proposed"
+      },
+      {
+        "area": "application",
+        "auto_apply": false,
+        "evidence_alerts": [
+          "alr-1688e16ddeda2dba"
+        ],
+        "id": "rec-a76cda6ff716cd08",
+        "recommendation": "Review API authorization checks and rate limits on the affected routes.",
+        "rules": [
+          "NX-G-070"
+        ],
+        "status": "proposed"
+      },
+      {
+        "area": "data",
+        "auto_apply": false,
+        "evidence_alerts": [
+          "alr-2bbe3224eff67450",
+          "alr-3778cfd9d7bdc9ec"
+        ],
+        "id": "rec-2eea6471eab7b3df",
+        "recommendation": "Review data-access entitlements and DLP coverage for the accessed datasets.",
+        "rules": [
+          "NX-H-072",
+          "NX-H-073"
+        ],
+        "status": "proposed"
+      },
+      {
+        "area": "correlation",
+        "auto_apply": false,
+        "evidence_alerts": [
+          "alr-9e304b84ef5a79d5",
+          "alr-1b721444ed022749"
+        ],
+        "id": "rec-ca8ba7435e2a43a0",
+        "recommendation": "Add the observed multi-stage pattern to tabletop exercises and verify playbook coverage.",
+        "rules": [
+          "NX-J-091",
+          "NX-J-098"
+        ],
+        "status": "proposed"
+      },
+      {
+        "area": "vulnerability",
+        "auto_apply": false,
+        "evidence_assets": [
+          "AST-817279"
+        ],
+        "id": "rec-73e93fe5e589088f",
+        "recommendation": "Prioritise patching of open high/critical findings on AST-817279.",
+        "status": "proposed"
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-C6065D2E50",
+    "state": "triage",
+    "severity": "high",
+    "rules": [
+      "NX-A-001",
+      "NX-A-003",
+      "NX-A-008"
+    ],
+    "disposition": null,
+    "confidence": 0.95,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-60513AC32B",
+    "state": "new_alert",
+    "severity": "high",
+    "rules": [
+      "NX-A-004"
+    ],
+    "disposition": null,
+    "confidence": 0.85,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-C8F1BA8716",
+    "state": "new_alert",
+    "severity": "critical",
+    "rules": [
+      "NX-A-005"
+    ],
+    "disposition": null,
+    "confidence": 0.8,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-CB017AD98C",
+    "state": "new_alert",
+    "severity": "high",
+    "rules": [
+      "NX-A-011",
+      "NX-E-042"
+    ],
+    "disposition": null,
+    "confidence": 0.94,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-566FE458A8",
+    "state": "new_alert",
+    "severity": "high",
+    "rules": [
+      "NX-B-011",
+      "NX-B-012"
+    ],
+    "disposition": null,
+    "confidence": 0.875,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-CB2DEA2BF2",
+    "state": "new_alert",
+    "severity": "high",
+    "rules": [
+      "NX-B-015",
+      "NX-B-020",
+      "NX-I-082"
+    ],
+    "disposition": null,
+    "confidence": 0.7608,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-59DD31B963",
+    "state": "new_alert",
+    "severity": "high",
+    "rules": [
+      "NX-B-014",
+      "NX-C-025",
+      "NX-C-027",
+      "NX-J-094"
+    ],
+    "disposition": null,
+    "confidence": 0.9675,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-6DD7557033",
+    "state": "new_alert",
+    "severity": "critical",
+    "rules": [
+      "NX-B-011",
+      "NX-B-017",
+      "NX-C-023",
+      "NX-C-025",
+      "NX-C-026",
+      "NX-C-028",
+      "NX-J-094",
+      "NX-J-096"
+    ],
+    "disposition": null,
+    "confidence": 0.9998,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-4445C864E9",
+    "state": "post_incident_review",
+    "severity": "critical",
+    "rules": [
+      "NX-B-011",
+      "NX-B-012",
+      "NX-E-044"
+    ],
+    "disposition": "true_positive",
+    "confidence": 0.9875,
+    "recommendations": [
+      {
+        "area": "endpoint",
+        "auto_apply": false,
+        "evidence_alerts": [
+          "alr-632a475214841821",
+          "alr-773eafe5222e3e0f"
+        ],
+        "id": "rec-6efb2072746c6666",
+        "recommendation": "Extend application allowlisting / attack-surface-reduction rules on affected hosts.",
+        "rules": [
+          "NX-B-011",
+          "NX-B-012"
+        ],
+        "status": "proposed"
+      },
+      {
+        "area": "cloud_infra",
+        "auto_apply": false,
+        "evidence_alerts": [
+          "alr-77d6c2310a3ec951"
+        ],
+        "id": "rec-6f0022b3f2c794e3",
+        "recommendation": "Add preventive guardrails (SCP / public-access block / config rules) for the changed resources.",
+        "rules": [
+          "NX-E-044"
+        ],
+        "status": "proposed"
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-0F5D88BE9C",
+    "state": "post_incident_review",
+    "severity": "high",
+    "rules": [
+      "NX-C-022",
+      "NX-C-028",
+      "NX-G-063"
+    ],
+    "disposition": "true_positive",
+    "confidence": 0.9595,
+    "recommendations": [
+      {
+        "area": "network",
+        "auto_apply": false,
+        "evidence_alerts": [
+          "alr-eef33dd25fc1f203",
+          "alr-fb398cad55a48885"
+        ],
+        "id": "rec-9ada67f22b0b605b",
+        "recommendation": "Tighten segmentation for the observed zone flows and add egress filtering for the destinations.",
+        "rules": [
+          "NX-C-022",
+          "NX-C-028"
+        ],
+        "status": "proposed"
+      },
+      {
+        "area": "application",
+        "auto_apply": false,
+        "evidence_alerts": [
+          "alr-2ee6abe9a202ad99"
+        ],
+        "id": "rec-db6f9c72ef8c8cdf",
+        "recommendation": "Review API authorization checks and rate limits on the affected routes.",
+        "rules": [
+          "NX-G-063"
+        ],
+        "status": "proposed"
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-07504DE9DD",
+    "state": "new_alert",
+    "severity": "high",
+    "rules": [
+      "NX-B-011",
+      "NX-B-020",
+      "NX-C-029",
+      "NX-J-095"
+    ],
+    "disposition": null,
+    "confidence": 0.976,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-DBD3A6D888",
+    "state": "new_alert",
+    "severity": "high",
+    "rules": [
+      "NX-C-028"
+    ],
+    "disposition": null,
+    "confidence": 0.7,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-924ABCE8F4",
+    "state": "new_alert",
+    "severity": "high",
+    "rules": [
+      "NX-D-032"
+    ],
+    "disposition": null,
+    "confidence": 0.7,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-88234F8BD3",
+    "state": "escalated",
+    "severity": "high",
+    "rules": [
+      "NX-D-035"
+    ],
+    "disposition": null,
+    "confidence": 0.8,
+    "recommendations": [
+      {
+        "area": "cloud_iam",
+        "auto_apply": false,
+        "evidence_alerts": [
+          "alr-9ae1442869d9c4b8",
+          "alr-0cbc9495d9e25d13"
+        ],
+        "id": "rec-d252ff64b286f2cd",
+        "recommendation": "Apply least-privilege review to affected principals; rotate or remove long-lived access keys.",
+        "rules": [
+          "NX-D-035"
+        ],
+        "status": "proposed"
+      },
+      {
+        "area": "runbook",
+        "auto_apply": false,
+        "evidence_jobs": [
+          "JOB-29bcc94784de4df2"
+        ],
+        "id": "rec-49837e078104b4d3",
+        "recommendation": "Update runbook for deactivate_access_key: verification failed (rolled_back).",
+        "status": "proposed"
+      }
+    ]
+  },
+  {
+    "incident_id": "INC-41E5EFC1C6",
+    "state": "new_alert",
+    "severity": "critical",
+    "rules": [
+      "NX-F-051",
+      "NX-F-052"
+    ],
+    "disposition": null,
+    "confidence": 0.95,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-8DEBC19C0C",
+    "state": "new_alert",
+    "severity": "high",
+    "rules": [
+      "NX-B-012",
+      "NX-F-055"
+    ],
+    "disposition": null,
+    "confidence": 0.925,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-3EC277FCE2",
+    "state": "new_alert",
+    "severity": "high",
+    "rules": [
+      "NX-F-058"
+    ],
+    "disposition": null,
+    "confidence": 0.7,
+    "recommendations": []
+  },
+  {
+    "incident_id": "INC-A8B73933FA",
+    "state": "new_alert",
+    "severity": "high",
+    "rules": [
+      "NX-A-001",
+      "NX-A-003"
+    ],
+    "disposition": null,
+    "confidence": 0.9,
+    "recommendations": []
+  }
+]

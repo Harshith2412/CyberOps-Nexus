@@ -1,0 +1,3105 @@
+{
+ "organization": "Northwind Meridian Corp (fictional)",
+ "assets": [
+  {
+   "asset_id": "AST-630566",
+   "hostname": "WS-ENG-01",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.11",
+   "business_owner": "alice.ng",
+   "department": "Engineering",
+   "criticality": "low",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "alice.ng"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-731096",
+   "hostname": "WS-SEC-02",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.12",
+   "business_owner": "chen.wei",
+   "department": "Security Operations",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "chen.wei"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-787875",
+   "hostname": "WS-FIN-03",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.13",
+   "business_owner": "emeka.obi",
+   "department": "Finance",
+   "criticality": "low",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "emeka.obi"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-567143",
+   "hostname": "WS-OPE-04",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.14",
+   "business_owner": "gita.rao",
+   "department": "Operations",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "gita.rao"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-503327",
+   "hostname": "WS-INF-05",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.15",
+   "business_owner": "ines.costa",
+   "department": "Information Technology",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ines.costa"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-530681",
+   "hostname": "WS-HUM-06",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.16",
+   "business_owner": "kofi.mensah",
+   "department": "Human Resources",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "kofi.mensah"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-251079",
+   "hostname": "WS-CUS-07",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.17",
+   "business_owner": "mateo.lopez",
+   "department": "Customer Support",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "mateo.lopez"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-629137",
+   "hostname": "WS-ENG-08",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.18",
+   "business_owner": "omar.farah",
+   "department": "Engineering",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "omar.farah"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-843001",
+   "hostname": "WS-SEC-09",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.19",
+   "business_owner": "quinn.hart",
+   "department": "Security Operations",
+   "criticality": "low",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "quinn.hart"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-378303",
+   "hostname": "WS-FIN-10",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.20",
+   "business_owner": "sven.lund",
+   "department": "Finance",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "sven.lund"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-421477",
+   "hostname": "WS-OPE-11",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.21",
+   "business_owner": "umar.ali",
+   "department": "Operations",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "umar.ali"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-408035",
+   "hostname": "WS-INF-12",
+   "asset_type": "workstation",
+   "operating_system": "windows 11",
+   "network_zone": "corp",
+   "ip_address": "10.10.0.22",
+   "business_owner": "wen.liu",
+   "department": "Information Technology",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "wen.liu"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": true,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-803920",
+   "hostname": "srv-app-01",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "server",
+   "ip_address": "10.20.0.11",
+   "business_owner": "adm.kofi",
+   "department": "Information Technology",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-136777",
+   "hostname": "srv-app-02",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "server",
+   "ip_address": "10.20.0.12",
+   "business_owner": "adm.kofi",
+   "department": "Information Technology",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-241525",
+   "hostname": "srv-db-01",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "server",
+   "ip_address": "10.20.0.13",
+   "business_owner": "adm.kofi",
+   "department": "Finance",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-908668",
+   "hostname": "srv-db-02",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "server",
+   "ip_address": "10.20.0.14",
+   "business_owner": "adm.kofi",
+   "department": "Finance",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-734613",
+   "hostname": "srv-file-01",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "server",
+   "ip_address": "10.20.0.15",
+   "business_owner": "adm.kofi",
+   "department": "Information Technology",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-974577",
+   "hostname": "srv-backup-01",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "server",
+   "ip_address": "10.20.0.16",
+   "business_owner": "adm.kofi",
+   "department": "Information Technology",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-117104",
+   "hostname": "srv-ldap-01",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "server",
+   "ip_address": "10.20.0.17",
+   "business_owner": "adm.kofi",
+   "department": "Information Technology",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-909919",
+   "hostname": "srv-log-01",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "server",
+   "ip_address": "10.20.0.18",
+   "business_owner": "adm.kofi",
+   "department": "Information Technology",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-817279",
+   "hostname": "srv-web-01",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "dmz",
+   "ip_address": "10.30.0.19",
+   "business_owner": "adm.kofi",
+   "department": "Information Technology",
+   "criticality": "high",
+   "exposure": "internet",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-594898",
+   "hostname": "srv-web-02",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "dmz",
+   "ip_address": "10.30.0.20",
+   "business_owner": "adm.kofi",
+   "department": "Information Technology",
+   "criticality": "high",
+   "exposure": "internet",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-892371",
+   "hostname": "jump-01",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "mgmt",
+   "ip_address": "10.40.0.21",
+   "business_owner": "adm.kofi",
+   "department": "Information Technology",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-585413",
+   "hostname": "srv-build-01",
+   "asset_type": "server",
+   "operating_system": "ubuntu 24.04",
+   "network_zone": "server",
+   "ip_address": "10.20.0.22",
+   "business_owner": "adm.kofi",
+   "department": "Information Technology",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "degraded",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "svc-backup"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-462092",
+   "hostname": "DC-01",
+   "asset_type": "domain_controller",
+   "operating_system": "windows server 2022",
+   "network_zone": "server",
+   "ip_address": "10.20.0.101",
+   "business_owner": "adm.lena",
+   "department": "Information Technology",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "adm.lena",
+    "adm.kofi"
+   ],
+   "security_configuration": {
+    "edr": true,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-122522",
+   "hostname": "hp-ssh-01",
+   "asset_type": "honeypot",
+   "operating_system": "cowrie",
+   "network_zone": "dmz",
+   "ip_address": "10.30.0.201",
+   "business_owner": "adm.sven",
+   "department": "Security Operations",
+   "criticality": "low",
+   "exposure": "internet",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-300520",
+   "hostname": "fw-edge-01",
+   "asset_type": "network_device",
+   "operating_system": "pfsense",
+   "network_zone": "mgmt",
+   "ip_address": "10.40.0.2",
+   "business_owner": "adm.omar",
+   "department": "Information Technology",
+   "criticality": "critical",
+   "exposure": "internet",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-720792",
+   "hostname": "vpn-gw-01",
+   "asset_type": "network_device",
+   "operating_system": "openvpn",
+   "network_zone": "dmz",
+   "ip_address": "10.30.0.3",
+   "business_owner": "adm.omar",
+   "department": "Information Technology",
+   "criticality": "high",
+   "exposure": "internet",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-967712",
+   "hostname": "s3://nwm-finance-reports",
+   "asset_type": "s3_bucket",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-968218",
+   "hostname": "s3://nwm-hr-docs",
+   "asset_type": "s3_bucket",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-993667",
+   "hostname": "s3://nwm-public-site",
+   "asset_type": "s3_bucket",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "low",
+   "exposure": "internet",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-361419",
+   "hostname": "s3://nwm-backups",
+   "asset_type": "s3_bucket",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-489375",
+   "hostname": "s3://nwm-logs",
+   "asset_type": "s3_bucket",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-714421",
+   "hostname": "i-0a11payments",
+   "asset_type": "ec2_instance",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-024353",
+   "hostname": "i-0b22reporting",
+   "asset_type": "ec2_instance",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-237760",
+   "hostname": "i-0c33bastion",
+   "asset_type": "ec2_instance",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-430180",
+   "hostname": "sg-0web",
+   "asset_type": "security_group",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-583072",
+   "hostname": "sg-0db",
+   "asset_type": "security_group",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-498042",
+   "hostname": "sg-0bastion",
+   "asset_type": "security_group",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-283613",
+   "hostname": "role/DeployRole",
+   "asset_type": "iam_role",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-351659",
+   "hostname": "role/ReadOnlyAudit",
+   "asset_type": "iam_role",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-649060",
+   "hostname": "role/DataPipelineRole",
+   "asset_type": "iam_role",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-266579",
+   "hostname": "trail/org-trail",
+   "asset_type": "cloudtrail",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-427529",
+   "hostname": "kms/finance-key",
+   "asset_type": "kms_key",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-914655",
+   "hostname": "kms/backup-key",
+   "asset_type": "kms_key",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-348807",
+   "hostname": "backup/daily-plan",
+   "asset_type": "backup_plan",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-227469",
+   "hostname": "rds/ledger-db",
+   "asset_type": "rds_instance",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-271950",
+   "hostname": "lambda/report-gen",
+   "asset_type": "lambda",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-580021",
+   "hostname": "logs/app-retention",
+   "asset_type": "log_group",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-064869",
+   "hostname": "eks/prod-cluster",
+   "asset_type": "eks_cluster",
+   "operating_system": "aws",
+   "network_zone": "cloud",
+   "ip_address": null,
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "ci-deployer"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "cloud_provider": "aws",
+   "cloud_account": "111122223333",
+   "cloud_region": "us-east-1"
+  },
+  {
+   "asset_id": "AST-640491",
+   "hostname": "payments-api",
+   "asset_type": "k8s_workload",
+   "operating_system": "linux container",
+   "network_zone": "k8s",
+   "ip_address": "10.50.0.11",
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "system:serviceaccount:prod:payments-api"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "kubernetes_namespace": "prod",
+   "container_image": "registry.nwm.local/payments-api:2.4.1"
+  },
+  {
+   "asset_id": "AST-976288",
+   "hostname": "web-frontend",
+   "asset_type": "k8s_workload",
+   "operating_system": "linux container",
+   "network_zone": "k8s",
+   "ip_address": "10.50.0.12",
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "system:serviceaccount:prod:web-frontend"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "kubernetes_namespace": "prod",
+   "container_image": "registry.nwm.local/web-frontend:5.0.3"
+  },
+  {
+   "asset_id": "AST-328697",
+   "hostname": "orders-worker",
+   "asset_type": "k8s_workload",
+   "operating_system": "linux container",
+   "network_zone": "k8s",
+   "ip_address": "10.50.0.13",
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "system:serviceaccount:prod:orders-worker"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "kubernetes_namespace": "prod",
+   "container_image": "registry.nwm.local/orders-worker:1.9.0"
+  },
+  {
+   "asset_id": "AST-625640",
+   "hostname": "auth-svc",
+   "asset_type": "k8s_workload",
+   "operating_system": "linux container",
+   "network_zone": "k8s",
+   "ip_address": "10.50.0.14",
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "system:serviceaccount:prod:auth-svc"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "kubernetes_namespace": "prod",
+   "container_image": "registry.nwm.local/auth-svc:3.2.2"
+  },
+  {
+   "asset_id": "AST-957850",
+   "hostname": "metrics-agent",
+   "asset_type": "k8s_workload",
+   "operating_system": "linux container",
+   "network_zone": "k8s",
+   "ip_address": "10.50.0.15",
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "system:serviceaccount:monitoring:metrics-agent"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "kubernetes_namespace": "monitoring",
+   "container_image": "registry.nwm.local/metrics-agent:0.18.0"
+  },
+  {
+   "asset_id": "AST-536918",
+   "hostname": "falco",
+   "asset_type": "k8s_workload",
+   "operating_system": "linux container",
+   "network_zone": "k8s",
+   "ip_address": "10.50.0.16",
+   "business_owner": "adm.priya",
+   "department": "Engineering",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [
+    "system:serviceaccount:security:falco"
+   ],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true,
+   "kubernetes_namespace": "security",
+   "container_image": "registry.nwm.local/falco:0.39.2"
+  },
+  {
+   "asset_id": "AST-822756",
+   "hostname": "hr-portal",
+   "asset_type": "application",
+   "operating_system": "web",
+   "network_zone": "server",
+   "ip_address": null,
+   "business_owner": "adm.kofi",
+   "department": "Human Resources",
+   "criticality": "high",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-072545",
+   "hostname": "finance-ledger",
+   "asset_type": "application",
+   "operating_system": "web",
+   "network_zone": "server",
+   "ip_address": null,
+   "business_owner": "adm.kofi",
+   "department": "Finance",
+   "criticality": "critical",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-868850",
+   "hostname": "support-desk",
+   "asset_type": "application",
+   "operating_system": "web",
+   "network_zone": "server",
+   "ip_address": null,
+   "business_owner": "adm.kofi",
+   "department": "Customer Support",
+   "criticality": "medium",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  },
+  {
+   "asset_id": "AST-302314",
+   "hostname": "eng-wiki",
+   "asset_type": "application",
+   "operating_system": "web",
+   "network_zone": "server",
+   "ip_address": null,
+   "business_owner": "adm.kofi",
+   "department": "Engineering",
+   "criticality": "low",
+   "exposure": "internal",
+   "monitoring_status": "monitored",
+   "known_vulnerabilities": [],
+   "associated_identities": [],
+   "security_configuration": {
+    "edr": false,
+    "disk_encryption": false,
+    "baseline": "CIS-L1"
+   },
+   "current_incident_status": "none",
+   "environment": "simulation",
+   "modeled": true
+  }
+ ],
+ "identities": [
+  {
+   "user_id": "alice.ng",
+   "display_name": "Alice Ng",
+   "department": "Engineering",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ],
+   "assets": [
+    "AST-630566"
+   ]
+  },
+  {
+   "user_id": "bruno.silva",
+   "display_name": "Bruno Silva",
+   "department": "Information Technology",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "chen.wei",
+   "display_name": "Chen Wei",
+   "department": "Security Operations",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ],
+   "assets": [
+    "AST-731096"
+   ]
+  },
+  {
+   "user_id": "dana.ortiz",
+   "display_name": "Dana Ortiz",
+   "department": "Human Resources",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "emeka.obi",
+   "display_name": "Emeka Obi",
+   "department": "Finance",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ],
+   "assets": [
+    "AST-787875"
+   ]
+  },
+  {
+   "user_id": "fatima.khan",
+   "display_name": "Fatima Khan",
+   "department": "Customer Support",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "gita.rao",
+   "display_name": "Gita Rao",
+   "department": "Operations",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    0,
+    24
+   ],
+   "assets": [
+    "AST-567143"
+   ]
+  },
+  {
+   "user_id": "hiro.sato",
+   "display_name": "Hiro Sato",
+   "department": "Engineering",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "ines.costa",
+   "display_name": "Ines Costa",
+   "department": "Information Technology",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ],
+   "assets": [
+    "AST-503327"
+   ]
+  },
+  {
+   "user_id": "jamal.reed",
+   "display_name": "Jamal Reed",
+   "department": "Security Operations",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "kofi.mensah",
+   "display_name": "Kofi Mensah",
+   "department": "Human Resources",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ],
+   "assets": [
+    "AST-530681"
+   ]
+  },
+  {
+   "user_id": "lena.berg",
+   "display_name": "Lena Berg",
+   "department": "Finance",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "mateo.lopez",
+   "display_name": "Mateo Lopez",
+   "department": "Customer Support",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ],
+   "assets": [
+    "AST-251079"
+   ]
+  },
+  {
+   "user_id": "nadia.aziz",
+   "display_name": "Nadia Aziz",
+   "department": "Operations",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    0,
+    24
+   ]
+  },
+  {
+   "user_id": "omar.farah",
+   "display_name": "Omar Farah",
+   "department": "Engineering",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ],
+   "assets": [
+    "AST-629137"
+   ]
+  },
+  {
+   "user_id": "priya.iyer",
+   "display_name": "Priya Iyer",
+   "department": "Information Technology",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "quinn.hart",
+   "display_name": "Quinn Hart",
+   "department": "Security Operations",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ],
+   "assets": [
+    "AST-843001"
+   ]
+  },
+  {
+   "user_id": "rosa.diaz",
+   "display_name": "Rosa Diaz",
+   "department": "Human Resources",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "sven.lund",
+   "display_name": "Sven Lund",
+   "department": "Finance",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ],
+   "assets": [
+    "AST-378303"
+   ]
+  },
+  {
+   "user_id": "tara.bose",
+   "display_name": "Tara Bose",
+   "department": "Customer Support",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "umar.ali",
+   "display_name": "Umar Ali",
+   "department": "Operations",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    0,
+    24
+   ],
+   "assets": [
+    "AST-421477"
+   ]
+  },
+  {
+   "user_id": "vera.kral",
+   "display_name": "Vera Kral",
+   "department": "Engineering",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "wen.liu",
+   "display_name": "Wen Liu",
+   "department": "Information Technology",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ],
+   "assets": [
+    "AST-408035"
+   ]
+  },
+  {
+   "user_id": "ximena.vega",
+   "display_name": "Ximena Vega",
+   "department": "Security Operations",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "yusuf.demir",
+   "display_name": "Yusuf Demir",
+   "department": "Human Resources",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "zoe.fox",
+   "display_name": "Zoe Fox",
+   "department": "Finance",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "arjun.menon",
+   "display_name": "Arjun Menon",
+   "department": "Customer Support",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "bea.lam",
+   "display_name": "Bea Lam",
+   "department": "Operations",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    0,
+    24
+   ]
+  },
+  {
+   "user_id": "carl.jung",
+   "display_name": "Carl Jung",
+   "department": "Engineering",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "dev.patel",
+   "display_name": "Dev Patel",
+   "department": "Information Technology",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "elif.kaya",
+   "display_name": "Elif Kaya",
+   "department": "Security Operations",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "farid.nasr",
+   "display_name": "Farid Nasr",
+   "department": "Human Resources",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "greta.holm",
+   "display_name": "Greta Holm",
+   "department": "Finance",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "hana.mori",
+   "display_name": "Hana Mori",
+   "department": "Customer Support",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "adm.kofi",
+   "display_name": "adm.kofi",
+   "department": "Information Technology",
+   "identity_type": "privileged",
+   "privileged": true,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    6,
+    21
+   ],
+   "assets": [
+    "AST-462092"
+   ]
+  },
+  {
+   "user_id": "adm.lena",
+   "display_name": "adm.lena",
+   "department": "Information Technology",
+   "identity_type": "privileged",
+   "privileged": true,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    6,
+    21
+   ],
+   "assets": [
+    "AST-462092"
+   ]
+  },
+  {
+   "user_id": "adm.omar",
+   "display_name": "adm.omar",
+   "department": "Information Technology",
+   "identity_type": "privileged",
+   "privileged": true,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    6,
+    21
+   ]
+  },
+  {
+   "user_id": "adm.priya",
+   "display_name": "adm.priya",
+   "department": "Information Technology",
+   "identity_type": "privileged",
+   "privileged": true,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    6,
+    21
+   ]
+  },
+  {
+   "user_id": "adm.sven",
+   "display_name": "adm.sven",
+   "department": "Security Operations",
+   "identity_type": "privileged",
+   "privileged": true,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    6,
+    21
+   ]
+  },
+  {
+   "user_id": "adm.tara",
+   "display_name": "adm.tara",
+   "department": "Security Operations",
+   "identity_type": "privileged",
+   "privileged": true,
+   "status": "active",
+   "mfa": true,
+   "work_hours": [
+    6,
+    21
+   ]
+  },
+  {
+   "user_id": "svc-backup",
+   "display_name": "svc-backup",
+   "department": "Information Technology",
+   "identity_type": "service",
+   "privileged": false,
+   "status": "active",
+   "mfa": false,
+   "work_hours": [
+    0,
+    24
+   ],
+   "interactive_allowed": false,
+   "assets": [
+    "AST-803920",
+    "AST-136777",
+    "AST-241525",
+    "AST-908668",
+    "AST-734613",
+    "AST-974577",
+    "AST-117104",
+    "AST-909919",
+    "AST-817279",
+    "AST-594898",
+    "AST-892371",
+    "AST-585413"
+   ]
+  },
+  {
+   "user_id": "svc-deploy",
+   "display_name": "svc-deploy",
+   "department": "Engineering",
+   "identity_type": "service",
+   "privileged": true,
+   "status": "active",
+   "mfa": false,
+   "work_hours": [
+    0,
+    24
+   ],
+   "interactive_allowed": false
+  },
+  {
+   "user_id": "svc-reporting",
+   "display_name": "svc-reporting",
+   "department": "Finance",
+   "identity_type": "service",
+   "privileged": false,
+   "status": "active",
+   "mfa": false,
+   "work_hours": [
+    0,
+    24
+   ],
+   "interactive_allowed": false
+  },
+  {
+   "user_id": "svc-etl",
+   "display_name": "svc-etl",
+   "department": "Engineering",
+   "identity_type": "service",
+   "privileged": false,
+   "status": "active",
+   "mfa": false,
+   "work_hours": [
+    0,
+    24
+   ],
+   "interactive_allowed": false
+  },
+  {
+   "user_id": "former.employee",
+   "display_name": "Former Employee",
+   "department": "Finance",
+   "identity_type": "employee",
+   "privileged": false,
+   "status": "disabled",
+   "mfa": true,
+   "work_hours": [
+    7,
+    19
+   ]
+  },
+  {
+   "user_id": "ci-deployer",
+   "display_name": "ci-deployer",
+   "department": "Engineering",
+   "identity_type": "cloud_iam",
+   "privileged": true,
+   "status": "active",
+   "mfa": false,
+   "work_hours": [
+    0,
+    24
+   ],
+   "assets": [
+    "AST-967712",
+    "AST-968218",
+    "AST-993667",
+    "AST-361419",
+    "AST-489375",
+    "AST-714421",
+    "AST-024353",
+    "AST-237760",
+    "AST-430180",
+    "AST-583072",
+    "AST-498042",
+    "AST-283613",
+    "AST-351659",
+    "AST-649060",
+    "AST-266579",
+    "AST-427529",
+    "AST-914655",
+    "AST-348807",
+    "AST-227469",
+    "AST-271950",
+    "AST-580021",
+    "AST-064869"
+   ]
+  },
+  {
+   "user_id": "data-pipeline",
+   "display_name": "data-pipeline",
+   "department": "Engineering",
+   "identity_type": "cloud_iam",
+   "privileged": false,
+   "status": "active",
+   "mfa": false,
+   "work_hours": [
+    0,
+    24
+   ]
+  },
+  {
+   "user_id": "audit-reader",
+   "display_name": "audit-reader",
+   "department": "Engineering",
+   "identity_type": "cloud_iam",
+   "privileged": false,
+   "status": "active",
+   "mfa": false,
+   "work_hours": [
+    0,
+    24
+   ]
+  },
+  {
+   "user_id": "billing-bot",
+   "display_name": "billing-bot",
+   "department": "Engineering",
+   "identity_type": "cloud_iam",
+   "privileged": false,
+   "status": "active",
+   "mfa": false,
+   "work_hours": [
+    0,
+    24
+   ]
+  }
+ ],
+ "refs": {
+  "approved_processes": [
+   "explorer.exe",
+   "chrome.exe",
+   "msedge.exe",
+   "outlook.exe",
+   "teams.exe",
+   "winword.exe",
+   "excel.exe",
+   "code.exe",
+   "svchost.exe",
+   "onedrive.exe",
+   "slack.exe",
+   "notepad.exe",
+   "python",
+   "java",
+   "nginx",
+   "postgres",
+   "sshd",
+   "bash",
+   "cron",
+   "node",
+   "systemd",
+   "rsyslogd",
+   "backup-agent",
+   "wazuh-agent",
+   "osqueryd",
+   "gunicorn"
+  ],
+  "suspicious_parent_child": [
+   [
+    "winword.exe",
+    "powershell.exe"
+   ],
+   [
+    "excel.exe",
+    "cmd.exe"
+   ],
+   [
+    "outlook.exe",
+    "powershell.exe"
+   ],
+   [
+    "winword.exe",
+    "cmd.exe"
+   ],
+   [
+    "nginx",
+    "bash"
+   ],
+   [
+    "java",
+    "sh"
+   ],
+   [
+    "postgres",
+    "bash"
+   ]
+  ],
+  "admin_groups": [
+   "Domain Admins",
+   "Enterprise Admins",
+   "Administrators",
+   "sudo",
+   "wheel",
+   "Schema Admins"
+  ],
+  "approved_admins": [
+   "adm.kofi",
+   "adm.lena",
+   "adm.omar",
+   "adm.priya",
+   "adm.sven",
+   "adm.tara",
+   "svc-deploy"
+  ],
+  "approved_regions": [
+   "us-east-1",
+   "us-west-2"
+  ],
+  "approved_images": [
+   "registry.nwm.local/payments-api:2.4.1",
+   "registry.nwm.local/web-frontend:5.0.3",
+   "registry.nwm.local/orders-worker:1.9.0",
+   "registry.nwm.local/auth-svc:3.2.2",
+   "registry.nwm.local/metrics-agent:0.18.0",
+   "registry.nwm.local/falco:0.39.2"
+  ],
+  "approved_domains": [
+   "nwm.local",
+   "microsoft.com",
+   "office365.com",
+   "github.com",
+   "pypi.org",
+   "slack.com",
+   "amazonaws.com",
+   "google.com",
+   "ubuntu.com",
+   "npmjs.org",
+   "zoom.us",
+   "salesforce.com"
+  ],
+  "admin_ports": [
+   22,
+   3389,
+   5985,
+   5986,
+   23
+  ],
+  "admin_source_zones": [
+   "mgmt"
+  ],
+  "approved_flows": [
+   [
+    "corp",
+    "server"
+   ],
+   [
+    "corp",
+    "dmz"
+   ],
+   [
+    "corp",
+    "internet"
+   ],
+   [
+    "vpn",
+    "corp"
+   ],
+   [
+    "vpn",
+    "server"
+   ],
+   [
+    "vpn",
+    "internet"
+   ],
+   [
+    "vpn",
+    "dmz"
+   ],
+   [
+    "server",
+    "server"
+   ],
+   [
+    "server",
+    "internet"
+   ],
+   [
+    "dmz",
+    "server"
+   ],
+   [
+    "dmz",
+    "internet"
+   ],
+   [
+    "k8s",
+    "server"
+   ],
+   [
+    "k8s",
+    "internet"
+   ],
+   [
+    "k8s",
+    "k8s"
+   ],
+   [
+    "corp",
+    "corp"
+   ],
+   [
+    "internet",
+    "dmz"
+   ],
+   [
+    "mgmt",
+    "corp"
+   ],
+   [
+    "mgmt",
+    "server"
+   ],
+   [
+    "mgmt",
+    "dmz"
+   ],
+   [
+    "mgmt",
+    "k8s"
+   ],
+   [
+    "mgmt",
+    "mgmt"
+   ],
+   [
+    "corp",
+    "mgmt"
+   ],
+   [
+    "server",
+    "mgmt"
+   ],
+   [
+    "k8s",
+    "mgmt"
+   ],
+   [
+    "dmz",
+    "mgmt"
+   ]
+  ],
+  "sensitive_tables": [
+   "payroll",
+   "customer_pii",
+   "card_tokens",
+   "salary_bands"
+  ],
+  "canary_files": [
+   "/srv/finance/Q4_board_salaries_FINAL.xlsx",
+   "C:\\Shares\\HR\\passwords_backup.docx",
+   "s3://nwm-hr-docs/canary/employee_ssn_export.csv"
+  ],
+  "protected_documents": [
+   "/srv/finance/",
+   "/srv/hr/",
+   "s3://nwm-hr-docs/"
+  ],
+  "approved_changes": [
+   "CHG-1001",
+   "CHG-1002",
+   "CHG-1003",
+   "CHG-1004",
+   "CHG-1005",
+   "CHG-1006",
+   "CHG-1007",
+   "CHG-1008",
+   "CHG-1009",
+   "CHG-1010"
+  ],
+  "dormant_access_keys": [
+   "AKIAEXAMPLEDORMANT01",
+   "AKIAEXAMPLEDORMANT02"
+  ],
+  "approved_accounts": [
+   "111122223333",
+   "444455556666"
+  ],
+  "service_accounts": [
+   "svc-backup",
+   "svc-deploy",
+   "svc-reporting",
+   "svc-etl"
+  ],
+  "cloud_service_identities": [
+   "data-pipeline",
+   "billing-bot",
+   "audit-reader"
+  ],
+  "privileged_cloud_actions": [
+   "CreateUser",
+   "AttachUserPolicy",
+   "AttachRolePolicy",
+   "PutRolePolicy",
+   "CreateAccessKey",
+   "UpdateAssumeRolePolicy",
+   "PutUserPolicy"
+  ],
+  "approved_transfer_destinations": [
+   "s3://nwm-backups",
+   "sftp.partner-payroll.example",
+   "s3://nwm-finance-reports"
+  ],
+  "admin_routes": [
+   "/admin",
+   "/admin/users",
+   "/admin/config",
+   "/api/v1/admin/export"
+  ],
+  "security_namespaces": [
+   "security",
+   "kube-system"
+  ],
+  "approved_vpn_geos": [
+   "US",
+   "CA"
+  ],
+  "cloud_provisioners": [
+   "ci-deployer"
+  ],
+  "k8s_admins": [
+   "adm.priya",
+   "system:serviceaccount:kube-system:argocd"
+  ],
+  "k8s_secret_readers": [
+   "system:serviceaccount:kube-system:argocd",
+   "system:serviceaccount:prod:auth-svc",
+   "system:serviceaccount:prod:payments-api"
+  ],
+  "db_table_readers": [
+   "svc-reporting",
+   "svc-etl",
+   "adm.kofi"
+  ],
+  "workload_processes": {
+   "payments-api": [
+    "java"
+   ],
+   "web-frontend": [
+    "node",
+    "nginx"
+   ],
+   "orders-worker": [
+    "python"
+   ],
+   "auth-svc": [
+    "gunicorn",
+    "python"
+   ],
+   "metrics-agent": [
+    "metrics-agent"
+   ],
+   "falco": [
+    "falco"
+   ]
+  },
+  "service_routes": {
+   "svc-reporting": [
+    "/api/v1/reports",
+    "/api/v1/ledger/summary"
+   ],
+   "svc-etl": [
+    "/api/v1/export/batch",
+    "/api/v1/ledger/summary"
+   ],
+   "svc-backup": [
+    "/api/v1/backup"
+   ],
+   "svc-deploy": [
+    "/api/v1/deployments"
+   ]
+  },
+  "workload_ports": {
+   "payments-api": [
+    5432,
+    443,
+    8080
+   ],
+   "web-frontend": [
+    8080,
+    443
+   ],
+   "orders-worker": [
+    5432,
+    9092
+   ],
+   "auth-svc": [
+    389,
+    443
+   ],
+   "metrics-agent": [
+    9090,
+    443
+   ],
+   "falco": [
+    443
+   ]
+  }
+ },
+ "baselines": {
+  "user_sources": {
+   "alice.ng": [
+    "10.10.0.11",
+    "10.60.0.2"
+   ],
+   "bruno.silva": [
+    "10.60.0.3"
+   ],
+   "chen.wei": [
+    "10.10.0.12",
+    "10.60.0.4"
+   ],
+   "dana.ortiz": [
+    "10.60.0.5"
+   ],
+   "emeka.obi": [
+    "10.10.0.13",
+    "10.60.0.6"
+   ],
+   "fatima.khan": [
+    "10.60.0.7"
+   ],
+   "gita.rao": [
+    "10.10.0.14",
+    "10.60.0.8"
+   ],
+   "hiro.sato": [
+    "10.60.0.9"
+   ],
+   "ines.costa": [
+    "10.10.0.15",
+    "10.60.0.10"
+   ],
+   "jamal.reed": [
+    "10.60.0.11"
+   ],
+   "kofi.mensah": [
+    "10.10.0.16",
+    "10.60.0.12"
+   ],
+   "lena.berg": [
+    "10.60.0.13"
+   ],
+   "mateo.lopez": [
+    "10.10.0.17",
+    "10.60.0.14"
+   ],
+   "nadia.aziz": [
+    "10.60.0.15"
+   ],
+   "omar.farah": [
+    "10.10.0.18",
+    "10.60.0.16"
+   ],
+   "priya.iyer": [
+    "10.60.0.17"
+   ],
+   "quinn.hart": [
+    "10.10.0.19",
+    "10.60.0.18"
+   ],
+   "rosa.diaz": [
+    "10.60.0.19"
+   ],
+   "sven.lund": [
+    "10.10.0.20",
+    "10.60.0.20"
+   ],
+   "tara.bose": [
+    "10.60.0.21"
+   ],
+   "umar.ali": [
+    "10.10.0.21",
+    "10.60.0.22"
+   ],
+   "vera.kral": [
+    "10.60.0.23"
+   ],
+   "wen.liu": [
+    "10.10.0.22",
+    "10.60.0.24"
+   ],
+   "ximena.vega": [
+    "10.60.0.25"
+   ],
+   "yusuf.demir": [
+    "10.60.0.26"
+   ],
+   "zoe.fox": [
+    "10.60.0.27"
+   ],
+   "arjun.menon": [
+    "10.60.0.28"
+   ],
+   "bea.lam": [
+    "10.60.0.29"
+   ],
+   "carl.jung": [
+    "10.60.0.30"
+   ],
+   "dev.patel": [
+    "10.60.0.31"
+   ],
+   "elif.kaya": [
+    "10.60.0.32"
+   ],
+   "farid.nasr": [
+    "10.60.0.33"
+   ],
+   "greta.holm": [
+    "10.60.0.34"
+   ],
+   "hana.mori": [
+    "10.60.0.35"
+   ],
+   "adm.kofi": [
+    "10.20.0.101",
+    "10.60.0.36",
+    "10.40.0.21"
+   ],
+   "adm.lena": [
+    "10.20.0.101",
+    "10.60.0.37",
+    "10.40.0.21"
+   ],
+   "adm.omar": [
+    "10.60.0.38",
+    "10.40.0.21"
+   ],
+   "adm.priya": [
+    "10.60.0.39",
+    "10.40.0.21"
+   ],
+   "adm.sven": [
+    "10.60.0.40",
+    "10.40.0.21"
+   ],
+   "adm.tara": [
+    "10.60.0.41",
+    "10.40.0.21"
+   ],
+   "svc-backup": [
+    "10.20.0.11",
+    "10.20.0.12",
+    "10.20.0.13",
+    "10.20.0.14",
+    "10.20.0.15",
+    "10.20.0.16",
+    "10.20.0.17",
+    "10.20.0.18",
+    "10.30.0.19",
+    "10.30.0.20",
+    "10.40.0.21",
+    "10.20.0.22",
+    "10.60.0.42"
+   ],
+   "svc-deploy": [
+    "10.60.0.43"
+   ],
+   "svc-reporting": [
+    "10.60.0.44"
+   ],
+   "svc-etl": [
+    "10.60.0.45"
+   ],
+   "former.employee": [
+    "10.60.0.46"
+   ],
+   "ci-deployer": [
+    "10.60.0.47"
+   ],
+   "data-pipeline": [
+    "10.60.0.48"
+   ],
+   "audit-reader": [
+    "10.60.0.49"
+   ],
+   "billing-bot": [
+    "10.60.0.50"
+   ]
+  },
+  "user_hours": {
+   "alice.ng": [
+    7,
+    19
+   ],
+   "bruno.silva": [
+    7,
+    19
+   ],
+   "chen.wei": [
+    7,
+    19
+   ],
+   "dana.ortiz": [
+    7,
+    19
+   ],
+   "emeka.obi": [
+    7,
+    19
+   ],
+   "fatima.khan": [
+    7,
+    19
+   ],
+   "gita.rao": [
+    0,
+    24
+   ],
+   "hiro.sato": [
+    7,
+    19
+   ],
+   "ines.costa": [
+    7,
+    19
+   ],
+   "jamal.reed": [
+    7,
+    19
+   ],
+   "kofi.mensah": [
+    7,
+    19
+   ],
+   "lena.berg": [
+    7,
+    19
+   ],
+   "mateo.lopez": [
+    7,
+    19
+   ],
+   "nadia.aziz": [
+    0,
+    24
+   ],
+   "omar.farah": [
+    7,
+    19
+   ],
+   "priya.iyer": [
+    7,
+    19
+   ],
+   "quinn.hart": [
+    7,
+    19
+   ],
+   "rosa.diaz": [
+    7,
+    19
+   ],
+   "sven.lund": [
+    7,
+    19
+   ],
+   "tara.bose": [
+    7,
+    19
+   ],
+   "umar.ali": [
+    0,
+    24
+   ],
+   "vera.kral": [
+    7,
+    19
+   ],
+   "wen.liu": [
+    7,
+    19
+   ],
+   "ximena.vega": [
+    7,
+    19
+   ],
+   "yusuf.demir": [
+    7,
+    19
+   ],
+   "zoe.fox": [
+    7,
+    19
+   ],
+   "arjun.menon": [
+    7,
+    19
+   ],
+   "bea.lam": [
+    0,
+    24
+   ],
+   "carl.jung": [
+    7,
+    19
+   ],
+   "dev.patel": [
+    7,
+    19
+   ],
+   "elif.kaya": [
+    7,
+    19
+   ],
+   "farid.nasr": [
+    7,
+    19
+   ],
+   "greta.holm": [
+    7,
+    19
+   ],
+   "hana.mori": [
+    7,
+    19
+   ],
+   "adm.kofi": [
+    6,
+    21
+   ],
+   "adm.lena": [
+    6,
+    21
+   ],
+   "adm.omar": [
+    6,
+    21
+   ],
+   "adm.priya": [
+    6,
+    21
+   ],
+   "adm.sven": [
+    6,
+    21
+   ],
+   "adm.tara": [
+    6,
+    21
+   ],
+   "svc-backup": [
+    0,
+    24
+   ],
+   "svc-deploy": [
+    0,
+    24
+   ],
+   "svc-reporting": [
+    0,
+    24
+   ],
+   "svc-etl": [
+    0,
+    24
+   ],
+   "former.employee": [
+    7,
+    19
+   ],
+   "ci-deployer": [
+    0,
+    24
+   ],
+   "data-pipeline": [
+    0,
+    24
+   ],
+   "audit-reader": [
+    0,
+    24
+   ],
+   "billing-bot": [
+    0,
+    24
+   ]
+  },
+  "user_departments": {
+   "alice.ng": "Engineering",
+   "bruno.silva": "Information Technology",
+   "chen.wei": "Security Operations",
+   "dana.ortiz": "Human Resources",
+   "emeka.obi": "Finance",
+   "fatima.khan": "Customer Support",
+   "gita.rao": "Operations",
+   "hiro.sato": "Engineering",
+   "ines.costa": "Information Technology",
+   "jamal.reed": "Security Operations",
+   "kofi.mensah": "Human Resources",
+   "lena.berg": "Finance",
+   "mateo.lopez": "Customer Support",
+   "nadia.aziz": "Operations",
+   "omar.farah": "Engineering",
+   "priya.iyer": "Information Technology",
+   "quinn.hart": "Security Operations",
+   "rosa.diaz": "Human Resources",
+   "sven.lund": "Finance",
+   "tara.bose": "Customer Support",
+   "umar.ali": "Operations",
+   "vera.kral": "Engineering",
+   "wen.liu": "Information Technology",
+   "ximena.vega": "Security Operations",
+   "yusuf.demir": "Human Resources",
+   "zoe.fox": "Finance",
+   "arjun.menon": "Customer Support",
+   "bea.lam": "Operations",
+   "carl.jung": "Engineering",
+   "dev.patel": "Information Technology",
+   "elif.kaya": "Security Operations",
+   "farid.nasr": "Human Resources",
+   "greta.holm": "Finance",
+   "hana.mori": "Customer Support",
+   "adm.kofi": "Information Technology",
+   "adm.lena": "Information Technology",
+   "adm.omar": "Information Technology",
+   "adm.priya": "Information Technology",
+   "adm.sven": "Security Operations",
+   "adm.tara": "Security Operations",
+   "svc-backup": "Information Technology",
+   "svc-deploy": "Engineering",
+   "svc-reporting": "Finance",
+   "svc-etl": "Engineering",
+   "former.employee": "Finance",
+   "ci-deployer": "Engineering",
+   "data-pipeline": "Engineering",
+   "audit-reader": "Engineering",
+   "billing-bot": "Engineering"
+  }
+ },
+ "zones": {
+  "corp": "10.10",
+  "server": "10.20",
+  "dmz": "10.30",
+  "mgmt": "10.40",
+  "k8s": "10.50",
+  "vpn": "10.60"
+ },
+ "classification": "SIMULATED"
+}

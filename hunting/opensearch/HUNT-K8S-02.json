@@ -1,0 +1,54 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "term": {
+              "event_category": "kubernetes"
+            }
+          }
+        ],
+        "must_not": []
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "multi_terms": {
+          "terms": [
+            {
+              "field": "user_id"
+            },
+            {
+              "field": "kubernetes_namespace"
+            }
+          ],
+          "min_doc_count": 1,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [
+    [
+      "*",
+      "any",
+      [
+        [
+          "attributes.subresource",
+          "eq",
+          "exec"
+        ],
+        [
+          "attributes.resource",
+          "eq",
+          "secrets"
+        ]
+      ]
+    ]
+  ],
+  "fully_translatable": false,
+  "verification_class": "NOT_RUN"
+}

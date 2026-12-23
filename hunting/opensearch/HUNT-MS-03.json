@@ -1,0 +1,38 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "term": {
+              "event_category": "detection"
+            }
+          },
+          {
+            "terms": {
+              "attributes.rule_category": [
+                "A",
+                "H"
+              ]
+            }
+          }
+        ],
+        "must_not": []
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "terms": {
+          "field": "user_id",
+          "min_doc_count": 2,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [],
+  "fully_translatable": true,
+  "verification_class": "NOT_RUN"
+}

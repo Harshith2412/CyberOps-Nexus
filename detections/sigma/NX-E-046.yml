@@ -1,0 +1,23 @@
+title: Unexpected encryption configuration modification
+id: 2fe15b3f-f551-579c-af4c-a43e159768c6
+status: experimental
+description: Bucket encryption removed or KMS key disabled/scheduled for deletion.
+references:
+- nexus:NX-E-046
+author: CyberOps Nexus
+date: '2026-11-01'
+tags: []
+logsource:
+  product: nexus_ncse
+  category: cloud
+detection:
+  selection:
+    cloud_action:
+    - DeleteBucketEncryption
+    - DisableKey
+    - ScheduleKeyDeletion
+    outcome: success
+  condition: selection
+falsepositives:
+- Key rotation clean-up of retired keys.
+level: high

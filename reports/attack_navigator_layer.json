@@ -1,0 +1,249 @@
+{
+  "name": "CyberOps Nexus tested coverage (SIMULATED)",
+  "versions": {
+    "layer": "4.5",
+    "navigator": "4.9.1"
+  },
+  "domain": "enterprise-attack",
+  "description": "Techniques with at least one executable, tested Nexus rule. Coverage = tested defensive observations, not comprehensive detection.",
+  "techniques": [
+    {
+      "techniqueID": "T1005",
+      "score": 3,
+      "comment": "NX-H-071, NX-H-072, NX-H-077"
+    },
+    {
+      "techniqueID": "T1021",
+      "score": 3,
+      "comment": "NX-C-023, NX-C-026, NX-J-094"
+    },
+    {
+      "techniqueID": "T1046",
+      "score": 1,
+      "comment": "NX-C-024"
+    },
+    {
+      "techniqueID": "T1048",
+      "score": 1,
+      "comment": "NX-H-076"
+    },
+    {
+      "techniqueID": "T1053.005",
+      "score": 1,
+      "comment": "NX-B-014"
+    },
+    {
+      "techniqueID": "T1059",
+      "score": 4,
+      "comment": "NX-B-012, NX-F-055, NX-J-092, NX-J-094"
+    },
+    {
+      "techniqueID": "T1070.001",
+      "score": 1,
+      "comment": "NX-I-084"
+    },
+    {
+      "techniqueID": "T1071",
+      "score": 2,
+      "comment": "NX-C-028, NX-J-096"
+    },
+    {
+      "techniqueID": "T1071.004",
+      "score": 2,
+      "comment": "NX-C-025, NX-C-027"
+    },
+    {
+      "techniqueID": "T1078",
+      "score": 10,
+      "comment": "NX-A-004, NX-A-007, NX-A-008, NX-A-009, NX-A-011, NX-G-065, NX-G-069, NX-J-091, NX-J-092, NX-J-098"
+    },
+    {
+      "techniqueID": "T1078.004",
+      "score": 5,
+      "comment": "NX-D-034, NX-D-035, NX-D-038, NX-D-039, NX-J-093"
+    },
+    {
+      "techniqueID": "T1098",
+      "score": 6,
+      "comment": "NX-A-005, NX-B-019, NX-D-032, NX-F-057, NX-G-066, NX-J-091"
+    },
+    {
+      "techniqueID": "T1098.003",
+      "score": 1,
+      "comment": "NX-D-033"
+    },
+    {
+      "techniqueID": "T1105",
+      "score": 1,
+      "comment": "NX-G-067"
+    },
+    {
+      "techniqueID": "T1110",
+      "score": 2,
+      "comment": "NX-A-003, NX-G-061"
+    },
+    {
+      "techniqueID": "T1110.001",
+      "score": 1,
+      "comment": "NX-A-001"
+    },
+    {
+      "techniqueID": "T1110.003",
+      "score": 1,
+      "comment": "NX-A-002"
+    },
+    {
+      "techniqueID": "T1112",
+      "score": 1,
+      "comment": "NX-B-017"
+    },
+    {
+      "techniqueID": "T1133",
+      "score": 1,
+      "comment": "NX-C-030"
+    },
+    {
+      "techniqueID": "T1136.001",
+      "score": 1,
+      "comment": "NX-A-006"
+    },
+    {
+      "techniqueID": "T1136.003",
+      "score": 1,
+      "comment": "NX-D-031"
+    },
+    {
+      "techniqueID": "T1190",
+      "score": 2,
+      "comment": "NX-G-068, NX-J-095"
+    },
+    {
+      "techniqueID": "T1204.002",
+      "score": 1,
+      "comment": "NX-B-013"
+    },
+    {
+      "techniqueID": "T1213",
+      "score": 3,
+      "comment": "NX-G-070, NX-H-073, NX-H-075"
+    },
+    {
+      "techniqueID": "T1485",
+      "score": 1,
+      "comment": "NX-E-048"
+    },
+    {
+      "techniqueID": "T1490",
+      "score": 1,
+      "comment": "NX-E-049"
+    },
+    {
+      "techniqueID": "T1526",
+      "score": 1,
+      "comment": "NX-D-036"
+    },
+    {
+      "techniqueID": "T1528",
+      "score": 1,
+      "comment": "NX-F-056"
+    },
+    {
+      "techniqueID": "T1530",
+      "score": 3,
+      "comment": "NX-E-041, NX-H-079, NX-J-097"
+    },
+    {
+      "techniqueID": "T1535",
+      "score": 1,
+      "comment": "NX-D-037"
+    },
+    {
+      "techniqueID": "T1543.003",
+      "score": 1,
+      "comment": "NX-B-015"
+    },
+    {
+      "techniqueID": "T1547.001",
+      "score": 1,
+      "comment": "NX-B-016"
+    },
+    {
+      "techniqueID": "T1552.007",
+      "score": 1,
+      "comment": "NX-F-058"
+    },
+    {
+      "techniqueID": "T1556",
+      "score": 2,
+      "comment": "NX-A-010, NX-B-017"
+    },
+    {
+      "techniqueID": "T1556.006",
+      "score": 1,
+      "comment": "NX-D-040"
+    },
+    {
+      "techniqueID": "T1562",
+      "score": 2,
+      "comment": "NX-H-078, NX-I-083"
+    },
+    {
+      "techniqueID": "T1562.001",
+      "score": 3,
+      "comment": "NX-B-018, NX-F-060, NX-I-086"
+    },
+    {
+      "techniqueID": "T1562.002",
+      "score": 1,
+      "comment": "NX-I-084"
+    },
+    {
+      "techniqueID": "T1562.006",
+      "score": 1,
+      "comment": "NX-I-081"
+    },
+    {
+      "techniqueID": "T1562.007",
+      "score": 3,
+      "comment": "NX-E-042, NX-E-043, NX-J-097"
+    },
+    {
+      "techniqueID": "T1562.008",
+      "score": 2,
+      "comment": "NX-E-044, NX-E-047"
+    },
+    {
+      "techniqueID": "T1565.001",
+      "score": 2,
+      "comment": "NX-B-020, NX-H-080"
+    },
+    {
+      "techniqueID": "T1578.002",
+      "score": 1,
+      "comment": "NX-E-045"
+    },
+    {
+      "techniqueID": "T1609",
+      "score": 1,
+      "comment": "NX-F-054"
+    },
+    {
+      "techniqueID": "T1610",
+      "score": 2,
+      "comment": "NX-F-051, NX-J-099"
+    },
+    {
+      "techniqueID": "T1611",
+      "score": 3,
+      "comment": "NX-F-052, NX-F-053, NX-J-099"
+    }
+  ],
+  "gradient": {
+    "colors": [
+      "#d6e9ff",
+      "#08519c"
+    ],
+    "minValue": 0,
+    "maxValue": 4
+  }
+}

@@ -1,0 +1,21 @@
+title: Security configuration drift following remediation
+id: 7ceebb87-e55d-5b88-98c3-60df17fdba33
+status: experimental
+description: Configuration drift detected on a resource after its remediation was
+  verified.
+references:
+- nexus:NX-I-089
+author: CyberOps Nexus
+date: '2026-11-01'
+tags: []
+logsource:
+  product: nexus_ncse
+  category: configuration
+detection:
+  selection:
+    event_type: config_drift
+    attributes.after_remediation: true
+  condition: selection
+falsepositives:
+- IaC reverting a manual fix.
+level: high

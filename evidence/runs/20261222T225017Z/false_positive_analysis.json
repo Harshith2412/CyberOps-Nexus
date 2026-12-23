@@ -1,0 +1,155 @@
+{
+  "dev": {
+    "alert_fp_by_rule": {
+      "NX-A-007": 2,
+      "NX-A-008": 4,
+      "NX-A-001": 1,
+      "NX-A-003": 1,
+      "NX-C-025": 4,
+      "NX-H-074": 1
+    },
+    "fp_by_source": {
+      "HB-ONCALL": 2,
+      "HB-TRAVEL": 4,
+      "HB-TYPO": 2,
+      "HB-SAAS": 4,
+      "HB-MONTHEND": 1
+    },
+    "hard_benign_flagged": {
+      "HB-TRAVEL-1": [
+        "NX-A-008"
+      ],
+      "HB-TRAVEL-2": [
+        "NX-A-008"
+      ],
+      "HB-TRAVEL-3": [
+        "NX-A-008"
+      ],
+      "HB-TRAVEL-4": [
+        "NX-A-008"
+      ],
+      "HB-TRAVEL-5": [
+        "NX-A-008"
+      ],
+      "HB-ONCALL-1": [
+        "NX-A-007"
+      ],
+      "HB-ONCALL-2": [
+        "NX-A-007"
+      ],
+      "HB-ONCALL-3": [
+        "NX-A-007"
+      ],
+      "HB-TYPO-1": [
+        "NX-A-001",
+        "NX-A-003"
+      ],
+      "HB-TYPO-3": [
+        "NX-A-001",
+        "NX-A-003"
+      ],
+      "HB-SAAS-1": [
+        "NX-C-025"
+      ],
+      "HB-SAAS-2": [
+        "NX-C-025"
+      ],
+      "HB-SAAS-3": [
+        "NX-C-025"
+      ],
+      "HB-SAAS-4": [
+        "NX-C-025"
+      ],
+      "HB-SAAS-5": [
+        "NX-C-025"
+      ],
+      "HB-MONTHEND-1": [
+        "NX-H-074"
+      ],
+      "HB-MONTHEND-2": [
+        "NX-H-074"
+      ],
+      "HB-MONTHEND-3": [
+        "NX-H-074"
+      ]
+    }
+  },
+  "heldout": {
+    "alert_fp_by_rule": {
+      "NX-A-007": 4,
+      "NX-A-008": 5,
+      "NX-A-001": 1,
+      "NX-A-003": 1,
+      "NX-C-025": 5,
+      "NX-H-074": 1
+    },
+    "fp_by_source": {
+      "HB-ONCALL": 4,
+      "HB-TRAVEL": 5,
+      "HB-TYPO": 2,
+      "HB-SAAS": 5,
+      "HB-MONTHEND": 1
+    },
+    "hard_benign_flagged": {
+      "HB-TRAVEL-1": [
+        "NX-A-008"
+      ],
+      "HB-TRAVEL-2": [
+        "NX-A-008"
+      ],
+      "HB-TRAVEL-3": [
+        "NX-A-008"
+      ],
+      "HB-TRAVEL-4": [
+        "NX-A-008"
+      ],
+      "HB-TRAVEL-5": [
+        "NX-A-008"
+      ],
+      "HB-ONCALL-1": [
+        "NX-A-007"
+      ],
+      "HB-ONCALL-2": [
+        "NX-A-007"
+      ],
+      "HB-ONCALL-4": [
+        "NX-A-007"
+      ],
+      "HB-ONCALL-5": [
+        "NX-A-007"
+      ],
+      "HB-TYPO-2": [
+        "NX-A-001",
+        "NX-A-003"
+      ],
+      "HB-TYPO-4": [
+        "NX-A-001",
+        "NX-A-003"
+      ],
+      "HB-SAAS-1": [
+        "NX-C-025"
+      ],
+      "HB-SAAS-2": [
+        "NX-C-025"
+      ],
+      "HB-SAAS-3": [
+        "NX-C-025"
+      ],
+      "HB-SAAS-4": [
+        "NX-C-025"
+      ],
+      "HB-SAAS-5": [
+        "NX-C-025"
+      ],
+      "HB-MONTHEND-1": [
+        "NX-H-074"
+      ],
+      "HB-MONTHEND-3": [
+        "NX-H-074"
+      ],
+      "HB-MONTHEND-5": [
+        "NX-H-074"
+      ]
+    }
+  }
+}

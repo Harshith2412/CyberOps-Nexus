@@ -1,0 +1,68 @@
+{
+  "investigation_id": "DFIR-06",
+  "title": "Synthetic compromised cloud identity incident",
+  "scenario": "SCN-24",
+  "incident_id": "INC-1E8CB26F6C",
+  "verification_class": "SIMULATED",
+  "events": 1,
+  "alerts": [
+    "alr-5a2c5ae9b532c57a"
+  ],
+  "rules_fired": [
+    "NX-D-035"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EVD-5c35b5a4c3f64fb4",
+      "sha256": "892a305f79257719b3b2870503958950789bc783eb44badff35758777cd8edfa",
+      "type": "alert_bundle"
+    }
+  ],
+  "integrity_verified": true,
+  "timeline_entries": 4,
+  "response_jobs": [
+    [
+      "JOB-0d483064156545c4",
+      "deactivate_access_key",
+      "rolled_back"
+    ]
+  ],
+  "incident_state": "escalated",
+  "recovery_verification": null,
+  "timeline": [
+    {
+      "time": "2026-11-03T10:48:00.000Z",
+      "kind": "event",
+      "source": "cloudtrail",
+      "summary": "cloud api_call user_id=billing-bot source_ip=203.0.113.77 cloud_action=ListBuckets outcome=success",
+      "ingestion_time": "2026-11-03T10:47:58.888Z",
+      "ref": "ev-57e76e2bebe51d37",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T10:48:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-D-035 Unexpected use of a dormant access key (high)",
+      "detected_at": "2026-11-03T10:48:00.000Z",
+      "ref": "alr-5a2c5ae9b532c57a",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T17:26:13.491Z",
+      "kind": "evidence",
+      "source": "nexus_evidence",
+      "summary": "alert_bundle sha256=892a305f79257719...",
+      "ref": "EVD-5c35b5a4c3f64fb4",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T17:30:13.491Z",
+      "kind": "response",
+      "source": "nexus_response",
+      "summary": "deactivate_access_key on AKIAEXAMPLEDORMANT02 -> rolled_back",
+      "ref": "JOB-0d483064156545c4",
+      "verification_class": "SIMULATED"
+    }
+  ]
+}

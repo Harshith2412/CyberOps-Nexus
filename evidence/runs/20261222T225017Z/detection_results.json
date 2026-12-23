@@ -1,0 +1,1878 @@
+{
+  "rule_tests": [
+    {
+      "rule_id": "NX-A-001",
+      "case": "positive",
+      "events": 5,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-001",
+      "case": "negative",
+      "events": 4,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-002",
+      "case": "positive",
+      "events": 6,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-002",
+      "case": "negative",
+      "events": 8,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-003",
+      "case": "positive",
+      "events": 6,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-003",
+      "case": "negative",
+      "events": 3,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-004",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-004",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-005",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-005",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-006",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-006",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-007",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-007",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-008",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-008",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-009",
+      "case": "positive",
+      "events": 3,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-009",
+      "case": "negative",
+      "events": 2,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-010",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-010",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-011",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-A-011",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-011",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-011",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-012",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-012",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-013",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-013",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-014",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-014",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-015",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-015",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-016",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-016",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-017",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-017",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-018",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-018",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-019",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-019",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-020",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-B-020",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-021",
+      "case": "positive",
+      "events": 150,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-021",
+      "case": "negative",
+      "events": 149,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-022",
+      "case": "positive",
+      "events": 20,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-022",
+      "case": "negative",
+      "events": 19,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-023",
+      "case": "positive",
+      "events": 5,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-023",
+      "case": "negative",
+      "events": 6,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-024",
+      "case": "positive",
+      "events": 15,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-024",
+      "case": "negative",
+      "events": 15,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-025",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-025",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-026",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-026",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-027",
+      "case": "positive",
+      "events": 300,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-027",
+      "case": "negative",
+      "events": 299,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-028",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-028",
+      "case": "negative",
+      "events": 2,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-029",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-029",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-030",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-C-030",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-031",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-031",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-032",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-032",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-033",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-033",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-034",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-034",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-035",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-035",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-036",
+      "case": "positive",
+      "events": 10,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-036",
+      "case": "negative",
+      "events": 9,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-037",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-037",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-038",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-038",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-039",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-039",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-040",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-D-040",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-041",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-041",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-042",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-042",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-043",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-043",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-044",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-044",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-045",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-045",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-046",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-046",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-047",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-047",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-048",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-048",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-049",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-049",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-050",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-E-050",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-051",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-051",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-052",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-052",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-053",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-053",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-054",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-054",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-055",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-055",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-056",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-056",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-057",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-057",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-058",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-058",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-059",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-059",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-060",
+      "case": "positive",
+      "events": 4,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-F-060",
+      "case": "negative",
+      "events": 8,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-061",
+      "case": "positive",
+      "events": 8,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-061",
+      "case": "negative",
+      "events": 7,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-062",
+      "case": "positive",
+      "events": 25,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-062",
+      "case": "negative",
+      "events": 25,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-063",
+      "case": "positive",
+      "events": 3,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-063",
+      "case": "negative",
+      "events": 2,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-064",
+      "case": "positive",
+      "events": 300,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-064",
+      "case": "negative",
+      "events": 299,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-065",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-065",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-066",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-066",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-067",
+      "case": "positive",
+      "events": 5,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-067",
+      "case": "negative",
+      "events": 4,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-068",
+      "case": "positive",
+      "events": 15,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-068",
+      "case": "negative",
+      "events": 14,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-069",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-069",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-070",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-G-070",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-071",
+      "case": "positive",
+      "events": 200,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-071",
+      "case": "negative",
+      "events": 199,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-072",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-072",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-073",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-073",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-074",
+      "case": "positive",
+      "events": 10,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-074",
+      "case": "negative",
+      "events": 9,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-075",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-075",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-076",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-076",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-077",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-077",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-078",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-078",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-079",
+      "case": "positive",
+      "events": 300,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-079",
+      "case": "negative",
+      "events": 299,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-080",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-H-080",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-081",
+      "case": "positive",
+      "events": 3,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-081",
+      "case": "negative",
+      "events": 6,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-082",
+      "case": "positive",
+      "events": 3,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-082",
+      "case": "negative",
+      "events": 3,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-083",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-083",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-084",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-084",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-085",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-085",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-086",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-086",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-087",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-087",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-088",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-088",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-089",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-089",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-090",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-I-090",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-091",
+      "case": "positive",
+      "events": 2,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-091",
+      "case": "negative",
+      "events": 2,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-092",
+      "case": "positive",
+      "events": 2,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-092",
+      "case": "negative",
+      "events": 2,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-093",
+      "case": "positive",
+      "events": 2,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-093",
+      "case": "negative",
+      "events": 2,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-094",
+      "case": "positive",
+      "events": 2,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-094",
+      "case": "negative",
+      "events": 2,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-095",
+      "case": "positive",
+      "events": 1,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-095",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-096",
+      "case": "positive",
+      "events": 2,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-096",
+      "case": "negative",
+      "events": 2,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-097",
+      "case": "positive",
+      "events": 2,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-097",
+      "case": "negative",
+      "events": 1,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-098",
+      "case": "positive",
+      "events": 2,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-098",
+      "case": "negative",
+      "events": 2,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-099",
+      "case": "positive",
+      "events": 2,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-099",
+      "case": "negative",
+      "events": 2,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-100",
+      "case": "positive",
+      "events": 3,
+      "alerts": 1,
+      "expected_fire": true,
+      "fired": true,
+      "passed": true
+    },
+    {
+      "rule_id": "NX-J-100",
+      "case": "negative",
+      "events": 3,
+      "alerts": 0,
+      "expected_fire": false,
+      "fired": false,
+      "passed": true
+    }
+  ],
+  "dev": {
+    "unit": "alert",
+    "alerts": 81,
+    "tp_alerts": 68,
+    "fp_alerts": 13,
+    "precision": 0.8395,
+    "fp_by_rule": {
+      "NX-A-007": 2,
+      "NX-A-008": 4,
+      "NX-A-001": 1,
+      "NX-A-003": 1,
+      "NX-C-025": 4,
+      "NX-H-074": 1
+    },
+    "fp_by_source": {
+      "HB-ONCALL": 2,
+      "HB-TRAVEL": 4,
+      "HB-TYPO": 2,
+      "HB-SAAS": 4,
+      "HB-MONTHEND": 1
+    },
+    "severity_distribution": {
+      "low": 8,
+      "medium": 37,
+      "high": 28,
+      "critical": 8
+    }
+  },
+  "heldout": {
+    "unit": "alert",
+    "alerts": 86,
+    "tp_alerts": 69,
+    "fp_alerts": 17,
+    "precision": 0.8023,
+    "fp_by_rule": {
+      "NX-A-007": 4,
+      "NX-A-008": 5,
+      "NX-A-001": 1,
+      "NX-A-003": 1,
+      "NX-C-025": 5,
+      "NX-H-074": 1
+    },
+    "fp_by_source": {
+      "HB-ONCALL": 4,
+      "HB-TRAVEL": 5,
+      "HB-TYPO": 2,
+      "HB-SAAS": 5,
+      "HB-MONTHEND": 1
+    },
+    "severity_distribution": {
+      "low": 11,
+      "medium": 37,
+      "high": 30,
+      "critical": 8
+    }
+  }
+}

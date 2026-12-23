@@ -1,0 +1,21 @@
+title: Expired privileged access grant still active
+id: 8e19f557-e51d-59aa-ae0a-6adfe7cad420
+status: experimental
+description: Access-review job reports a time-bound privileged grant past expiry that
+  is still effective.
+references:
+- nexus:NX-A-011
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1078
+logsource:
+  product: nexus_ncse
+  category: iam
+detection:
+  selection:
+    event_type: grant_expired_active
+  condition: selection
+falsepositives:
+- Grant renewed but review data stale.
+level: high

@@ -1,0 +1,1289 @@
+{
+  "rows": [
+    {
+      "technique": "T1110.001",
+      "tactic": "credential-access",
+      "rule": "NX-A-001",
+      "required_telemetry": [
+        "windows_security",
+        "linux_auth",
+        "vpn"
+      ],
+      "validation_scenarios": [
+        "SCN-01",
+        "SCN-03"
+      ],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Slow brute force below 5 attempts per 5 minutes is not detected by this rule."
+    },
+    {
+      "technique": "T1110.003",
+      "tactic": "credential-access",
+      "rule": "NX-A-002",
+      "required_telemetry": [
+        "windows_security",
+        "linux_auth"
+      ],
+      "validation_scenarios": [
+        "SCN-02"
+      ],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Distributed spraying from many sources is not grouped."
+    },
+    {
+      "technique": "T1110",
+      "tactic": "credential-access",
+      "rule": "NX-A-003",
+      "required_telemetry": [
+        "windows_security",
+        "linux_auth"
+      ],
+      "validation_scenarios": [
+        "SCN-03",
+        "SCN-38"
+      ],
+      "test_status": "passed",
+      "confidence": 0.75,
+      "limitations": "Failures and success must share the same user_id value."
+    },
+    {
+      "technique": "T1078",
+      "tactic": "initial-access",
+      "rule": "NX-A-004",
+      "required_telemetry": [
+        "windows_security",
+        "linux_auth",
+        "inventory"
+      ],
+      "validation_scenarios": [
+        "SCN-04"
+      ],
+      "test_status": "passed",
+      "confidence": 0.85,
+      "limitations": "Depends on HR offboarding being reflected in the inventory."
+    },
+    {
+      "technique": "T1098",
+      "tactic": "persistence",
+      "rule": "NX-A-005",
+      "required_telemetry": [
+        "windows_security",
+        "linux_auth"
+      ],
+      "validation_scenarios": [
+        "SCN-05",
+        "SCN-38"
+      ],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Nested group membership changes are not expanded."
+    },
+    {
+      "technique": "T1136.001",
+      "tactic": "persistence",
+      "rule": "NX-A-006",
+      "required_telemetry": [
+        "windows_security",
+        "linux_auth"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Naming-convention based; an innocuously named privileged account is missed here (see NX-A-005)."
+    },
+    {
+      "technique": "T1078",
+      "tactic": "initial-access",
+      "rule": "NX-A-007",
+      "required_telemetry": [
+        "windows_security",
+        "linux_auth",
+        "vpn"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.4,
+      "limitations": "Static hour baselines do not adapt to time zones or shift changes."
+    },
+    {
+      "technique": "T1078",
+      "tactic": "initial-access",
+      "rule": "NX-A-008",
+      "required_telemetry": [
+        "windows_security",
+        "linux_auth",
+        "vpn"
+      ],
+      "validation_scenarios": [
+        "SCN-03",
+        "SCN-06",
+        "SCN-38"
+      ],
+      "test_status": "passed",
+      "confidence": 0.5,
+      "limitations": "Identities without a baseline are not evaluated."
+    },
+    {
+      "technique": "T1078",
+      "tactic": "initial-access",
+      "rule": "NX-A-009",
+      "required_telemetry": [
+        "windows_security",
+        "linux_auth",
+        "vpn",
+        "app"
+      ],
+      "validation_scenarios": [
+        "SCN-07"
+      ],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Sessions sharing a NAT address count as one source."
+    },
+    {
+      "technique": "T1556",
+      "tactic": "credential-access",
+      "rule": "NX-A-010",
+      "required_telemetry": [
+        "idp_audit"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.75,
+      "limitations": "Requires IdP audit events in NCSE form."
+    },
+    {
+      "technique": "T1078",
+      "tactic": "initial-access",
+      "rule": "NX-A-011",
+      "required_telemetry": [
+        "nexus_access_review"
+      ],
+      "validation_scenarios": [
+        "SCN-08"
+      ],
+      "test_status": "passed",
+      "confidence": 0.85,
+      "limitations": "Depends on the access-review job cadence."
+    },
+    {
+      "technique": "T1059",
+      "tactic": "execution",
+      "rule": "NX-B-012",
+      "required_telemetry": [
+        "sysmon",
+        "tetragon"
+      ],
+      "validation_scenarios": [
+        "SCN-10",
+        "SCN-16"
+      ],
+      "test_status": "passed",
+      "confidence": 0.75,
+      "limitations": "Only listed pairs are detected."
+    },
+    {
+      "technique": "T1204.002",
+      "tactic": "execution",
+      "rule": "NX-B-013",
+      "required_telemetry": [
+        "sysmon",
+        "osquery",
+        "linux_auth"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Path-based; other user-writable paths are not covered."
+    },
+    {
+      "technique": "T1053.005",
+      "tactic": "persistence",
+      "rule": "NX-B-014",
+      "required_telemetry": [
+        "windows_security"
+      ],
+      "validation_scenarios": [
+        "SCN-13"
+      ],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Task content is not parsed."
+    },
+    {
+      "technique": "T1543.003",
+      "tactic": "persistence",
+      "rule": "NX-B-015",
+      "required_telemetry": [
+        "windows_security"
+      ],
+      "validation_scenarios": [
+        "SCN-12"
+      ],
+      "test_status": "passed",
+      "confidence": 0.65,
+      "limitations": "Service modifications (not creation) are out of scope."
+    },
+    {
+      "technique": "T1547.001",
+      "tactic": "persistence",
+      "rule": "NX-B-016",
+      "required_telemetry": [
+        "sysmon"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Linux autostart (systemd user units) not covered."
+    },
+    {
+      "technique": "T1112",
+      "tactic": "defense-evasion",
+      "rule": "NX-B-017",
+      "required_telemetry": [
+        "sysmon",
+        "wazuh"
+      ],
+      "validation_scenarios": [
+        "SCN-15"
+      ],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Only listed targets."
+    },
+    {
+      "technique": "T1556",
+      "tactic": "credential-access",
+      "rule": "NX-B-017",
+      "required_telemetry": [
+        "sysmon",
+        "wazuh"
+      ],
+      "validation_scenarios": [
+        "SCN-15"
+      ],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Only listed targets."
+    },
+    {
+      "technique": "T1562.001",
+      "tactic": "defense-evasion",
+      "rule": "NX-B-018",
+      "required_telemetry": [
+        "wazuh",
+        "nexus_agent"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Silent kills without a stop event are covered by NX-I-082 instead."
+    },
+    {
+      "technique": "T1098",
+      "tactic": "persistence",
+      "rule": "NX-B-019",
+      "required_telemetry": [
+        "windows_security",
+        "linux_auth"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.75,
+      "limitations": "Linux group changes only via usermod/gpasswd logs."
+    },
+    {
+      "technique": "T1565.001",
+      "tactic": "impact",
+      "rule": "NX-B-020",
+      "required_telemetry": [
+        "wazuh_syscheck"
+      ],
+      "validation_scenarios": [
+        "SCN-11",
+        "SCN-40"
+      ],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Only paths configured in FIM are observed."
+    },
+    {
+      "technique": "T1021",
+      "tactic": "lateral-movement",
+      "rule": "NX-C-023",
+      "required_telemetry": [
+        "zeek_conn",
+        "firewall",
+        "sysmon"
+      ],
+      "validation_scenarios": [
+        "SCN-21"
+      ],
+      "test_status": "passed",
+      "confidence": 0.65,
+      "limitations": "Lateral movement over non-admin ports is not covered."
+    },
+    {
+      "technique": "T1046",
+      "tactic": "discovery",
+      "rule": "NX-C-024",
+      "required_telemetry": [
+        "zeek_conn",
+        "firewall",
+        "suricata"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Slow scans spread over more than two minutes evade this rule."
+    },
+    {
+      "technique": "T1071.004",
+      "tactic": "command-and-control",
+      "rule": "NX-C-025",
+      "required_telemetry": [
+        "zeek_dns",
+        "suricata"
+      ],
+      "validation_scenarios": [
+        "SCN-19"
+      ],
+      "test_status": "passed",
+      "confidence": 0.35,
+      "limitations": "Allowlist maintenance burden; DoH bypasses DNS visibility."
+    },
+    {
+      "technique": "T1021",
+      "tactic": "lateral-movement",
+      "rule": "NX-C-026",
+      "required_telemetry": [
+        "zeek_conn",
+        "firewall"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.55,
+      "limitations": "Encrypted tunnels over 443 are not identified."
+    },
+    {
+      "technique": "T1071.004",
+      "tactic": "command-and-control",
+      "rule": "NX-C-027",
+      "required_telemetry": [
+        "zeek_dns",
+        "suricata"
+      ],
+      "validation_scenarios": [
+        "SCN-19"
+      ],
+      "test_status": "passed",
+      "confidence": 0.5,
+      "limitations": "Count-based; low-and-slow tunnelling is missed."
+    },
+    {
+      "technique": "T1071",
+      "tactic": "command-and-control",
+      "rule": "NX-C-028",
+      "required_telemetry": [
+        "zeek_conn",
+        "zeek_dns",
+        "firewall",
+        "threat_intel"
+      ],
+      "validation_scenarios": [
+        "SCN-20",
+        "SCN-39",
+        "SCN-41"
+      ],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Quality depends entirely on intel feeds; synthetic indicators in the lab."
+    },
+    {
+      "technique": "T1133",
+      "tactic": "initial-access",
+      "rule": "NX-C-030",
+      "required_telemetry": [
+        "vpn"
+      ],
+      "validation_scenarios": [
+        "SCN-22"
+      ],
+      "test_status": "passed",
+      "confidence": 0.55,
+      "limitations": "GeoIP accuracy."
+    },
+    {
+      "technique": "T1136.003",
+      "tactic": "persistence",
+      "rule": "NX-D-031",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "CloudTrail (or equivalent) only; other providers require mapping."
+    },
+    {
+      "technique": "T1098",
+      "tactic": "persistence",
+      "rule": "NX-D-032",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [
+        "SCN-23"
+      ],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Policy content is not evaluated (see NX-D-033)."
+    },
+    {
+      "technique": "T1098.003",
+      "tactic": "persistence",
+      "rule": "NX-D-033",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Custom inline admin-equivalent policies are not detected here."
+    },
+    {
+      "technique": "T1078.004",
+      "tactic": "initial-access",
+      "rule": "NX-D-034",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.55,
+      "limitations": "Federated sessions may present the IdP's IP rather than the user's."
+    },
+    {
+      "technique": "T1078.004",
+      "tactic": "initial-access",
+      "rule": "NX-D-035",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [
+        "SCN-24",
+        "SCN-42"
+      ],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Dormancy list must be maintained from credential reports."
+    },
+    {
+      "technique": "T1526",
+      "tactic": "discovery",
+      "rule": "NX-D-036",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [
+        "SCN-28"
+      ],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Errors other than AccessDenied are not counted."
+    },
+    {
+      "technique": "T1535",
+      "tactic": "defense-evasion",
+      "rule": "NX-D-037",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Requires organisation-wide trail."
+    },
+    {
+      "technique": "T1078.004",
+      "tactic": "initial-access",
+      "rule": "NX-D-038",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Only CloudTrail AssumeRole with roleArn is parsed."
+    },
+    {
+      "technique": "T1078.004",
+      "tactic": "initial-access",
+      "rule": "NX-D-039",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "List-based definition of privileged actions."
+    },
+    {
+      "technique": "T1556.006",
+      "tactic": "credential-access",
+      "rule": "NX-D-040",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.75,
+      "limitations": "None beyond trail coverage."
+    },
+    {
+      "technique": "T1530",
+      "tactic": "collection",
+      "rule": "NX-E-041",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [
+        "SCN-25"
+      ],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Object-level ACLs not covered."
+    },
+    {
+      "technique": "T1562.007",
+      "tactic": "defense-evasion",
+      "rule": "NX-E-042",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [
+        "SCN-27"
+      ],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Change-ticket linkage not available in CloudTrail."
+    },
+    {
+      "technique": "T1562.007",
+      "tactic": "defense-evasion",
+      "rule": "NX-E-043",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Load-balancer listeners are not evaluated."
+    },
+    {
+      "technique": "T1562.008",
+      "tactic": "defense-evasion",
+      "rule": "NX-E-044",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [
+        "SCN-26"
+      ],
+      "test_status": "passed",
+      "confidence": 0.9,
+      "limitations": "PutEventSelectors is flagged regardless of content."
+    },
+    {
+      "technique": "T1578.002",
+      "tactic": "defense-evasion",
+      "rule": "NX-E-045",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.55,
+      "limitations": "Spot fleets and ASGs launched via service roles appear as the service."
+    },
+    {
+      "technique": "T1562.008",
+      "tactic": "defense-evasion",
+      "rule": "NX-E-047",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.65,
+      "limitations": "Only CloudWatch Logs retention."
+    },
+    {
+      "technique": "T1485",
+      "tactic": "impact",
+      "rule": "NX-E-048",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.65,
+      "limitations": "Deletion via service roles appears under the service."
+    },
+    {
+      "technique": "T1490",
+      "tactic": "impact",
+      "rule": "NX-E-049",
+      "required_telemetry": [
+        "cloudtrail"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "AWS Backup only."
+    },
+    {
+      "technique": "T1610",
+      "tactic": "execution",
+      "rule": "NX-F-051",
+      "required_telemetry": [
+        "k8s_audit"
+      ],
+      "validation_scenarios": [
+        "SCN-29"
+      ],
+      "test_status": "passed",
+      "confidence": 0.75,
+      "limitations": "Only the first container image is evaluated."
+    },
+    {
+      "technique": "T1611",
+      "tactic": "privilege-escalation",
+      "rule": "NX-F-052",
+      "required_telemetry": [
+        "k8s_audit"
+      ],
+      "validation_scenarios": [
+        "SCN-30"
+      ],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Capabilities like SYS_ADMIN without privileged flag not covered."
+    },
+    {
+      "technique": "T1611",
+      "tactic": "privilege-escalation",
+      "rule": "NX-F-053",
+      "required_telemetry": [
+        "k8s_audit"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.75,
+      "limitations": "Path content not evaluated."
+    },
+    {
+      "technique": "T1609",
+      "tactic": "execution",
+      "rule": "NX-F-054",
+      "required_telemetry": [
+        "k8s_audit"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Ephemeral debug containers not covered."
+    },
+    {
+      "technique": "T1059",
+      "tactic": "execution",
+      "rule": "NX-F-055",
+      "required_telemetry": [
+        "tetragon",
+        "falco"
+      ],
+      "validation_scenarios": [
+        "SCN-31"
+      ],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Workloads without a baseline entry are not evaluated."
+    },
+    {
+      "technique": "T1528",
+      "tactic": "credential-access",
+      "rule": "NX-F-056",
+      "required_telemetry": [
+        "falco"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.65,
+      "limitations": "Depends on Falco ruleset."
+    },
+    {
+      "technique": "T1098",
+      "tactic": "persistence",
+      "rule": "NX-F-057",
+      "required_telemetry": [
+        "k8s_audit"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Aggregated ClusterRoles changes are indirect."
+    },
+    {
+      "technique": "T1552.007",
+      "tactic": "credential-access",
+      "rule": "NX-F-058",
+      "required_telemetry": [
+        "k8s_audit"
+      ],
+      "validation_scenarios": [
+        "SCN-32"
+      ],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Secrets mounted as volumes are not API reads."
+    },
+    {
+      "technique": "T1562.001",
+      "tactic": "defense-evasion",
+      "rule": "NX-F-060",
+      "required_telemetry": [
+        "nexus_heartbeat"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "A sensor never seen reporting is not tracked."
+    },
+    {
+      "technique": "T1110",
+      "tactic": "credential-access",
+      "rule": "NX-G-061",
+      "required_telemetry": [
+        "app",
+        "api_gateway"
+      ],
+      "validation_scenarios": [
+        "SCN-34"
+      ],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Per-source only."
+    },
+    {
+      "technique": "T1078",
+      "tactic": "initial-access",
+      "rule": "NX-G-065",
+      "required_telemetry": [
+        "api_gateway"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Exact-route matching."
+    },
+    {
+      "technique": "T1098",
+      "tactic": "persistence",
+      "rule": "NX-G-066",
+      "required_telemetry": [
+        "app"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.75,
+      "limitations": "Application must emit permission_change events."
+    },
+    {
+      "technique": "T1105",
+      "tactic": "command-and-control",
+      "rule": "NX-G-067",
+      "required_telemetry": [
+        "app"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.55,
+      "limitations": "Reasons are application-defined."
+    },
+    {
+      "technique": "T1190",
+      "tactic": "initial-access",
+      "rule": "NX-G-068",
+      "required_telemetry": [
+        "app",
+        "api_gateway"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Payload content is not inspected (redacted at ingestion)."
+    },
+    {
+      "technique": "T1078",
+      "tactic": "initial-access",
+      "rule": "NX-G-069",
+      "required_telemetry": [
+        "api_gateway"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.65,
+      "limitations": "Exact route baseline."
+    },
+    {
+      "technique": "T1213",
+      "tactic": "collection",
+      "rule": "NX-G-070",
+      "required_telemetry": [
+        "api_gateway"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.6,
+      "limitations": "Department-based baseline only."
+    },
+    {
+      "technique": "T1005",
+      "tactic": "collection",
+      "rule": "NX-H-071",
+      "required_telemetry": [
+        "file_audit",
+        "s3_data_events"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.55,
+      "limitations": "Count-based; no byte volume."
+    },
+    {
+      "technique": "T1005",
+      "tactic": "collection",
+      "rule": "NX-H-072",
+      "required_telemetry": [
+        "file_audit",
+        "s3_data_events"
+      ],
+      "validation_scenarios": [
+        "SCN-37"
+      ],
+      "test_status": "passed",
+      "confidence": 0.95,
+      "limitations": "Only planted canaries."
+    },
+    {
+      "technique": "T1213",
+      "tactic": "collection",
+      "rule": "NX-H-073",
+      "required_telemetry": [
+        "file_audit",
+        "s3_data_events"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.65,
+      "limitations": "Path-prefix definition of protected."
+    },
+    {
+      "technique": "T1213",
+      "tactic": "collection",
+      "rule": "NX-H-075",
+      "required_telemetry": [
+        "db_audit"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Requires DB audit logging."
+    },
+    {
+      "technique": "T1048",
+      "tactic": "exfiltration",
+      "rule": "NX-H-076",
+      "required_telemetry": [
+        "dlp",
+        "data_audit"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Only instrumented transfer channels."
+    },
+    {
+      "technique": "T1005",
+      "tactic": "collection",
+      "rule": "NX-H-077",
+      "required_telemetry": [
+        "s3_data_events",
+        "file_audit"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Path-based."
+    },
+    {
+      "technique": "T1562",
+      "tactic": "defense-evasion",
+      "rule": "NX-H-078",
+      "required_telemetry": [
+        "dlp"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "DLP product must emit change events."
+    },
+    {
+      "technique": "T1530",
+      "tactic": "collection",
+      "rule": "NX-H-079",
+      "required_telemetry": [
+        "db_audit",
+        "s3_data_events"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.55,
+      "limitations": "Static threshold per identity class."
+    },
+    {
+      "technique": "T1565.001",
+      "tactic": "impact",
+      "rule": "NX-H-080",
+      "required_telemetry": [
+        "file_audit"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.65,
+      "limitations": "Will be noisy without owner mapping."
+    },
+    {
+      "technique": "T1562.006",
+      "tactic": "defense-evasion",
+      "rule": "NX-I-081",
+      "required_telemetry": [
+        "nexus_heartbeat"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Hosts never seen are not tracked."
+    },
+    {
+      "technique": "T1562",
+      "tactic": "defense-evasion",
+      "rule": "NX-I-083",
+      "required_telemetry": [
+        "nexus_config_audit"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Requires config audit feed."
+    },
+    {
+      "technique": "T1562.002",
+      "tactic": "defense-evasion",
+      "rule": "NX-I-084",
+      "required_telemetry": [
+        "windows_security"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Linux auditd changes need equivalent mapping."
+    },
+    {
+      "technique": "T1070.001",
+      "tactic": "defense-evasion",
+      "rule": "NX-I-084",
+      "required_telemetry": [
+        "windows_security"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Linux auditd changes need equivalent mapping."
+    },
+    {
+      "technique": "T1562.001",
+      "tactic": "defense-evasion",
+      "rule": "NX-I-086",
+      "required_telemetry": [
+        "nexus_audit"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.85,
+      "limitations": "Platform-internal control."
+    },
+    {
+      "technique": "T1078",
+      "tactic": "initial-access",
+      "rule": "NX-J-091",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [
+        "SCN-38"
+      ],
+      "test_status": "passed",
+      "confidence": 0.85,
+      "limitations": "Requires both detections to carry the same user_id."
+    },
+    {
+      "technique": "T1098",
+      "tactic": "persistence",
+      "rule": "NX-J-091",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [
+        "SCN-38"
+      ],
+      "test_status": "passed",
+      "confidence": 0.85,
+      "limitations": "Requires both detections to carry the same user_id."
+    },
+    {
+      "technique": "T1078",
+      "tactic": "initial-access",
+      "rule": "NX-J-092",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Endpoint detections need user attribution."
+    },
+    {
+      "technique": "T1059",
+      "tactic": "execution",
+      "rule": "NX-J-092",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Endpoint detections need user attribution."
+    },
+    {
+      "technique": "T1078.004",
+      "tactic": "initial-access",
+      "rule": "NX-J-093",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Federated identities must map to the same user_id."
+    },
+    {
+      "technique": "T1021",
+      "tactic": "lateral-movement",
+      "rule": "NX-J-094",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.75,
+      "limitations": "Network detections need host attribution via inventory IP."
+    },
+    {
+      "technique": "T1059",
+      "tactic": "execution",
+      "rule": "NX-J-094",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.75,
+      "limitations": "Network detections need host attribution via inventory IP."
+    },
+    {
+      "technique": "T1190",
+      "tactic": "initial-access",
+      "rule": "NX-J-095",
+      "required_telemetry": [
+        "detections",
+        "vulnerability_scans"
+      ],
+      "validation_scenarios": [
+        "SCN-40"
+      ],
+      "test_status": "passed",
+      "confidence": 0.7,
+      "limitations": "Asset-level, not component-level, relationship."
+    },
+    {
+      "technique": "T1071",
+      "tactic": "command-and-control",
+      "rule": "NX-J-096",
+      "required_telemetry": [
+        "detections",
+        "threat_intel"
+      ],
+      "validation_scenarios": [
+        "SCN-39"
+      ],
+      "test_status": "passed",
+      "confidence": 0.85,
+      "limitations": "Network-only corroboration is not counted by this rule."
+    },
+    {
+      "technique": "T1562.007",
+      "tactic": "defense-evasion",
+      "rule": "NX-J-097",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Actor attribution must match."
+    },
+    {
+      "technique": "T1530",
+      "tactic": "collection",
+      "rule": "NX-J-097",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.8,
+      "limitations": "Actor attribution must match."
+    },
+    {
+      "technique": "T1078",
+      "tactic": "initial-access",
+      "rule": "NX-J-098",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.75,
+      "limitations": "App events need user attribution."
+    },
+    {
+      "technique": "T1610",
+      "tactic": "execution",
+      "rule": "NX-J-099",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.85,
+      "limitations": "Workload naming must be consistent across audit and runtime telemetry."
+    },
+    {
+      "technique": "T1611",
+      "tactic": "privilege-escalation",
+      "rule": "NX-J-099",
+      "required_telemetry": [
+        "detections"
+      ],
+      "validation_scenarios": [],
+      "test_status": "passed",
+      "confidence": 0.85,
+      "limitations": "Workload naming must be consistent across audit and runtime telemetry."
+    }
+  ],
+  "techniques": [
+    "T1005",
+    "T1021",
+    "T1046",
+    "T1048",
+    "T1053.005",
+    "T1059",
+    "T1070.001",
+    "T1071",
+    "T1071.004",
+    "T1078",
+    "T1078.004",
+    "T1098",
+    "T1098.003",
+    "T1105",
+    "T1110",
+    "T1110.001",
+    "T1110.003",
+    "T1112",
+    "T1133",
+    "T1136.001",
+    "T1136.003",
+    "T1190",
+    "T1204.002",
+    "T1213",
+    "T1485",
+    "T1490",
+    "T1526",
+    "T1528",
+    "T1530",
+    "T1535",
+    "T1543.003",
+    "T1547.001",
+    "T1552.007",
+    "T1556",
+    "T1556.006",
+    "T1562",
+    "T1562.001",
+    "T1562.002",
+    "T1562.006",
+    "T1562.007",
+    "T1562.008",
+    "T1565.001",
+    "T1578.002",
+    "T1609",
+    "T1610",
+    "T1611"
+  ],
+  "tactics": {
+    "credential-access": 9,
+    "initial-access": 18,
+    "persistence": 12,
+    "execution": 8,
+    "defense-evasion": 16,
+    "impact": 4,
+    "lateral-movement": 3,
+    "discovery": 2,
+    "command-and-control": 5,
+    "collection": 9,
+    "privilege-escalation": 3,
+    "exfiltration": 1
+  },
+  "unmapped_rules": [
+    "NX-B-011",
+    "NX-C-021",
+    "NX-C-022",
+    "NX-C-029",
+    "NX-E-046",
+    "NX-E-050",
+    "NX-F-059",
+    "NX-G-062",
+    "NX-G-063",
+    "NX-G-064",
+    "NX-H-074",
+    "NX-I-082",
+    "NX-I-085",
+    "NX-I-087",
+    "NX-I-088",
+    "NX-I-089",
+    "NX-I-090",
+    "NX-J-100"
+  ]
+}

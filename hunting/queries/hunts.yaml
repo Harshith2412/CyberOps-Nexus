@@ -1,0 +1,164 @@
+# Version-controlled hunt catalog. `where` uses the Nexus condition DSL; each hunt is also translated to
+# OpenSearch Query DSL by backend/hunting/engine.py (conditions that need inventory/intel context are
+# evaluated in Nexus as post-filters and flagged in the translation).
+hunts:
+# ---------------- Identity and authentication (5)
+- {id: HUNT-ID-01, version: 1, category: identity, name: Accounts with abnormal authentication failures,
+   hypothesis: "An attacker is guessing passwords for specific accounts at a rate below alerting thresholds.",
+   data_sources: [windows_security, linux_auth, vpn], where: [[event_category, eq, authentication], [outcome, eq, failure]],
+   group_by: [user_id], having_min: 3, expected: "Mostly 0-2 failures per account per day; outliers listed.",
+   limitations: "Does not separate typos from guessing.", interpretation: "Accounts at the top with failures from several sources are suspicious.",
+   follow_up: "Pivot to HUNT-ID-02 for the same accounts; check NX-A-001/NX-A-003 alerts."}
+- {id: HUNT-ID-02, version: 1, category: identity, name: Successful logons from sources outside the identity baseline,
+   hypothesis: "Valid credentials are used from infrastructure the user does not normally use.",
+   data_sources: [windows_security, linux_auth, vpn], where: [[event_category, eq, authentication], [outcome, eq, success], [source_ip, nin_baseline, [user_sources, user_id]]],
+   group_by: [user_id, source_ip], expected: "Few rows; travel and new devices appear here.",
+   limitations: "Identities without baseline are excluded.", interpretation: "Unfamiliar internet sources for privileged users are the highest priority.",
+   follow_up: "Check MFA logs and device inventory; open investigation if unexplained."}
+- {id: HUNT-ID-03, version: 1, category: identity, name: Recently modified privileged groups,
+   hypothesis: "Privilege escalation was performed via group membership changes.",
+   data_sources: [windows_security, linux_auth], where: [[event_category, eq, iam], [event_type, eq, group_member_added], [attributes.group, in_ref, admin_groups]],
+   group_by: [attributes.group, user_id], expected: "Only approved admins.",
+   limitations: "Nested groups are not expanded.", interpretation: "Any non-approved member is a finding.",
+   follow_up: "Validate change tickets; consider SOAR-13 removal."}
+- {id: HUNT-ID-04, version: 1, category: identity, name: Logons outside working-hour baselines,
+   hypothesis: "Compromised accounts are used when legitimate owners are offline.",
+   data_sources: [windows_security, vpn], where: [[event_category, eq, authentication], [outcome, eq, success], [user_id, outside_hours, user_hours]],
+   group_by: [user_id], expected: "Some on-call/overtime activity.", limitations: "Static UTC hour baselines.",
+   interpretation: "Combine with source novelty (HUNT-ID-02).", follow_up: "Ask the user's manager about the activity."}
+- {id: HUNT-ID-05, version: 1, category: identity, name: Disabled or departed identities attempting access,
+   hypothesis: "Credentials of departed staff are still in use.",
+   data_sources: [windows_security, linux_auth], where: [[event_category, eq, authentication], [identity.status, eq, disabled]],
+   group_by: [user_id, source_ip], expected: "Zero rows.", limitations: "Depends on inventory status.",
+   interpretation: "Any row needs owner identification of the source.", follow_up: "Find stale jobs/credentials; rotate."}
+# ---------------- Endpoint (5)
+- {id: HUNT-EP-01, version: 1, category: endpoint, name: Processes not on the allowlist,
+   hypothesis: "Unapproved tooling was executed on endpoints.",
+   data_sources: [sysmon, osquery], where: [[event_category, eq, process], [process_name, nin_ref, approved_processes]],
+   group_by: [process_name, hostname], expected: "Rare binaries only.", limitations: "Name-based.",
+   interpretation: "Single-host rare binaries are higher priority than fleet-wide ones.", follow_up: "Hash lookup; YARA scan of collected sample."}
+- {id: HUNT-EP-02, version: 1, category: endpoint, name: Shells spawned by office or server processes,
+   hypothesis: "Document or web exploitation led to command execution.",
+   data_sources: [sysmon, tetragon], where: [[event_category, in, [process, container]], [process_name, in, [powershell.exe, cmd.exe, bash, sh]], [parent_process, nin, [explorer.exe, bash, sshd, sudo, cron, systemd, tini]]],
+   group_by: [hostname, parent_process, process_name], expected: "Few rows.", limitations: "Parent names only.",
+   interpretation: "Office -> shell is high priority.", follow_up: "Collect process tree (SOAR-19)."}
+- {id: HUNT-EP-03, version: 1, category: endpoint, name: Execution from user-writable temporary paths,
+   hypothesis: "Payloads are staged in temp/download folders.",
+   data_sources: [sysmon, osquery], where: [[event_category, eq, process], [file_path, regex, "(\\\\Temp\\\\|\\\\Downloads\\\\|^/tmp/|^/dev/shm/)"]],
+   group_by: [hostname, file_path], expected: "Installers.", limitations: "Path-based.",
+   interpretation: "Unsigned binaries in Temp executed by users.", follow_up: "Retrieve file metadata; YARA."}
+- {id: HUNT-EP-04, version: 1, category: endpoint, name: Persistence mechanisms created without change ids,
+   hypothesis: "Persistence was installed (services, tasks, run keys).",
+   data_sources: [windows_security, sysmon], where: [[event_category, eq, configuration], [event_type, in, [service_created, scheduled_task_created, scheduled_task_modified, startup_modified]], [change_id, not_approved, approved_changes]],
+   group_by: [hostname, event_type], expected: "Rare.", limitations: "Change ids must be propagated.",
+   interpretation: "Hosts with multiple mechanisms are priority.", follow_up: "Export configs as evidence."}
+- {id: HUNT-EP-05, version: 1, category: endpoint, name: Hosts missing or interrupting security telemetry,
+   hypothesis: "Monitoring was tampered with to hide activity.",
+   data_sources: [nexus_heartbeat, wazuh], where: [[event_category, eq, telemetry], [event_type, in, [agent_stopped, log_forwarder_stopped]]],
+   group_by: [hostname], expected: "Maintenance only.", limitations: "Silent failures show as heartbeat gaps (NX-I-081/082).",
+   interpretation: "Stops without change ids.", follow_up: "Correlate with other activity on the host in the gap."}
+# ---------------- Network (5)
+- {id: HUNT-NET-01, version: 1, category: network, name: Communication outside approved zone flows,
+   hypothesis: "Segmentation is bypassed for lateral movement or exfiltration.",
+   data_sources: [firewall, zeek_conn], where: [[event_category, eq, network], [network_zone, exists], [destination_zone, exists], [[network_zone, destination_zone], nin_ref, approved_flows]],
+   group_by: [network_zone, destination_zone, source_ip], expected: "Zero allowed flows.", limitations: "Zone mapping from IP plan.",
+   interpretation: "Allowed (success) unapproved flows indicate firewall misconfiguration.", follow_up: "Review firewall rule; SOAR-14 if malicious."}
+- {id: HUNT-NET-02, version: 1, category: network, name: Assets communicating with threat-intelligence indicators,
+   hypothesis: "Hosts contact known-bad infrastructure.",
+   data_sources: [zeek_conn, zeek_dns], where: [[event_category, in, [network, dns]], ["*", any, [[destination_ip, ioc, {type: ip, min_confidence: 0}], [destination_domain, ioc, {type: domain, min_confidence: 0}]]]],
+   group_by: [source_ip], expected: "Few rows; includes low-confidence matches.", limitations: "Indicator quality.",
+   interpretation: "Low-confidence-only matches are leads, not findings.", follow_up: "Check indicator provenance and process attribution."}
+- {id: HUNT-NET-03, version: 1, category: network, name: Admin protocols from non-management zones,
+   hypothesis: "Remote administration originates outside the jump host.",
+   data_sources: [zeek_conn, firewall], where: [[event_category, eq, network], [destination_port, in_ref, admin_ports], [network_zone, nin_ref, admin_source_zones]],
+   group_by: [source_ip, destination_ip, destination_port], expected: "Engineers to build servers.", limitations: "Port-based.",
+   interpretation: "Workstation-to-DC RDP is high priority.", follow_up: "Session recording review."}
+- {id: HUNT-NET-04, version: 1, category: network, name: Top DNS talkers and unapproved domains,
+   hypothesis: "DNS is used for tunnelling or to reach new infrastructure.",
+   data_sources: [zeek_dns], where: [[event_category, eq, dns], [destination_domain, not_suffix_ref, approved_domains]],
+   group_by: [source_ip, destination_domain], expected: "New SaaS.", limitations: "No entropy scoring.",
+   interpretation: "Long random subdomains suggest tunnelling.", follow_up: "Domain reputation; block via SOAR-14 if malicious."}
+- {id: HUNT-NET-05, version: 1, category: network, name: Hosts with many denied connections,
+   hypothesis: "A host is scanning or beaconing to blocked destinations.",
+   data_sources: [firewall, zeek_conn], where: [[event_category, eq, network], [outcome, eq, denied]],
+   group_by: [source_ip], having_min: 5, expected: "Misconfigured apps.", limitations: "Deny logging required.",
+   interpretation: "Many distinct destinations suggests scanning.", follow_up: "Pivot to process on the host."}
+# ---------------- Cloud (5)
+- {id: HUNT-CL-01, version: 1, category: cloud, name: IAM changes by non-provisioning identities,
+   hypothesis: "IAM is modified outside the deployment pipeline.",
+   data_sources: [cloudtrail], where: [[event_category, eq, cloud], [cloud_action, in_ref, privileged_cloud_actions], [user_id, nin_ref, cloud_provisioners]],
+   group_by: [user_id, cloud_action], expected: "Rare break-glass use.", limitations: "AWS only.",
+   interpretation: "Self-granted permissions are critical.", follow_up: "IR-11."}
+- {id: HUNT-CL-02, version: 1, category: cloud, name: Cloud API activity outside approved regions,
+   hypothesis: "Resources are being created in unmonitored regions.",
+   data_sources: [cloudtrail], where: [[event_category, eq, cloud], [cloud_region, nin_ref, approved_regions]],
+   group_by: [user_id, cloud_region], expected: "Zero.", limitations: "Needs org trail.",
+   interpretation: "RunInstances in new regions suggests mining.", follow_up: "Inventory resources in region."}
+- {id: HUNT-CL-03, version: 1, category: cloud, name: Denied cloud API calls by identity,
+   hypothesis: "A principal is enumerating permissions.",
+   data_sources: [cloudtrail], where: [[event_category, eq, cloud], [outcome, eq, denied]],
+   group_by: [user_id], having_min: 3, expected: "Deploy misconfigurations.", limitations: "Only AccessDenied.",
+   interpretation: "Diverse denied services suggests enumeration.", follow_up: "IR-12."}
+- {id: HUNT-CL-04, version: 1, category: cloud, name: Exposure and logging control changes,
+   hypothesis: "Defensive cloud controls were weakened.",
+   data_sources: [cloudtrail], where: [[event_category, eq, cloud], [cloud_action, in, [PutBucketAcl, PutBucketPolicy, DeletePublicAccessBlock, StopLogging, DeleteTrail, PutRetentionPolicy, AuthorizeSecurityGroupIngress, DeleteBucketEncryption]]],
+   group_by: [cloud_action, resource_id], expected: "Pipeline changes.", limitations: "Content not diffed.",
+   interpretation: "Changes by humans need tickets.", follow_up: "IR-13/IR-14."}
+- {id: HUNT-CL-05, version: 1, category: cloud, name: Access key usage by key id,
+   hypothesis: "Dormant or leaked keys are in use.",
+   data_sources: [cloudtrail], where: [[event_category, eq, cloud], [attributes.access_key_id, exists]],
+   group_by: [attributes.access_key_id, user_id, source_ip], expected: "Known automation.", limitations: "Console sessions have no key id.",
+   interpretation: "Keys used from new IPs or after long dormancy.", follow_up: "SOAR-16 deactivation."}
+# ---------------- Kubernetes (3)
+- {id: HUNT-K8S-01, version: 1, category: kubernetes, name: Workloads deviating from approved images or security context,
+   hypothesis: "Unapproved or privileged workloads were deployed.",
+   data_sources: [k8s_audit], where: [[event_category, eq, kubernetes], [action, in, [create, update, patch]], ["*", any, [[container_image, nin_ref, approved_images], [attributes.privileged, eq, true], [attributes.host_path, eq, true]]], [kubernetes_namespace, nin_ref, security_namespaces]],
+   group_by: [kubernetes_namespace, workload_id, user_id], expected: "Zero.", limitations: "First container only.",
+   interpretation: "Admitted (success) rows are higher priority than denied.", follow_up: "IR-15."}
+- {id: HUNT-K8S-02, version: 1, category: kubernetes, name: Exec sessions and secret reads by identity,
+   hypothesis: "Interactive access or credential harvesting inside the cluster.",
+   data_sources: [k8s_audit], where: [[event_category, eq, kubernetes], ["*", any, [[attributes.subresource, eq, exec], [attributes.resource, eq, secrets]]]],
+   group_by: [user_id, kubernetes_namespace], expected: "Controllers and on-call.", limitations: "Mounted secrets invisible.",
+   interpretation: "Service accounts reading secrets in other namespaces.", follow_up: "IR-16."}
+- {id: HUNT-K8S-03, version: 1, category: kubernetes, name: Runtime alerts and unexpected process executions,
+   hypothesis: "Containers run processes outside their purpose.",
+   data_sources: [falco, tetragon], where: [[event_category, eq, container]],
+   group_by: [workload_id, process_name], expected: "Baseline processes.", limitations: "Sensor coverage.",
+   interpretation: "Shells/network tools in app containers.", follow_up: "SOAR-18 isolation (approval)."}
+# ---------------- Application (3)
+- {id: HUNT-APP-01, version: 1, category: application, name: Admin route access by non-admins,
+   hypothesis: "Broken access control is being probed.",
+   data_sources: [api_gateway], where: [[event_category, eq, application], [api_route, in_ref, admin_routes], [user_id, nin_ref, approved_admins]],
+   group_by: [user_id, api_route, http_status], expected: "Zero 2xx rows.", limitations: "Exact routes.",
+   interpretation: "2xx responses mean a real access-control failure.", follow_up: "IR-17; notify app owner."}
+- {id: HUNT-APP-02, version: 1, category: application, name: Cross-tenant denials and validation errors by client,
+   hypothesis: "IDOR or injection probing against tenant boundaries.",
+   data_sources: [app], where: [[event_category, eq, application], [attributes.event, in, [cross_tenant_denied, validation_error, upload_rejected]]],
+   group_by: [source_ip, user_id, attributes.event], expected: "Low counts.", limitations: "App must emit events.",
+   interpretation: "Same client across multiple event types.", follow_up: "WAF review."}
+- {id: HUNT-APP-03, version: 1, category: application, name: Sensitive routes accessed outside owning departments,
+   hypothesis: "Users access payroll/HR data without need-to-know.",
+   data_sources: [api_gateway], where: [[event_category, eq, application], [api_route, regex, "^/api/v1/(payroll|hr/records|ledger/accounts)"], [identity.department, nin, [Human Resources, Finance]]],
+   group_by: [user_id, api_route], expected: "Admins/service accounts.", limitations: "Department-based.",
+   interpretation: "Combine with authentication anomalies (HUNT-MS-03).", follow_up: "Data-owner review."}
+# ---------------- Multi-source (4) — run over detection events re-injected by the engine
+- {id: HUNT-MS-01, version: 1, category: multi_source, name: Assets with both high-risk vulnerabilities and detections,
+   hypothesis: "Vulnerable assets show suspicious activity.",
+   data_sources: [detections, vulnerability_scans], where: [[event_category, eq, detection], [asset_id, vuln_gte, 7.0]],
+   group_by: [asset_id, rule_id], expected: "Few rows.", limitations: "Asset-level relation only.",
+   interpretation: "Does not prove exploitation.", follow_up: "IR-19."}
+- {id: HUNT-MS-02, version: 1, category: multi_source, name: Repeated detections involving the same user,
+   hypothesis: "One identity is the common thread in multiple alerts.",
+   data_sources: [detections], where: [[event_category, eq, detection], [user_id, exists]],
+   group_by: [user_id], distinct: rule_id, having_min: 2, expected: "Few users.", limitations: "Attribution quality.",
+   interpretation: "Users across categories A+G or A+D are priority.", follow_up: "Open incident if not already grouped."}
+- {id: HUNT-MS-03, version: 1, category: multi_source, name: Sensitive data access by identities with authentication anomalies,
+   hypothesis: "Compromised identities are used to access sensitive data.",
+   data_sources: [detections], where: [[event_category, eq, detection], [attributes.rule_category, in, [A, H]]],
+   group_by: [user_id], distinct: attributes.rule_category, having_min: 2, expected: "Zero or few.", limitations: "Needs both categories.",
+   interpretation: "Strong lead for data-exposure incident.", follow_up: "IR-18."}
+- {id: HUNT-MS-04, version: 1, category: multi_source, name: Repeated detections involving the same host,
+   hypothesis: "A host is repeatedly involved in independent detections.",
+   data_sources: [detections], where: [[event_category, eq, detection], [hostname, exists]],
+   group_by: [hostname], distinct: rule_id, having_min: 2, expected: "Few hosts.", limitations: "Network attribution by IP.",
+   interpretation: "Critical assets first.", follow_up: "Consider endpoint containment (SOAR-09)."}

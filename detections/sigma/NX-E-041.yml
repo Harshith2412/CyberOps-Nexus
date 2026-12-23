@@ -1,0 +1,29 @@
+title: Unexpected public storage configuration
+id: 62d1f3b1-18d1-5b47-9b5d-29e05f04a72b
+status: experimental
+description: Bucket ACL/policy change granting public access on a bucket not approved
+  to be public.
+references:
+- nexus:NX-E-041
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1530
+logsource:
+  product: nexus_ncse
+  category: cloud
+detection:
+  selection:
+    cloud_action:
+    - PutBucketAcl
+    - PutBucketPolicy
+    - DeletePublicAccessBlock
+    outcome: success
+    attributes.request|re: 'public-read|AllUsers|''Principal'': ''\*''|DeletePublicAccessBlock|''public'':
+      True'
+  filter:
+    resource_id: s3://nwm-public-site
+  condition: selection and not filter
+falsepositives:
+- Intentional static-site buckets (excluded by resource).
+level: critical

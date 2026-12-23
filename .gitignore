@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.coverage
+.env
+evaluation/work/
+reports/backup/
+dist/
+infrastructure/compose/pg_password.txt
+*.sqlite
+*.sqlite-*

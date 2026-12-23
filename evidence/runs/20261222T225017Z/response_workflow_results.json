@@ -1,0 +1,1318 @@
+{
+  "dev": {
+    "exercises": [
+      {
+        "scenario": "SCN-16",
+        "operation": "isolate_endpoint",
+        "target": "WS-SEC-09",
+        "steps": [
+          "triage",
+          "investigation",
+          "incident_declared",
+          "containment_requested",
+          "approval",
+          "containment_executed",
+          "remediation",
+          "recovery",
+          "independent_verification",
+          "closure",
+          "post_incident_review"
+        ],
+        "incident_id": "INC-FBB6A3530E",
+        "dry_run": {
+          "operation": "isolate_endpoint",
+          "description": "Network-isolate a lab endpoint",
+          "target": "WS-SEC-09",
+          "params": {},
+          "current_state": {
+            "isolated": false
+          },
+          "intended_change": "isolate_endpoint on WS-SEC-09",
+          "impact": "low",
+          "affected": [
+            "Security Operations",
+            "owner quinn.hart"
+          ],
+          "reversible": true,
+          "rollback_policy": "rollback",
+          "compensation": "inverse operation release_endpoint",
+          "requires_approval": true
+        },
+        "execute_wall_ms": 1.259,
+        "job": {
+          "job_id": "JOB-a95ddd8179ab4c98",
+          "state": "succeeded",
+          "attempts": 1,
+          "verification": {
+            "passed": true,
+            "observed": {
+              "isolated": true
+            },
+            "at": "2026-11-03T16:14:13.491Z",
+            "method": "independent observe() read after apply"
+          },
+          "rollback": null,
+          "escalation": null,
+          "duration_ms": 0.588
+        },
+        "release_job": {
+          "job_id": "JOB-bc0c94ba4f6e4334",
+          "operation": "release_endpoint",
+          "state": "succeeded",
+          "verification": {
+            "passed": true,
+            "observed": {
+              "isolated": false
+            },
+            "at": "2026-11-03T16:20:13.491Z",
+            "method": "independent observe() read after apply"
+          }
+        },
+        "recovery_validation": true,
+        "outcome": "resolved",
+        "incident_state": "post_incident_review"
+      },
+      {
+        "scenario": "SCN-38",
+        "operation": "remove_group_member",
+        "target": "jamal.reed",
+        "steps": [
+          "triage",
+          "investigation",
+          "incident_declared",
+          "containment_requested",
+          "approval",
+          "containment_executed",
+          "remediation",
+          "recovery",
+          "independent_verification",
+          "closure",
+          "post_incident_review"
+        ],
+        "incident_id": "INC-AA19EB7785",
+        "dry_run": {
+          "operation": "remove_group_member",
+          "description": "Remove unauthorized privileged membership",
+          "target": "jamal.reed",
+          "params": {
+            "group": "Domain Admins"
+          },
+          "current_state": {
+            "enabled": true,
+            "sessions": [],
+            "groups": [
+              "Domain Admins"
+            ]
+          },
+          "intended_change": "remove_group_member on jamal.reed",
+          "impact": "medium",
+          "affected": [
+            "Security Operations"
+          ],
+          "reversible": true,
+          "rollback_policy": "rollback",
+          "compensation": "manual restore",
+          "requires_approval": true
+        },
+        "execute_wall_ms": 0.994,
+        "job": {
+          "job_id": "JOB-1b74e59b37b14693",
+          "state": "succeeded",
+          "attempts": 1,
+          "verification": {
+            "passed": true,
+            "observed": {
+              "enabled": true,
+              "sessions": [],
+              "groups": []
+            },
+            "at": "2026-11-03T16:42:13.491Z",
+            "method": "independent observe() read after apply"
+          },
+          "rollback": null,
+          "escalation": null,
+          "duration_ms": 0.217
+        },
+        "recovery_validation": true,
+        "outcome": "resolved",
+        "incident_state": "post_incident_review"
+      },
+      {
+        "scenario": "SCN-41",
+        "operation": "isolate_endpoint",
+        "target": "WS-FIN-03",
+        "steps": [
+          "triage",
+          "investigation",
+          "incident_declared",
+          "containment_requested",
+          "approval",
+          "containment_executed",
+          "remediation",
+          "recovery",
+          "independent_verification",
+          "closure",
+          "post_incident_review"
+        ],
+        "incident_id": "INC-44A1B68303",
+        "dry_run": {
+          "operation": "isolate_endpoint",
+          "description": "Network-isolate a lab endpoint",
+          "target": "WS-FIN-03",
+          "params": {},
+          "current_state": {
+            "isolated": false
+          },
+          "intended_change": "isolate_endpoint on WS-FIN-03",
+          "impact": "low",
+          "affected": [
+            "Finance",
+            "owner emeka.obi"
+          ],
+          "reversible": true,
+          "rollback_policy": "rollback",
+          "compensation": "inverse operation release_endpoint",
+          "requires_approval": true
+        },
+        "execute_wall_ms": 0.766,
+        "job": {
+          "job_id": "JOB-36ff91269f2043c9",
+          "state": "succeeded",
+          "attempts": 1,
+          "verification": {
+            "passed": true,
+            "observed": {
+              "isolated": true
+            },
+            "at": "2026-11-03T17:08:13.491Z",
+            "method": "independent observe() read after apply"
+          },
+          "rollback": null,
+          "escalation": null,
+          "duration_ms": 0.224
+        },
+        "release_job": {
+          "job_id": "JOB-5771dbb75d894a86",
+          "operation": "release_endpoint",
+          "state": "succeeded",
+          "verification": {
+            "passed": true,
+            "observed": {
+              "isolated": false
+            },
+            "at": "2026-11-03T17:14:13.491Z",
+            "method": "independent observe() read after apply"
+          }
+        },
+        "recovery_validation": true,
+        "outcome": "resolved",
+        "incident_state": "post_incident_review"
+      },
+      {
+        "scenario": "SCN-42",
+        "operation": "deactivate_access_key",
+        "target": "AKIAEXAMPLEDORMANT02",
+        "steps": [
+          "triage",
+          "investigation",
+          "incident_declared",
+          "containment_requested",
+          "approval"
+        ],
+        "incident_id": "INC-1E8CB26F6C",
+        "dry_run": {
+          "operation": "deactivate_access_key",
+          "description": "Deactivate a (simulated) cloud access key",
+          "target": "AKIAEXAMPLEDORMANT02",
+          "params": {},
+          "current_state": {
+            "status": "Active"
+          },
+          "intended_change": "deactivate_access_key on AKIAEXAMPLEDORMANT02",
+          "impact": "unknown",
+          "affected": [],
+          "reversible": true,
+          "rollback_policy": "rollback",
+          "compensation": "manual restore",
+          "requires_approval": true
+        },
+        "execute_wall_ms": 1.0,
+        "job": {
+          "job_id": "JOB-0d483064156545c4",
+          "state": "rolled_back",
+          "attempts": 1,
+          "verification": {
+            "passed": false,
+            "observed": {
+              "status": "Active"
+            },
+            "at": "2026-11-03T17:36:13.491Z",
+            "method": "independent observe() read after apply"
+          },
+          "rollback": {
+            "attempted": true,
+            "restored_state": {
+              "status": "Active"
+            },
+            "consistent": true
+          },
+          "escalation": null,
+          "duration_ms": 0.391
+        },
+        "failure_handling": {
+          "incident_id": "INC-1E8CB26F6C",
+          "action": "escalated",
+          "jobs": [
+            [
+              "JOB-0d483064156545c4",
+              "rolled_back"
+            ]
+          ]
+        },
+        "outcome": "response rolled_back; incident escalated",
+        "incident_state": "escalated"
+      }
+    ],
+    "safety_checks": [
+      {
+        "check": "low-confidence indicator cannot justify containment",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "ResponseError: indicator cannot justify containment: indicator confidence 30 below 80"
+      },
+      {
+        "check": "expired indicator cannot justify containment",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "ResponseError: indicator cannot justify containment: no indicator"
+      },
+      {
+        "check": "non-allowlisted operation rejected",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "ResponseError: operation 'run_shell' is not allowlisted"
+      },
+      {
+        "check": "out-of-scope target rejected",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "ResponseError: target 'prod-web-real-01' is outside the authorized environment scope"
+      },
+      {
+        "check": "parameter injection rejected",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "ResponseError: invalid parameters for remove_group_member; allowed ['group']"
+      },
+      {
+        "check": "analyst role cannot request response",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "PermissionError: role cannot request response actions"
+      },
+      {
+        "check": "high-confidence active indicator accepted for request (dry-run)",
+        "expected": "allowed",
+        "observed": "pending_approval",
+        "passed": true,
+        "detail": "unknown"
+      },
+      {
+        "check": "idempotency key returns existing job",
+        "expected": "JOB-43822914c9684e7d",
+        "observed": "JOB-43822914c9684e7d",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "execution without approval refused",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "PermissionError: execution refused: no valid approval"
+      },
+      {
+        "check": "requester cannot self-approve",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "PermissionError: requester cannot approve their own response action"
+      },
+      {
+        "check": "expired approval refused at execution",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "PermissionError: execution refused: approval expired"
+      },
+      {
+        "check": "closure without evidence rejected",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "IncidentError: closure rejected: at least one evidence record is required"
+      },
+      {
+        "check": "evidence tampering detected by hash verification",
+        "expected": "mismatch",
+        "observed": "mismatch",
+        "passed": true,
+        "detail": "EVD-05a11ef372554ebb"
+      },
+      {
+        "check": "platform assurance rule NX-I-085 fired on audit event",
+        "expected": "alert",
+        "observed": "alert",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "platform assurance rule NX-I-087 fired on audit event",
+        "expected": "alert",
+        "observed": "alert",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "platform assurance rule NX-I-088 fired on audit event",
+        "expected": "alert",
+        "observed": "alert",
+        "passed": true,
+        "detail": null
+      }
+    ],
+    "workflow_runs": [
+      {
+        "workflow": "SOAR-05",
+        "name": "Automatic incident creation",
+        "at": "2026-11-03T16:00:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": null
+      },
+      {
+        "workflow": "SOAR-07",
+        "name": "Investigation task assignment",
+        "at": "2026-11-03T16:02:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-FBB6A3530E"
+      },
+      {
+        "workflow": "SOAR-08",
+        "name": "Analyst notification",
+        "at": "2026-11-03T16:02:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": null
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T16:04:13.491Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-5342a34a3bbb4849"
+      },
+      {
+        "workflow": "SOAR-06",
+        "name": "Incident severity reassessment",
+        "at": "2026-11-03T16:06:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-FBB6A3530E"
+      },
+      {
+        "workflow": "SOAR-09",
+        "name": "Approved test endpoint containment",
+        "at": "2026-11-03T16:08:13.491Z",
+        "actor": "inv.alex",
+        "status": "pending_approval",
+        "result_ref": "JOB-a95ddd8179ab4c98"
+      },
+      {
+        "workflow": "SOAR-20",
+        "name": "Recovery validation and incident closure preparation",
+        "at": "2026-11-03T16:22:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-FBB6A3530E"
+      },
+      {
+        "workflow": "SOAR-22",
+        "name": "Post-incident hardening recommendation",
+        "at": "2026-11-03T16:26:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-FBB6A3530E"
+      },
+      {
+        "workflow": "SOAR-07",
+        "name": "Investigation task assignment",
+        "at": "2026-11-03T16:30:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-AA19EB7785"
+      },
+      {
+        "workflow": "SOAR-08",
+        "name": "Analyst notification",
+        "at": "2026-11-03T16:30:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": null
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T16:32:13.491Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-05a11ef372554ebb"
+      },
+      {
+        "workflow": "SOAR-06",
+        "name": "Incident severity reassessment",
+        "at": "2026-11-03T16:34:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-AA19EB7785"
+      },
+      {
+        "workflow": "SOAR-13",
+        "name": "Approved removal of unauthorized privileged membership",
+        "at": "2026-11-03T16:36:13.491Z",
+        "actor": "inv.alex",
+        "status": "pending_approval",
+        "result_ref": "JOB-1b74e59b37b14693"
+      },
+      {
+        "workflow": "SOAR-20",
+        "name": "Recovery validation and incident closure preparation",
+        "at": "2026-11-03T16:48:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-AA19EB7785"
+      },
+      {
+        "workflow": "SOAR-22",
+        "name": "Post-incident hardening recommendation",
+        "at": "2026-11-03T16:52:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-AA19EB7785"
+      },
+      {
+        "workflow": "SOAR-07",
+        "name": "Investigation task assignment",
+        "at": "2026-11-03T16:56:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-44A1B68303"
+      },
+      {
+        "workflow": "SOAR-08",
+        "name": "Analyst notification",
+        "at": "2026-11-03T16:56:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": null
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T16:58:13.491Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-8223fe2f2ae2429f"
+      },
+      {
+        "workflow": "SOAR-06",
+        "name": "Incident severity reassessment",
+        "at": "2026-11-03T17:00:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-44A1B68303"
+      },
+      {
+        "workflow": "SOAR-09",
+        "name": "Approved test endpoint containment",
+        "at": "2026-11-03T17:02:13.491Z",
+        "actor": "inv.alex",
+        "status": "pending_approval",
+        "result_ref": "JOB-36ff91269f2043c9"
+      },
+      {
+        "workflow": "SOAR-20",
+        "name": "Recovery validation and incident closure preparation",
+        "at": "2026-11-03T17:16:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-44A1B68303"
+      },
+      {
+        "workflow": "SOAR-22",
+        "name": "Post-incident hardening recommendation",
+        "at": "2026-11-03T17:20:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-44A1B68303"
+      },
+      {
+        "workflow": "SOAR-07",
+        "name": "Investigation task assignment",
+        "at": "2026-11-03T17:24:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-1E8CB26F6C"
+      },
+      {
+        "workflow": "SOAR-08",
+        "name": "Analyst notification",
+        "at": "2026-11-03T17:24:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": null
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T17:26:13.491Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-5c35b5a4c3f64fb4"
+      },
+      {
+        "workflow": "SOAR-06",
+        "name": "Incident severity reassessment",
+        "at": "2026-11-03T17:28:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-1E8CB26F6C"
+      },
+      {
+        "workflow": "SOAR-16",
+        "name": "Approved simulated cloud access key deactivation",
+        "at": "2026-11-03T17:30:13.491Z",
+        "actor": "inv.alex",
+        "status": "pending_approval",
+        "result_ref": "JOB-0d483064156545c4"
+      },
+      {
+        "workflow": "SOAR-21",
+        "name": "Failed response rollback or escalation",
+        "at": "2026-11-03T17:36:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-1E8CB26F6C"
+      },
+      {
+        "workflow": "SOAR-22",
+        "name": "Post-incident hardening recommendation",
+        "at": "2026-11-03T17:36:13.491Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-1E8CB26F6C"
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T18:07:13.491Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-836caefd8edd467b"
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T18:07:13.491Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-b0cb6b5a37074fe4"
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T18:07:13.491Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-aebef09b0cf74326"
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T18:07:13.491Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-c29c659fb7474f3c"
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T18:07:13.491Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-f5914457943940b3"
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T18:07:13.491Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-35193767b6974abd"
+      }
+    ],
+    "summary": {
+      "jobs": 7,
+      "states": {
+        "succeeded": 5,
+        "rolled_back": 1,
+        "expired": 1
+      },
+      "executions": 6,
+      "success_rate": 0.8333,
+      "execution_ms_median": 0.2745
+    }
+  },
+  "heldout": {
+    "exercises": [
+      {
+        "scenario": "SCN-16",
+        "operation": "isolate_endpoint",
+        "target": "WS-INF-05",
+        "steps": [
+          "triage",
+          "investigation",
+          "incident_declared",
+          "containment_requested",
+          "approval",
+          "containment_executed",
+          "remediation",
+          "recovery",
+          "independent_verification",
+          "closure",
+          "post_incident_review"
+        ],
+        "incident_id": "INC-4445C864E9",
+        "dry_run": {
+          "operation": "isolate_endpoint",
+          "description": "Network-isolate a lab endpoint",
+          "target": "WS-INF-05",
+          "params": {},
+          "current_state": {
+            "isolated": false
+          },
+          "intended_change": "isolate_endpoint on WS-INF-05",
+          "impact": "medium",
+          "affected": [
+            "Information Technology",
+            "owner ines.costa"
+          ],
+          "reversible": true,
+          "rollback_policy": "rollback",
+          "compensation": "inverse operation release_endpoint",
+          "requires_approval": true
+        },
+        "execute_wall_ms": 0.895,
+        "job": {
+          "job_id": "JOB-4cf61c45faf14297",
+          "state": "succeeded",
+          "attempts": 1,
+          "verification": {
+            "passed": true,
+            "observed": {
+              "isolated": true
+            },
+            "at": "2026-11-03T16:13:56.706Z",
+            "method": "independent observe() read after apply"
+          },
+          "rollback": null,
+          "escalation": null,
+          "duration_ms": 0.299
+        },
+        "release_job": {
+          "job_id": "JOB-6a10cbde37624cca",
+          "operation": "release_endpoint",
+          "state": "succeeded",
+          "verification": {
+            "passed": true,
+            "observed": {
+              "isolated": false
+            },
+            "at": "2026-11-03T16:19:56.706Z",
+            "method": "independent observe() read after apply"
+          }
+        },
+        "recovery_validation": true,
+        "outcome": "resolved",
+        "incident_state": "post_incident_review"
+      },
+      {
+        "scenario": "SCN-38",
+        "operation": "remove_group_member",
+        "target": "omar.farah",
+        "steps": [
+          "triage",
+          "investigation",
+          "incident_declared",
+          "containment_requested",
+          "approval",
+          "containment_executed",
+          "remediation",
+          "recovery",
+          "independent_verification",
+          "closure",
+          "post_incident_review"
+        ],
+        "incident_id": "INC-A44C08B82C",
+        "dry_run": {
+          "operation": "remove_group_member",
+          "description": "Remove unauthorized privileged membership",
+          "target": "omar.farah",
+          "params": {
+            "group": "Domain Admins"
+          },
+          "current_state": {
+            "enabled": true,
+            "sessions": [],
+            "groups": [
+              "Domain Admins"
+            ]
+          },
+          "intended_change": "remove_group_member on omar.farah",
+          "impact": "medium",
+          "affected": [
+            "Engineering"
+          ],
+          "reversible": true,
+          "rollback_policy": "rollback",
+          "compensation": "manual restore",
+          "requires_approval": true
+        },
+        "execute_wall_ms": 0.769,
+        "job": {
+          "job_id": "JOB-0cb91e8168dc4497",
+          "state": "succeeded",
+          "attempts": 1,
+          "verification": {
+            "passed": true,
+            "observed": {
+              "enabled": true,
+              "sessions": [],
+              "groups": []
+            },
+            "at": "2026-11-03T16:41:56.706Z",
+            "method": "independent observe() read after apply"
+          },
+          "rollback": null,
+          "escalation": null,
+          "duration_ms": 0.252
+        },
+        "recovery_validation": true,
+        "outcome": "resolved",
+        "incident_state": "post_incident_review"
+      },
+      {
+        "scenario": "SCN-41",
+        "operation": "isolate_endpoint",
+        "target": "WS-OPE-04",
+        "steps": [
+          "triage",
+          "investigation",
+          "incident_declared",
+          "containment_requested",
+          "approval",
+          "containment_executed",
+          "remediation",
+          "recovery",
+          "independent_verification",
+          "closure",
+          "post_incident_review"
+        ],
+        "incident_id": "INC-0F5D88BE9C",
+        "dry_run": {
+          "operation": "isolate_endpoint",
+          "description": "Network-isolate a lab endpoint",
+          "target": "WS-OPE-04",
+          "params": {},
+          "current_state": {
+            "isolated": false
+          },
+          "intended_change": "isolate_endpoint on WS-OPE-04",
+          "impact": "medium",
+          "affected": [
+            "Operations",
+            "owner gita.rao"
+          ],
+          "reversible": true,
+          "rollback_policy": "rollback",
+          "compensation": "inverse operation release_endpoint",
+          "requires_approval": true
+        },
+        "execute_wall_ms": 0.669,
+        "job": {
+          "job_id": "JOB-0b2eeccc1a9b499f",
+          "state": "succeeded",
+          "attempts": 1,
+          "verification": {
+            "passed": true,
+            "observed": {
+              "isolated": true
+            },
+            "at": "2026-11-03T17:07:56.706Z",
+            "method": "independent observe() read after apply"
+          },
+          "rollback": null,
+          "escalation": null,
+          "duration_ms": 0.334
+        },
+        "release_job": {
+          "job_id": "JOB-7215656894fa4d45",
+          "operation": "release_endpoint",
+          "state": "succeeded",
+          "verification": {
+            "passed": true,
+            "observed": {
+              "isolated": false
+            },
+            "at": "2026-11-03T17:13:56.706Z",
+            "method": "independent observe() read after apply"
+          }
+        },
+        "recovery_validation": true,
+        "outcome": "resolved",
+        "incident_state": "post_incident_review"
+      },
+      {
+        "scenario": "SCN-42",
+        "operation": "deactivate_access_key",
+        "target": "AKIAEXAMPLEDORMANT02",
+        "steps": [
+          "triage",
+          "investigation",
+          "incident_declared",
+          "containment_requested",
+          "approval"
+        ],
+        "incident_id": "INC-88234F8BD3",
+        "dry_run": {
+          "operation": "deactivate_access_key",
+          "description": "Deactivate a (simulated) cloud access key",
+          "target": "AKIAEXAMPLEDORMANT02",
+          "params": {},
+          "current_state": {
+            "status": "Active"
+          },
+          "intended_change": "deactivate_access_key on AKIAEXAMPLEDORMANT02",
+          "impact": "unknown",
+          "affected": [],
+          "reversible": true,
+          "rollback_policy": "rollback",
+          "compensation": "manual restore",
+          "requires_approval": true
+        },
+        "execute_wall_ms": 0.727,
+        "job": {
+          "job_id": "JOB-29bcc94784de4df2",
+          "state": "rolled_back",
+          "attempts": 1,
+          "verification": {
+            "passed": false,
+            "observed": {
+              "status": "Active"
+            },
+            "at": "2026-11-03T17:35:56.706Z",
+            "method": "independent observe() read after apply"
+          },
+          "rollback": {
+            "attempted": true,
+            "restored_state": {
+              "status": "Active"
+            },
+            "consistent": true
+          },
+          "escalation": null,
+          "duration_ms": 0.216
+        },
+        "failure_handling": {
+          "incident_id": "INC-88234F8BD3",
+          "action": "escalated",
+          "jobs": [
+            [
+              "JOB-29bcc94784de4df2",
+              "rolled_back"
+            ]
+          ]
+        },
+        "outcome": "response rolled_back; incident escalated",
+        "incident_state": "escalated"
+      }
+    ],
+    "safety_checks": [
+      {
+        "check": "low-confidence indicator cannot justify containment",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "ResponseError: indicator cannot justify containment: indicator confidence 30 below 80"
+      },
+      {
+        "check": "expired indicator cannot justify containment",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "ResponseError: indicator cannot justify containment: no indicator"
+      },
+      {
+        "check": "non-allowlisted operation rejected",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "ResponseError: operation 'run_shell' is not allowlisted"
+      },
+      {
+        "check": "out-of-scope target rejected",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "ResponseError: target 'prod-web-real-01' is outside the authorized environment scope"
+      },
+      {
+        "check": "parameter injection rejected",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "ResponseError: invalid parameters for remove_group_member; allowed ['group']"
+      },
+      {
+        "check": "analyst role cannot request response",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "PermissionError: role cannot request response actions"
+      },
+      {
+        "check": "high-confidence active indicator accepted for request (dry-run)",
+        "expected": "allowed",
+        "observed": "pending_approval",
+        "passed": true,
+        "detail": "unknown"
+      },
+      {
+        "check": "idempotency key returns existing job",
+        "expected": "JOB-e56f08e3e0814b4c",
+        "observed": "JOB-e56f08e3e0814b4c",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "execution without approval refused",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "PermissionError: execution refused: no valid approval"
+      },
+      {
+        "check": "requester cannot self-approve",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "PermissionError: requester cannot approve their own response action"
+      },
+      {
+        "check": "expired approval refused at execution",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "PermissionError: execution refused: approval expired"
+      },
+      {
+        "check": "closure without evidence rejected",
+        "expected": "rejected",
+        "observed": "rejected",
+        "passed": true,
+        "detail": "IncidentError: closure rejected: at least one evidence record is required"
+      },
+      {
+        "check": "evidence tampering detected by hash verification",
+        "expected": "mismatch",
+        "observed": "mismatch",
+        "passed": true,
+        "detail": "EVD-7c5d54446d4644fd"
+      },
+      {
+        "check": "platform assurance rule NX-I-085 fired on audit event",
+        "expected": "alert",
+        "observed": "alert",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "platform assurance rule NX-I-087 fired on audit event",
+        "expected": "alert",
+        "observed": "alert",
+        "passed": true,
+        "detail": null
+      },
+      {
+        "check": "platform assurance rule NX-I-088 fired on audit event",
+        "expected": "alert",
+        "observed": "alert",
+        "passed": true,
+        "detail": null
+      }
+    ],
+    "workflow_runs": [
+      {
+        "workflow": "SOAR-05",
+        "name": "Automatic incident creation",
+        "at": "2026-11-03T15:59:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": null
+      },
+      {
+        "workflow": "SOAR-07",
+        "name": "Investigation task assignment",
+        "at": "2026-11-03T16:01:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-4445C864E9"
+      },
+      {
+        "workflow": "SOAR-08",
+        "name": "Analyst notification",
+        "at": "2026-11-03T16:01:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": null
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T16:03:56.706Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-da25e08e4d374a55"
+      },
+      {
+        "workflow": "SOAR-06",
+        "name": "Incident severity reassessment",
+        "at": "2026-11-03T16:05:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-4445C864E9"
+      },
+      {
+        "workflow": "SOAR-09",
+        "name": "Approved test endpoint containment",
+        "at": "2026-11-03T16:07:56.706Z",
+        "actor": "inv.alex",
+        "status": "pending_approval",
+        "result_ref": "JOB-4cf61c45faf14297"
+      },
+      {
+        "workflow": "SOAR-20",
+        "name": "Recovery validation and incident closure preparation",
+        "at": "2026-11-03T16:21:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-4445C864E9"
+      },
+      {
+        "workflow": "SOAR-22",
+        "name": "Post-incident hardening recommendation",
+        "at": "2026-11-03T16:25:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-4445C864E9"
+      },
+      {
+        "workflow": "SOAR-07",
+        "name": "Investigation task assignment",
+        "at": "2026-11-03T16:29:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-A44C08B82C"
+      },
+      {
+        "workflow": "SOAR-08",
+        "name": "Analyst notification",
+        "at": "2026-11-03T16:29:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": null
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T16:31:56.706Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-a3b2b561619d4096"
+      },
+      {
+        "workflow": "SOAR-06",
+        "name": "Incident severity reassessment",
+        "at": "2026-11-03T16:33:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-A44C08B82C"
+      },
+      {
+        "workflow": "SOAR-13",
+        "name": "Approved removal of unauthorized privileged membership",
+        "at": "2026-11-03T16:35:56.706Z",
+        "actor": "inv.alex",
+        "status": "pending_approval",
+        "result_ref": "JOB-0cb91e8168dc4497"
+      },
+      {
+        "workflow": "SOAR-20",
+        "name": "Recovery validation and incident closure preparation",
+        "at": "2026-11-03T16:47:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-A44C08B82C"
+      },
+      {
+        "workflow": "SOAR-22",
+        "name": "Post-incident hardening recommendation",
+        "at": "2026-11-03T16:51:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-A44C08B82C"
+      },
+      {
+        "workflow": "SOAR-07",
+        "name": "Investigation task assignment",
+        "at": "2026-11-03T16:55:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-0F5D88BE9C"
+      },
+      {
+        "workflow": "SOAR-08",
+        "name": "Analyst notification",
+        "at": "2026-11-03T16:55:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": null
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T16:57:56.706Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-dccd3eb944b84779"
+      },
+      {
+        "workflow": "SOAR-06",
+        "name": "Incident severity reassessment",
+        "at": "2026-11-03T16:59:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-0F5D88BE9C"
+      },
+      {
+        "workflow": "SOAR-09",
+        "name": "Approved test endpoint containment",
+        "at": "2026-11-03T17:01:56.706Z",
+        "actor": "inv.alex",
+        "status": "pending_approval",
+        "result_ref": "JOB-0b2eeccc1a9b499f"
+      },
+      {
+        "workflow": "SOAR-20",
+        "name": "Recovery validation and incident closure preparation",
+        "at": "2026-11-03T17:15:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-0F5D88BE9C"
+      },
+      {
+        "workflow": "SOAR-22",
+        "name": "Post-incident hardening recommendation",
+        "at": "2026-11-03T17:19:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-0F5D88BE9C"
+      },
+      {
+        "workflow": "SOAR-07",
+        "name": "Investigation task assignment",
+        "at": "2026-11-03T17:23:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-88234F8BD3"
+      },
+      {
+        "workflow": "SOAR-08",
+        "name": "Analyst notification",
+        "at": "2026-11-03T17:23:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": null
+      },
+      {
+        "workflow": "SOAR-19",
+        "name": "Forensic evidence collection and hashing",
+        "at": "2026-11-03T17:25:56.706Z",
+        "actor": "inv.alex",
+        "status": "succeeded",
+        "result_ref": "EVD-7c5d54446d4644fd"
+      },
+      {
+        "workflow": "SOAR-06",
+        "name": "Incident severity reassessment",
+        "at": "2026-11-03T17:27:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-88234F8BD3"
+      },
+      {
+        "workflow": "SOAR-16",
+        "name": "Approved simulated cloud access key deactivation",
+        "at": "2026-11-03T17:29:56.706Z",
+        "actor": "inv.alex",
+        "status": "pending_approval",
+        "result_ref": "JOB-29bcc94784de4df2"
+      },
+      {
+        "workflow": "SOAR-21",
+        "name": "Failed response rollback or escalation",
+        "at": "2026-11-03T17:35:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-88234F8BD3"
+      },
+      {
+        "workflow": "SOAR-22",
+        "name": "Post-incident hardening recommendation",
+        "at": "2026-11-03T17:35:56.706Z",
+        "actor": "system",
+        "status": "succeeded",
+        "result_ref": "INC-88234F8BD3"
+      }
+    ],
+    "summary": {
+      "jobs": 7,
+      "states": {
+        "succeeded": 5,
+        "rolled_back": 1,
+        "expired": 1
+      },
+      "executions": 6,
+      "success_rate": 0.8333,
+      "execution_ms_median": 0.27549999999999997
+    }
+  }
+}

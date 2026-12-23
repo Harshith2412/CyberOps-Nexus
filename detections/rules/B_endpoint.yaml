@@ -1,0 +1,193 @@
+category: B
+title: Endpoint security
+rules:
+- id: NX-B-011
+  name: Unapproved process execution
+  description: Process start whose image name is not on the endpoint application allowlist.
+  kind: single
+  severity: medium
+  confidence: 0.5
+  telemetry: [sysmon, windows_security, osquery]
+  attack: []
+  operational_category: application-allowlisting
+  playbook: IR-04
+  where: [[event_category, eq, process], [event_type, eq, process_start], [process_name, nin_ref, approved_processes]]
+  group_by: [hostname, process_name]
+  expected: One alert per host/process pair per hour.
+  false_positives: Newly rolled-out software not yet on the allowlist.
+  investigation: Hash the binary, check signer, parent and first-seen across fleet.
+  limitations: Name-based allowlist; a renamed binary with an approved name evades this rule.
+  tests:
+    positive: [{event_category: process, event_type: process_start, action: process_start, hostname: WS-ENG-01, process_name: nexus-benign-test.exe, parent_process: explorer.exe, user_id: alice.ng}]
+    negative: [{event_category: process, event_type: process_start, action: process_start, hostname: WS-ENG-01, process_name: chrome.exe, parent_process: explorer.exe, user_id: alice.ng}]
+
+- id: NX-B-012
+  name: Unexpected parent-child process relationship
+  description: Office/server processes spawning shells (e.g. winword.exe -> powershell.exe, nginx -> bash).
+  kind: single
+  severity: high
+  confidence: 0.75
+  telemetry: [sysmon, tetragon]
+  attack: [T1059]
+  playbook: IR-04
+  where: [[event_category, in, [process, container]], [[parent_process, process_name], in_ref, suspicious_parent_child]]
+  group_by: [hostname]
+  expected: Alert with parent/child names and command context.
+  false_positives: Office macros used legitimately by finance teams.
+  investigation: Retrieve the document/command line and child process tree.
+  limitations: Only listed pairs are detected.
+  tests:
+    positive: [{event_category: process, event_type: process_start, action: process_start, hostname: WS-FIN-03, process_name: powershell.exe, parent_process: winword.exe, user_id: gita.rao}]
+    negative: [{event_category: process, event_type: process_start, action: process_start, hostname: WS-FIN-03, process_name: powershell.exe, parent_process: explorer.exe, user_id: gita.rao}]
+
+- id: NX-B-013
+  name: Execution from an unauthorized temporary location
+  description: Process image located in Temp, Downloads, /tmp or /dev/shm.
+  kind: single
+  severity: medium
+  confidence: 0.6
+  telemetry: [sysmon, osquery, linux_auth]
+  attack: [T1204.002]
+  playbook: IR-04
+  where: [[event_category, eq, process], [file_path, regex, "(\\\\Temp\\\\|\\\\AppData\\\\Local\\\\Temp\\\\|\\\\Downloads\\\\|^/tmp/|^/dev/shm/)"]]
+  group_by: [hostname]
+  expected: Alert with full image path.
+  false_positives: Installers that self-extract into Temp.
+  investigation: Check signer, download source, and parent process.
+  limitations: Path-based; other user-writable paths are not covered.
+  tests:
+    positive: [{event_category: process, event_type: process_start, action: process_start, hostname: WS-OPE-04, process_name: update.exe, file_path: "C:\\Users\\ines\\AppData\\Local\\Temp\\update.exe", user_id: ines.costa}]
+    negative: [{event_category: process, event_type: process_start, action: process_start, hostname: WS-OPE-04, process_name: update.exe, file_path: "C:\\Program Files\\Vendor\\update.exe", user_id: ines.costa}]
+
+- id: NX-B-014
+  name: Unexpected scheduled task modification
+  description: Scheduled task created or modified without an approved change id.
+  kind: single
+  severity: medium
+  confidence: 0.6
+  telemetry: [windows_security]
+  attack: [T1053.005]
+  playbook: IR-04
+  where: [[event_category, eq, configuration], [event_type, in, [scheduled_task_created, scheduled_task_modified]], [change_id, not_approved, approved_changes]]
+  group_by: [hostname]
+  expected: Alert with task name.
+  false_positives: Software updaters registering tasks.
+  investigation: Export the task XML; inspect action and trigger.
+  limitations: Task content is not parsed.
+  tests:
+    positive: [{event_category: configuration, event_type: scheduled_task_created, action: scheduled_task_created, hostname: WS-INF-05, attributes: {task: "\\Updater\\NexusTestTask"}}]
+    negative: [{event_category: configuration, event_type: scheduled_task_created, action: scheduled_task_created, hostname: WS-INF-05, change_id: CHG-1003, attributes: {task: "\\Updater\\Approved"}}]
+
+- id: NX-B-015
+  name: Unapproved system service creation
+  description: New system service installed without an approved change id.
+  kind: single
+  severity: high
+  confidence: 0.65
+  telemetry: [windows_security]
+  attack: [T1543.003]
+  playbook: IR-04
+  where: [[event_category, eq, configuration], [event_type, eq, service_created], [change_id, not_approved, approved_changes]]
+  group_by: [hostname]
+  expected: Alert with service name and image path.
+  false_positives: Driver/agent installs by IT.
+  investigation: Validate service binary signature and install source.
+  limitations: Service modifications (not creation) are out of scope.
+  tests:
+    positive: [{event_category: configuration, event_type: service_created, action: service_created, hostname: srv-app-01, attributes: {service: nexus-test-svc, image: "C:\\ProgramData\\svc.exe"}}]
+    negative: [{event_category: configuration, event_type: service_created, action: service_created, hostname: srv-app-01, change_id: CHG-1004, attributes: {service: backup-agent, image: "C:\\Program Files\\Backup\\agent.exe"}}]
+
+- id: NX-B-016
+  name: Unauthorized startup configuration modification
+  description: Registry Run key or equivalent autostart modified without approved change.
+  kind: single
+  severity: medium
+  confidence: 0.6
+  telemetry: [sysmon]
+  attack: [T1547.001]
+  playbook: IR-04
+  where: [[event_category, eq, configuration], [event_type, eq, startup_modified], [change_id, not_approved, approved_changes]]
+  group_by: [hostname]
+  expected: Alert with registry target.
+  false_positives: Collaboration tools adding themselves to startup.
+  investigation: Inspect the value data and the writing process.
+  limitations: Linux autostart (systemd user units) not covered.
+  tests:
+    positive: [{event_category: configuration, event_type: startup_modified, action: registry_set, hostname: WS-HUM-06, attributes: {target: "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\NexusTest"}}]
+    negative: [{event_category: configuration, event_type: host_config_changed, action: registry_set, hostname: WS-HUM-06, attributes: {target: "HKCU\\Software\\Vendor\\Settings"}}]
+
+- id: NX-B-017
+  name: Sensitive host configuration modification
+  description: Changes to LSA, security providers, sshd_config, sudoers or PAM outside approved change.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [sysmon, wazuh]
+  attack: [T1112, T1556]
+  playbook: IR-07
+  where: [[event_category, eq, configuration], [event_type, eq, host_config_changed], [attributes.target, regex, "(\\\\Lsa|SecurityProviders|sshd_config|/etc/sudoers|/etc/pam\\.d)"], [change_id, not_approved, approved_changes]]
+  group_by: [hostname]
+  expected: Alert with target key/file.
+  false_positives: Configuration management runs without change id propagation.
+  investigation: Diff against baseline; identify writing process.
+  limitations: Only listed targets.
+  tests:
+    positive: [{event_category: configuration, event_type: host_config_changed, action: file_write, hostname: srv-app-02, attributes: {target: /etc/sudoers.d/nexus-test}}]
+    negative: [{event_category: configuration, event_type: host_config_changed, action: file_write, hostname: srv-app-02, attributes: {target: /etc/motd}}]
+
+- id: NX-B-018
+  name: Endpoint monitoring interruption
+  description: Explicit stop/uninstall event from an endpoint security agent without approved change.
+  kind: single
+  severity: high
+  confidence: 0.8
+  telemetry: [wazuh, nexus_agent]
+  attack: [T1562.001]
+  playbook: IR-05
+  where: [[event_category, eq, telemetry], [event_type, eq, agent_stopped], [change_id, not_approved, approved_changes]]
+  group_by: [hostname]
+  expected: Alert with agent name.
+  false_positives: Agent upgrades restarting the service.
+  investigation: Check who stopped it and whether heartbeats resumed.
+  limitations: Silent kills without a stop event are covered by NX-I-082 instead.
+  tests:
+    positive: [{event_category: telemetry, event_type: agent_stopped, action: agent_stopped, asset_id: _asset:WS-CUS-07, hostname: WS-CUS-07, attributes: {sensor: edr}}]
+    negative: [{event_category: telemetry, event_type: agent_stopped, action: agent_stopped, asset_id: _asset:WS-CUS-07, hostname: WS-CUS-07, change_id: CHG-1005, attributes: {sensor: edr}}]
+
+- id: NX-B-019
+  name: Unexpected local privilege modification
+  description: Non-approved identity added to a local administrators / sudo group.
+  kind: single
+  severity: high
+  confidence: 0.75
+  telemetry: [windows_security, linux_auth]
+  attack: [T1098]
+  playbook: IR-03
+  where: [[event_category, eq, iam], [event_type, eq, group_member_added], [attributes.scope, eq, local], [attributes.group, in_ref, admin_groups], [user_id, nin_ref, approved_admins]]
+  group_by: [hostname, user_id]
+  expected: Alert with host, group and member.
+  false_positives: Developers granted temporary local admin.
+  investigation: Confirm with IT; check processes run with elevation afterwards.
+  limitations: Linux group changes only via usermod/gpasswd logs.
+  tests:
+    positive: [{event_category: iam, event_type: group_member_added, action: group_member_added, hostname: srv-build-01, user_id: hiro.sato, attributes: {group: sudo, scope: local, actor: root}}]
+    negative: [{event_category: iam, event_type: group_member_added, action: group_member_added, hostname: srv-build-01, user_id: hiro.sato, attributes: {group: docker, scope: local, actor: root}}]
+
+- id: NX-B-020
+  name: Endpoint file-integrity deviation
+  description: File integrity monitoring reports a monitored file changed from baseline.
+  kind: single
+  severity: medium
+  confidence: 0.6
+  telemetry: [wazuh_syscheck]
+  attack: [T1565.001]
+  playbook: IR-07
+  where: [[event_category, eq, file], [event_type, eq, integrity_mismatch]]
+  group_by: [hostname, file_path]
+  expected: Alert with path and hashes.
+  false_positives: Patch installs touching monitored binaries.
+  investigation: Compare hashes to vendor packages; check change window.
+  limitations: Only paths configured in FIM are observed.
+  tests:
+    positive: [{event_category: file, event_type: integrity_mismatch, action: fim, hostname: srv-web-01, file_path: /var/www/html/index.php}]
+    negative: [{event_category: file, event_type: file_created, action: create, hostname: srv-web-01, file_path: /var/log/nginx/access.log}]

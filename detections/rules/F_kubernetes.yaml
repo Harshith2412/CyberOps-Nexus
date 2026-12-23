@@ -1,0 +1,194 @@
+category: F
+title: Kubernetes and container security
+rules:
+- id: NX-F-051
+  name: Unapproved container image deployment
+  description: Workload create/update (admitted or rejected) with an image not on the approved image list.
+  kind: single
+  severity: high
+  confidence: 0.75
+  telemetry: [k8s_audit]
+  attack: [T1610]
+  playbook: IR-15
+  where: [[event_category, eq, kubernetes], [action, in, [create, update, patch]], [attributes.resource, in, [pods, deployments, daemonsets, statefulsets, jobs, cronjobs]], [container_image, exists], [container_image, nin_ref, approved_images]]
+  group_by: [kubernetes_namespace, workload_id]
+  expected: Alert with image and workload.
+  false_positives: Hotfix images pushed before allowlist update.
+  investigation: Check image provenance/signature and registry.
+  limitations: Only the first container image is evaluated.
+  tests:
+    positive: [{event_category: kubernetes, event_type: api_request, action: create, outcome: success, kubernetes_namespace: prod, workload_id: debug-pod, user_id: arjun.menon, container_image: "docker.io/library/alpine:latest", attributes: {resource: pods}}]
+    negative: [{event_category: kubernetes, event_type: api_request, action: create, outcome: success, kubernetes_namespace: prod, workload_id: payments-api, user_id: system:serviceaccount:kube-system:argocd, container_image: "registry.nwm.local/payments-api:2.4.1", attributes: {resource: deployments}}]
+
+- id: NX-F-052
+  name: Unexpected privileged container configuration
+  description: Privileged container requested outside security/system namespaces.
+  kind: single
+  severity: critical
+  confidence: 0.8
+  telemetry: [k8s_audit]
+  attack: [T1611]
+  playbook: IR-15
+  where: [[event_category, eq, kubernetes], [action, in, [create, update, patch]], [attributes.privileged, eq, true], [kubernetes_namespace, nin_ref, security_namespaces]]
+  group_by: [kubernetes_namespace, workload_id]
+  expected: Critical alert (and admission rejection where policy enforced).
+  false_positives: CNI/storage drivers deployed to non-system namespaces.
+  investigation: Identify requester; check whether pod was admitted.
+  limitations: Capabilities like SYS_ADMIN without privileged flag not covered.
+  tests:
+    positive: [{event_category: kubernetes, event_type: api_request, action: create, outcome: denied, kubernetes_namespace: prod, workload_id: priv-test, user_id: bea.lam, attributes: {resource: pods, privileged: true}}]
+    negative: [{event_category: kubernetes, event_type: api_request, action: create, outcome: success, kubernetes_namespace: security, workload_id: falco, user_id: adm.priya, attributes: {resource: daemonsets, privileged: true}}]
+
+- id: NX-F-053
+  name: Unauthorized host filesystem access configuration
+  description: hostPath volume requested outside security/system namespaces.
+  kind: single
+  severity: high
+  confidence: 0.75
+  telemetry: [k8s_audit]
+  attack: [T1611]
+  playbook: IR-15
+  where: [[event_category, eq, kubernetes], [action, in, [create, update, patch]], [attributes.host_path, eq, true], [kubernetes_namespace, nin_ref, security_namespaces]]
+  group_by: [kubernetes_namespace, workload_id]
+  expected: Alert with volume details.
+  false_positives: Log shippers mounting /var/log.
+  investigation: Inspect mounted paths for sensitive host locations.
+  limitations: Path content not evaluated.
+  tests:
+    positive: [{event_category: kubernetes, event_type: api_request, action: create, outcome: success, kubernetes_namespace: prod, workload_id: hostpath-test, user_id: bea.lam, attributes: {resource: pods, host_path: true}}]
+    negative: [{event_category: kubernetes, event_type: api_request, action: create, outcome: success, kubernetes_namespace: prod, workload_id: normal-pod, user_id: bea.lam, attributes: {resource: pods, host_path: false}}]
+
+- id: NX-F-054
+  name: Unexpected interactive workload access
+  description: kubectl exec/attach into a workload.
+  kind: single
+  severity: medium
+  confidence: 0.6
+  telemetry: [k8s_audit]
+  attack: [T1609]
+  playbook: IR-16
+  where: [[event_category, eq, kubernetes], [action, eq, create], [attributes.subresource, in, [exec, attach]], [kubernetes_namespace, ne, dev]]
+  group_by: [user_id, workload_id]
+  expected: Alert with user and pod.
+  false_positives: Debugging during incidents.
+  investigation: Review the commands executed (Tetragon/Falco).
+  limitations: Ephemeral debug containers not covered.
+  tests:
+    positive: [{event_category: kubernetes, event_type: api_request, action: create, outcome: success, kubernetes_namespace: prod, workload_id: payments-api, user_id: carl.jung, attributes: {resource: pods, subresource: exec}}]
+    negative: [{event_category: kubernetes, event_type: api_request, action: get, outcome: success, kubernetes_namespace: prod, workload_id: payments-api, user_id: carl.jung, attributes: {resource: pods, subresource: log}}]
+
+- id: NX-F-055
+  name: Container process activity outside baseline
+  description: Process executed in a workload that is not in that workload's process baseline.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [tetragon, falco]
+  attack: [T1059]
+  playbook: IR-16
+  where: [[event_category, eq, container], [event_type, eq, process_exec], [process_name, nin_ref_map, [workload_processes, workload_id]]]
+  group_by: [workload_id, process_name]
+  expected: Alert with process and parent.
+  false_positives: Health-check scripts not in baseline.
+  investigation: Pull the process tree; check image for the binary.
+  limitations: Workloads without a baseline entry are not evaluated.
+  tests:
+    positive: [{event_category: container, event_type: process_exec, action: exec, workload_id: payments-api, kubernetes_namespace: prod, process_name: sh, parent_process: java}]
+    negative: [{event_category: container, event_type: process_exec, action: exec, workload_id: payments-api, kubernetes_namespace: prod, process_name: java, parent_process: tini}]
+
+- id: NX-F-056
+  name: Unexpected workload identity access
+  description: Runtime sensor reports a container contacting the Kubernetes API with its service account token.
+  kind: single
+  severity: high
+  confidence: 0.65
+  telemetry: [falco]
+  attack: [T1528]
+  playbook: IR-16
+  where: [[event_category, eq, container], [event_type, eq, runtime_alert], [attributes.rule, in, ["Contact K8S API Server From Container", "Read Sensitive File Untrusted"]], [kubernetes_namespace, nin_ref, security_namespaces]]
+  group_by: [workload_id]
+  expected: Alert with sensor rule name.
+  false_positives: Operators/controllers legitimately calling the API.
+  investigation: Review RBAC of the service account; check API audit for its calls.
+  limitations: Depends on Falco ruleset.
+  tests:
+    positive: [{event_category: container, event_type: runtime_alert, action: runtime_alert, workload_id: orders-worker, kubernetes_namespace: prod, attributes: {rule: Contact K8S API Server From Container}}]
+    negative: [{event_category: container, event_type: runtime_alert, action: runtime_alert, workload_id: falco, kubernetes_namespace: security, attributes: {rule: Contact K8S API Server From Container}}]
+
+- id: NX-F-057
+  name: Kubernetes role or role-binding modification
+  description: RBAC object changed by someone other than approved cluster admins/GitOps.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [k8s_audit]
+  attack: [T1098]
+  playbook: IR-15
+  where: [[event_category, eq, kubernetes], [action, in, [create, update, patch, delete]], [attributes.resource, in, [roles, rolebindings, clusterroles, clusterrolebindings]], [outcome, eq, success], [user_id, nin_ref, k8s_admins]]
+  group_by: [user_id]
+  expected: Alert with object and verb.
+  false_positives: Helm installs by developers in their namespaces.
+  investigation: Diff binding subjects; check for cluster-admin grants.
+  limitations: Aggregated ClusterRoles changes are indirect.
+  tests:
+    positive: [{event_category: kubernetes, event_type: api_request, action: create, outcome: success, kubernetes_namespace: cluster, user_id: dev.patel, attributes: {resource: clusterrolebindings, name: dev-admin}}]
+    negative: [{event_category: kubernetes, event_type: api_request, action: create, outcome: success, kubernetes_namespace: cluster, user_id: adm.priya, attributes: {resource: clusterrolebindings, name: ops-view}}]
+
+- id: NX-F-058
+  name: Unauthorized Kubernetes secret-access event
+  description: get/list on secrets by an identity not approved to read secrets.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [k8s_audit]
+  attack: [T1552.007]
+  playbook: IR-16
+  where: [[event_category, eq, kubernetes], [action, in, [get, list, watch]], [attributes.resource, eq, secrets], [user_id, nin_ref, k8s_secret_readers]]
+  group_by: [user_id, kubernetes_namespace]
+  expected: Alert, whether allowed or denied.
+  false_positives: Controllers newly deployed.
+  investigation: Check which secrets and whether the response succeeded.
+  limitations: Secrets mounted as volumes are not API reads.
+  tests:
+    positive: [{event_category: kubernetes, event_type: api_request, action: list, outcome: denied, kubernetes_namespace: prod, user_id: "system:serviceaccount:prod:orders-worker", attributes: {resource: secrets}}]
+    negative: [{event_category: kubernetes, event_type: api_request, action: get, outcome: success, kubernetes_namespace: prod, user_id: "system:serviceaccount:prod:auth-svc", attributes: {resource: secrets}}]
+
+- id: NX-F-059
+  name: Unexpected workload network communication
+  description: Workload connects on a destination port outside its declared communication baseline.
+  kind: single
+  severity: medium
+  confidence: 0.6
+  telemetry: [zeek_conn, firewall]
+  attack: []
+  operational_category: workload-network-policy
+  playbook: IR-16
+  where: [[event_category, eq, network], [network_zone, eq, k8s], [destination_port, nin_ref_map, [workload_ports, hostname]]]
+  group_by: [hostname, destination_port]
+  expected: Alert with destination.
+  false_positives: New dependencies not yet declared.
+  investigation: Compare with NetworkPolicy; inspect process.
+  limitations: Relies on workload IP-to-name mapping being current.
+  tests:
+    positive: [{event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.50.0.13, destination_ip: 10.20.0.11, destination_port: 22}]
+    negative: [{event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.50.0.13, destination_ip: 10.20.0.13, destination_port: 5432}]
+
+- id: NX-F-060
+  name: Runtime security sensor interruption
+  description: Heartbeats from the runtime sensor (Falco/Tetragon) stop for more than 15 minutes.
+  kind: absence
+  severity: high
+  confidence: 0.7
+  telemetry: [nexus_heartbeat]
+  attack: [T1562.001]
+  playbook: IR-05
+  where: [[event_category, eq, telemetry], [event_type, eq, heartbeat], [attributes.sensor, eq, runtime]]
+  group_by: [hostname]
+  max_gap: 900
+  expected: Alert per sensor gap.
+  false_positives: Node drains/rolling upgrades.
+  investigation: Check DaemonSet status and node events.
+  limitations: A sensor never seen reporting is not tracked.
+  tests:
+    positive: [{_n: 3, _every: 300, event_category: telemetry, event_type: heartbeat, action: heartbeat, hostname: falco, attributes: {sensor: runtime}}, {_at: 2400, event_category: telemetry, event_type: heartbeat, action: heartbeat, hostname: falco, attributes: {sensor: runtime}}]
+    negative: [{_n: 8, _every: 300, event_category: telemetry, event_type: heartbeat, action: heartbeat, hostname: falco, attributes: {sensor: runtime}}]

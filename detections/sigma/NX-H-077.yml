@@ -1,0 +1,22 @@
+title: Unexpected access to backup data
+id: 9e5ed1d1-abe8-515d-aa19-77282d03508f
+status: experimental
+description: Backup locations accessed by any identity other than the backup service.
+references:
+- nexus:NX-H-077
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1005
+logsource:
+  product: nexus_ncse
+  category: data
+detection:
+  selection:
+    file_path|re: ^(s3://nwm-backups|/backup/)
+  filter:
+    user_id: svc-backup
+  condition: selection and not filter
+falsepositives:
+- Restore tests by IT.
+level: high

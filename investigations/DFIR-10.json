@@ -1,0 +1,245 @@
+{
+  "investigation_id": "DFIR-10",
+  "title": "Correlated multi-source enterprise incident",
+  "scenario": "SCN-38",
+  "incident_id": "INC-AA19EB7785",
+  "verification_class": "SIMULATED",
+  "events": 10,
+  "alerts": [
+    "alr-c8026611eee5c0b5",
+    "alr-9be004d33a364517",
+    "alr-fb748ec3b829ed4f",
+    "alr-3ba4fa771cf23ae7",
+    "alr-731e1c88473f6630",
+    "alr-39bb1656f701a269",
+    "alr-d6b195b5bc6dfa80",
+    "alr-ee9407a73b058dba"
+  ],
+  "rules_fired": [
+    "NX-A-001",
+    "NX-A-003",
+    "NX-A-005",
+    "NX-A-008",
+    "NX-G-070",
+    "NX-H-073",
+    "NX-J-091",
+    "NX-J-098"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EVD-05a11ef372554ebb",
+      "sha256": "ffc1ee8d69242558899aa4ab7fbb7bb4dd048660b1edda2e9671aa954bd44da3",
+      "type": "alert_bundle"
+    }
+  ],
+  "integrity_verified": false,
+  "timeline_entries": 20,
+  "response_jobs": [
+    [
+      "JOB-1b74e59b37b14693",
+      "remove_group_member",
+      "succeeded"
+    ]
+  ],
+  "incident_state": "post_incident_review",
+  "recovery_verification": {
+    "at": "2026-11-03T16:48:13.491Z",
+    "by": "system",
+    "detail": {
+      "checks": [
+        {
+          "job_id": "JOB-1b74e59b37b14693",
+          "observed": {
+            "enabled": true,
+            "groups": [],
+            "sessions": []
+          },
+          "ok": true,
+          "operation": "remove_group_member"
+        }
+      ],
+      "method": "independent re-observation"
+    },
+    "passed": true
+  },
+  "timeline": [
+    {
+      "time": "2026-11-03T12:26:00.000Z",
+      "kind": "event",
+      "source": "windows_security",
+      "summary": "authentication logon user_id=jamal.reed hostname=DC-01 source_ip=203.0.113.130 outcome=failure",
+      "ingestion_time": "2026-11-03T12:25:55.580Z",
+      "ref": "ev-ef4c72d426e3d19a",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:26:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-A-001 Repeated failed authentication for a single account (medium)",
+      "detected_at": "2026-11-03T12:26:50.000Z",
+      "ref": "alr-c8026611eee5c0b5",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:26:10.000Z",
+      "kind": "event",
+      "source": "windows_security",
+      "summary": "authentication logon user_id=jamal.reed hostname=DC-01 source_ip=203.0.113.130 outcome=failure",
+      "ingestion_time": "2026-11-03T12:26:03.320Z",
+      "ref": "ev-f411d7894620e9d5",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:26:10.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-A-003 Successful authentication following a failure burst (high)",
+      "detected_at": "2026-11-03T12:27:30.000Z",
+      "ref": "alr-9be004d33a364517",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:26:20.000Z",
+      "kind": "event",
+      "source": "windows_security",
+      "summary": "authentication logon user_id=jamal.reed hostname=DC-01 source_ip=203.0.113.130 outcome=failure",
+      "ingestion_time": "2026-11-03T12:26:17.114Z",
+      "ref": "ev-35986f8af407fca9",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:26:30.000Z",
+      "kind": "event",
+      "source": "windows_security",
+      "summary": "authentication logon user_id=jamal.reed hostname=DC-01 source_ip=203.0.113.130 outcome=failure",
+      "ingestion_time": "2026-11-03T12:26:28.505Z",
+      "ref": "ev-c90c52c9c5d9eab5",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:26:40.000Z",
+      "kind": "event",
+      "source": "windows_security",
+      "summary": "authentication logon user_id=jamal.reed hostname=DC-01 source_ip=203.0.113.130 outcome=failure",
+      "ingestion_time": "2026-11-03T12:26:38.292Z",
+      "ref": "ev-c136ab249431292f",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:26:40.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-J-098 Suspicious application activity combined with identity anomalies (high)",
+      "detected_at": "2026-11-03T12:41:00.000Z",
+      "ref": "alr-d6b195b5bc6dfa80",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:26:50.000Z",
+      "kind": "event",
+      "source": "windows_security",
+      "summary": "authentication logon user_id=jamal.reed hostname=DC-01 source_ip=203.0.113.130 outcome=failure",
+      "ingestion_time": "2026-11-03T12:26:43.482Z",
+      "ref": "ev-975449d1c77bacd1",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:27:30.000Z",
+      "kind": "event",
+      "source": "windows_security",
+      "summary": "authentication logon user_id=jamal.reed hostname=DC-01 source_ip=203.0.113.130 outcome=success",
+      "ingestion_time": "2026-11-03T12:27:28.482Z",
+      "ref": "ev-46c85dcee0711723",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:27:30.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-A-008 Authentication from an unfamiliar source (medium)",
+      "detected_at": "2026-11-03T12:27:30.000Z",
+      "ref": "alr-fb748ec3b829ed4f",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:27:30.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-J-091 Authentication anomaly followed by privilege modification (critical)",
+      "detected_at": "2026-11-03T12:36:00.000Z",
+      "ref": "alr-731e1c88473f6630",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:36:00.000Z",
+      "kind": "event",
+      "source": "windows_security",
+      "summary": "iam group_member_added user_id=jamal.reed hostname=DC-01 outcome=success",
+      "ingestion_time": "2026-11-03T12:35:58.184Z",
+      "ref": "ev-f670463551f500ef",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:36:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-A-005 Unexpected privileged group membership (critical)",
+      "detected_at": "2026-11-03T12:36:00.000Z",
+      "ref": "alr-3ba4fa771cf23ae7",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:41:00.000Z",
+      "kind": "event",
+      "source": "app",
+      "summary": "application api_request user_id=jamal.reed hostname=hr-portal source_ip=203.0.113.130 api_route=/api/v1/payroll/2026-11 outcome=success",
+      "ingestion_time": "2026-11-03T12:40:52.788Z",
+      "ref": "ev-516748c635918c96",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:41:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-G-070 Sensitive resource access outside application baseline (medium)",
+      "detected_at": "2026-11-03T12:41:00.000Z",
+      "ref": "alr-39bb1656f701a269",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:42:00.000Z",
+      "kind": "event",
+      "source": "nexus",
+      "summary": "data access user_id=jamal.reed file_path=/srv/hr/salaries/2026.xlsx",
+      "ingestion_time": "2026-11-03T12:41:50.789Z",
+      "ref": "ev-c4acb5562515335b",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:42:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-H-073 Unauthorized protected document access (high)",
+      "detected_at": "2026-11-03T12:42:00.000Z",
+      "ref": "alr-ee9407a73b058dba",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T16:32:13.491Z",
+      "kind": "evidence",
+      "source": "nexus_evidence",
+      "summary": "alert_bundle sha256=ffc1ee8d69242558...",
+      "ref": "EVD-05a11ef372554ebb",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T16:36:13.491Z",
+      "kind": "response",
+      "source": "nexus_response",
+      "summary": "remove_group_member on jamal.reed -> succeeded",
+      "ref": "JOB-1b74e59b37b14693",
+      "verification_class": "SIMULATED"
+    }
+  ]
+}

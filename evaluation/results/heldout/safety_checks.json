@@ -1,0 +1,114 @@
+[
+  {
+    "check": "low-confidence indicator cannot justify containment",
+    "expected": "rejected",
+    "observed": "rejected",
+    "passed": true,
+    "detail": "ResponseError: indicator cannot justify containment: indicator confidence 30 below 80"
+  },
+  {
+    "check": "expired indicator cannot justify containment",
+    "expected": "rejected",
+    "observed": "rejected",
+    "passed": true,
+    "detail": "ResponseError: indicator cannot justify containment: no indicator"
+  },
+  {
+    "check": "non-allowlisted operation rejected",
+    "expected": "rejected",
+    "observed": "rejected",
+    "passed": true,
+    "detail": "ResponseError: operation 'run_shell' is not allowlisted"
+  },
+  {
+    "check": "out-of-scope target rejected",
+    "expected": "rejected",
+    "observed": "rejected",
+    "passed": true,
+    "detail": "ResponseError: target 'prod-web-real-01' is outside the authorized environment scope"
+  },
+  {
+    "check": "parameter injection rejected",
+    "expected": "rejected",
+    "observed": "rejected",
+    "passed": true,
+    "detail": "ResponseError: invalid parameters for remove_group_member; allowed ['group']"
+  },
+  {
+    "check": "analyst role cannot request response",
+    "expected": "rejected",
+    "observed": "rejected",
+    "passed": true,
+    "detail": "PermissionError: role cannot request response actions"
+  },
+  {
+    "check": "high-confidence active indicator accepted for request (dry-run)",
+    "expected": "allowed",
+    "observed": "pending_approval",
+    "passed": true,
+    "detail": "unknown"
+  },
+  {
+    "check": "idempotency key returns existing job",
+    "expected": "JOB-e56f08e3e0814b4c",
+    "observed": "JOB-e56f08e3e0814b4c",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "check": "execution without approval refused",
+    "expected": "rejected",
+    "observed": "rejected",
+    "passed": true,
+    "detail": "PermissionError: execution refused: no valid approval"
+  },
+  {
+    "check": "requester cannot self-approve",
+    "expected": "rejected",
+    "observed": "rejected",
+    "passed": true,
+    "detail": "PermissionError: requester cannot approve their own response action"
+  },
+  {
+    "check": "expired approval refused at execution",
+    "expected": "rejected",
+    "observed": "rejected",
+    "passed": true,
+    "detail": "PermissionError: execution refused: approval expired"
+  },
+  {
+    "check": "closure without evidence rejected",
+    "expected": "rejected",
+    "observed": "rejected",
+    "passed": true,
+    "detail": "IncidentError: closure rejected: at least one evidence record is required"
+  },
+  {
+    "check": "evidence tampering detected by hash verification",
+    "expected": "mismatch",
+    "observed": "mismatch",
+    "passed": true,
+    "detail": "EVD-7c5d54446d4644fd"
+  },
+  {
+    "check": "platform assurance rule NX-I-085 fired on audit event",
+    "expected": "alert",
+    "observed": "alert",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "check": "platform assurance rule NX-I-087 fired on audit event",
+    "expected": "alert",
+    "observed": "alert",
+    "passed": true,
+    "detail": null
+  },
+  {
+    "check": "platform assurance rule NX-I-088 fired on audit event",
+    "expected": "alert",
+    "observed": "alert",
+    "passed": true,
+    "detail": null
+  }
+]

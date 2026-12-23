@@ -1,0 +1,4 @@
+{"info": {"id": 1, "machine": {"name": "isolated-win10-fixture"}},
+ "target": {"file": {"name": "nexus-training.ps1", "sha256": "0000000000000000000000000000000000000000000000000000000000000001"}},
+ "malscore": 2.1, "signatures": [{"name": "script_downloads_file"}],
+ "network": {"hosts": ["198.51.100.150"], "domains": [{"domain": "fixture-download.example"}]}}

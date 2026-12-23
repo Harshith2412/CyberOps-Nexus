@@ -1,0 +1,80 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "term": {
+              "event_category": "kubernetes"
+            }
+          },
+          {
+            "terms": {
+              "action": [
+                "create",
+                "update",
+                "patch"
+              ]
+            }
+          }
+        ],
+        "must_not": [
+          {
+            "terms": {
+              "kubernetes_namespace": [
+                "kube-system",
+                "security"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "multi_terms": {
+          "terms": [
+            {
+              "field": "kubernetes_namespace"
+            },
+            {
+              "field": "workload_id"
+            },
+            {
+              "field": "user_id"
+            }
+          ],
+          "min_doc_count": 1,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [
+    [
+      "*",
+      "any",
+      [
+        [
+          "container_image",
+          "nin_ref",
+          "approved_images"
+        ],
+        [
+          "attributes.privileged",
+          "eq",
+          true
+        ],
+        [
+          "attributes.host_path",
+          "eq",
+          true
+        ]
+      ]
+    ]
+  ],
+  "fully_translatable": false,
+  "verification_class": "NOT_RUN"
+}

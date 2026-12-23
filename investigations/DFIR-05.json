@@ -1,0 +1,68 @@
+{
+  "investigation_id": "DFIR-05",
+  "title": "Suspicious network connection investigation",
+  "scenario": "SCN-20",
+  "incident_id": "INC-E839CCE03D",
+  "verification_class": "SIMULATED",
+  "events": 1,
+  "alerts": [
+    "alr-f8026a3bed9a46dd"
+  ],
+  "rules_fired": [
+    "NX-C-028"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EVD-aebef09b0cf74326",
+      "sha256": "575258fcbb22babe64577f6f1d8d02c00806278f8d95ff19b59baba9a29587a9",
+      "type": "alert_bundle"
+    }
+  ],
+  "integrity_verified": true,
+  "timeline_entries": 4,
+  "response_jobs": [
+    [
+      "JOB-43822914c9684e7d",
+      "block_destination",
+      "expired"
+    ]
+  ],
+  "incident_state": "new_alert",
+  "recovery_verification": null,
+  "timeline": [
+    {
+      "time": "2026-11-03T10:20:00.000Z",
+      "kind": "event",
+      "source": "zeek_conn",
+      "summary": "network connection hostname=WS-INF-12 source_ip=10.10.0.22 destination_ip=198.51.100.66 outcome=success",
+      "ingestion_time": "2026-11-03T10:19:19.975Z",
+      "ref": "ev-8b1f4a163803fdd4",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T10:20:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-C-028 Connection to a threat-intelligence indicator (high)",
+      "detected_at": "2026-11-03T10:20:00.000Z",
+      "ref": "alr-f8026a3bed9a46dd",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T17:36:13.491Z",
+      "kind": "response",
+      "source": "nexus_response",
+      "summary": "block_destination on 198.51.100.66 -> expired",
+      "ref": "JOB-43822914c9684e7d",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T18:07:13.491Z",
+      "kind": "evidence",
+      "source": "nexus_evidence",
+      "summary": "alert_bundle sha256=575258fcbb22babe...",
+      "ref": "EVD-aebef09b0cf74326",
+      "verification_class": "SIMULATED"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+# CyberOps Nexus compose profiles. STATUS: NOT_RUN — no container runtime existed in the build environment.
+# Image tags are deliberately set via .env and MUST be pinned to verified upstream releases before use
+# (see docs/DEPLOYMENT.md). Every service is project-scoped (compose project "cyberops-nexus").
+name: cyberops-nexus
+services:
+  nexus-api:
+    profiles: [local_core, local_soc]
+    build: {context: ., dockerfile: infrastructure/compose/Containerfile}
+    environment: {NEXUS_PROFILE: local_core, NEXUS_OIDC_ISSUER: "${NEXUS_OIDC_ISSUER:-}"}
+    ports: ["127.0.0.1:8080:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    deploy: {resources: {limits: {cpus: "1.0", memory: 1g}}}
+  postgres:
+    profiles: [local_core, local_soc]
+    image: "docker.io/library/postgres:${POSTGRES_TAG:?pin a verified tag}"
+    environment: {POSTGRES_DB: nexus, POSTGRES_USER: nexus, POSTGRES_PASSWORD_FILE: /run/secrets/pg_password}
+    secrets: [pg_password]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  keycloak:
+    profiles: [local_core, local_soc]
+    image: "quay.io/keycloak/keycloak:${KEYCLOAK_TAG:?pin a verified tag}"
+    command: ["start-dev", "--import-realm"]
+    volumes: ["./infrastructure/compose/keycloak-realm.json:/opt/keycloak/data/import/realm.json:ro"]
+    ports: ["127.0.0.1:8081:8080"]
+  kafka:
+    profiles: [local_soc]
+    image: "docker.io/apache/kafka:${KAFKA_TAG:?pin a verified tag}"
+  opensearch:
+    profiles: [local_soc]
+    image: "docker.io/opensearchproject/opensearch:${OPENSEARCH_TAG:?pin a verified tag}"
+    environment: {discovery.type: single-node, OPENSEARCH_INITIAL_ADMIN_PASSWORD: "${OPENSEARCH_ADMIN_PASSWORD:?set in .env}"}
+  fluent-bit:
+    profiles: [local_soc]
+    image: "docker.io/fluent/fluent-bit:${FLUENTBIT_TAG:?pin a verified tag}"
+    volumes: ["./infrastructure/compose/fluent-bit.conf:/fluent-bit/etc/fluent-bit.conf:ro"]
+  prometheus:
+    profiles: [local_soc]
+    image: "docker.io/prom/prometheus:${PROMETHEUS_TAG:?pin a verified tag}"
+    volumes: ["./infrastructure/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+  grafana:
+    profiles: [local_soc]
+    image: "docker.io/grafana/grafana-oss:${GRAFANA_TAG:?pin a verified tag}"
+    volumes: ["./infrastructure/grafana:/etc/grafana/provisioning/dashboards:ro"]
+secrets:
+  pg_password: {file: ./infrastructure/compose/pg_password.txt}
+volumes:
+  pgdata: {}

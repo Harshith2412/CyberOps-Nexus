@@ -1,0 +1,199 @@
+category: H
+title: Data security
+rules:
+- id: NX-H-071
+  name: Unexpected large file-access volume
+  description: A human identity reads 200+ files/objects within ten minutes.
+  kind: threshold
+  severity: medium
+  confidence: 0.55
+  telemetry: [file_audit, s3_data_events]
+  attack: [T1005]
+  playbook: IR-18
+  where: [[event_category, eq, data], [action, eq, read], [identity_type, in, [employee, privileged]]]
+  group_by: [user_id]
+  threshold: 200
+  window: 600
+  expected: Alert with object count and share/bucket.
+  false_positives: Desktop sync clients re-indexing.
+  investigation: Check client process and destination of the data.
+  limitations: Count-based; no byte volume.
+  tests:
+    positive: [{_n: 200, _every: 1, event_category: data, event_type: access, action: read, user_id: bruno.silva, file_path: /srv/eng/share/doc.txt}]
+    negative: [{_n: 199, _every: 1, event_category: data, event_type: access, action: read, user_id: bruno.silva, file_path: /srv/eng/share/doc.txt}]
+
+- id: NX-H-072
+  name: Sensitive-data canary access
+  description: Any access to a planted canary document.
+  kind: single
+  severity: critical
+  confidence: 0.95
+  telemetry: [file_audit, s3_data_events]
+  attack: [T1005]
+  playbook: IR-18
+  where: [[event_category, in, [data, file]], [file_path, in_ref, canary_files]]
+  group_by: [user_id]
+  expected: Critical alert; canaries have no legitimate use.
+  false_positives: Backup/AV scanners (exclude service identities via suppression if needed).
+  investigation: Treat as confirmed unauthorized access until disproven.
+  limitations: Only planted canaries.
+  tests:
+    positive: [{event_category: data, event_type: access, action: read, user_id: carl.jung, file_path: /srv/finance/Q4_board_salaries_FINAL.xlsx}]
+    negative: [{event_category: data, event_type: access, action: read, user_id: carl.jung, file_path: /srv/finance/Q4_board_summary.xlsx}]
+
+- id: NX-H-073
+  name: Unauthorized protected document access
+  description: Protected HR/Finance document locations accessed by identities outside HR/Finance/administrators.
+  kind: single
+  severity: high
+  confidence: 0.65
+  telemetry: [file_audit, s3_data_events]
+  attack: [T1213]
+  playbook: IR-18
+  where: [[event_category, eq, data], [file_path, startswith_ref, protected_documents], [identity.department, nin, [Human Resources, Finance]], [user_id, nin_ref, approved_admins], [identity.identity_type, ne, service]]
+  group_by: [user_id]
+  expected: Alert with document path.
+  false_positives: Cross-department projects with shared folders.
+  investigation: Check share permissions and need-to-know.
+  limitations: Path-prefix definition of protected.
+  tests:
+    positive: [{event_category: data, event_type: access, action: read, user_id: dev.patel, file_path: /srv/hr/reviews/2026.docx}]
+    negative: [{event_category: data, event_type: access, action: read, user_id: dana.ortiz, file_path: /srv/hr/reviews/2026.docx}]
+
+- id: NX-H-074
+  name: Abnormal export request activity
+  description: Ten or more export requests by one identity within one hour.
+  kind: threshold
+  severity: medium
+  confidence: 0.55
+  telemetry: [app, data_audit]
+  attack: []
+  operational_category: bulk-export
+  playbook: IR-18
+  where: [[event_category, eq, data], [action, eq, export]]
+  group_by: [user_id]
+  threshold: 10
+  window: 3600
+  expected: Alert with export targets.
+  false_positives: Month-end reporting.
+  investigation: Validate business purpose with manager.
+  limitations: Exports must be logged as data events.
+  tests:
+    positive: [{_n: 10, _every: 120, event_category: data, event_type: access, action: export, user_id: elif.kaya, attributes: {dataset: customers}}]
+    negative: [{_n: 9, _every: 120, event_category: data, event_type: access, action: export, user_id: elif.kaya, attributes: {dataset: customers}}]
+
+- id: NX-H-075
+  name: Unexpected access to sensitive database tables
+  description: Query against sensitive tables by an identity not approved for them.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [db_audit]
+  attack: [T1213]
+  playbook: IR-18
+  where: [[event_category, eq, data], [attributes.table, in_ref, sensitive_tables], [user_id, nin_ref, db_table_readers]]
+  group_by: [user_id, attributes.table]
+  expected: Alert with table and query type.
+  false_positives: DBA troubleshooting.
+  investigation: Pull the full query log for the session.
+  limitations: Requires DB audit logging.
+  tests:
+    positive: [{event_category: data, event_type: db_query, action: read, user_id: farid.nasr, hostname: srv-db-01, attributes: {table: payroll}}]
+    negative: [{event_category: data, event_type: db_query, action: read, user_id: svc-reporting, hostname: srv-db-01, attributes: {table: payroll}}]
+
+- id: NX-H-076
+  name: Unapproved data transfer destination
+  description: Data transfer to a destination not on the approved list.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [dlp, data_audit]
+  attack: [T1048]
+  playbook: IR-18
+  where: [[event_category, eq, data], [action, eq, transfer], [attributes.destination, nin_ref, approved_transfer_destinations]]
+  group_by: [user_id]
+  expected: Alert with destination and size.
+  false_positives: New partner integrations.
+  investigation: Identify data classification and the destination owner.
+  limitations: Only instrumented transfer channels.
+  tests:
+    positive: [{event_category: data, event_type: transfer, action: transfer, user_id: greta.holm, attributes: {destination: "s3://unknown-external-bucket", bytes: 524288000}}]
+    negative: [{event_category: data, event_type: transfer, action: transfer, user_id: greta.holm, attributes: {destination: "s3://nwm-backups", bytes: 524288000}}]
+
+- id: NX-H-077
+  name: Unexpected access to backup data
+  description: Backup locations accessed by any identity other than the backup service.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [s3_data_events, file_audit]
+  attack: [T1005]
+  playbook: IR-18
+  where: [[event_category, eq, data], [file_path, regex, "^(s3://nwm-backups|/backup/)"], [user_id, ne, svc-backup]]
+  group_by: [user_id]
+  expected: Alert with object accessed.
+  false_positives: Restore tests by IT.
+  investigation: Check for restore ticket; review downloaded objects.
+  limitations: Path-based.
+  tests:
+    positive: [{event_category: data, event_type: access, action: read, user_id: hana.mori, file_path: "s3://nwm-backups/ledger/2026-11-01.dump"}]
+    negative: [{event_category: data, event_type: access, action: read, user_id: svc-backup, file_path: "s3://nwm-backups/ledger/2026-11-01.dump"}]
+
+- id: NX-H-078
+  name: Modification of data protection policies
+  description: DLP/data-protection policy changed without approved change id.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [dlp]
+  attack: [T1562]
+  playbook: IR-18
+  where: [[event_category, eq, configuration], [event_type, eq, dlp_policy_changed], [change_id, not_approved, approved_changes]]
+  group_by: [user_id]
+  expected: Alert with policy name.
+  false_positives: Policy tuning without ticket reference.
+  investigation: Diff policy; determine impact window.
+  limitations: DLP product must emit change events.
+  tests:
+    positive: [{event_category: configuration, event_type: dlp_policy_changed, action: policy_disabled, user_id: adm.sven, attributes: {policy: pii-egress}}]
+    negative: [{event_category: configuration, event_type: dlp_policy_changed, action: policy_updated, user_id: adm.sven, change_id: CHG-1006, attributes: {policy: pii-egress}}]
+
+- id: NX-H-079
+  name: Abnormal service-account data retrieval
+  description: Service identity reads 300+ objects/rows-batches within one hour.
+  kind: threshold
+  severity: medium
+  confidence: 0.55
+  telemetry: [db_audit, s3_data_events]
+  attack: [T1530]
+  playbook: IR-18
+  where: [[event_category, eq, data], [action, eq, read], [identity_type, eq, service]]
+  group_by: [user_id]
+  threshold: 300
+  window: 3600
+  expected: Alert with volume.
+  false_positives: Backfills and re-processing jobs.
+  investigation: Compare with job schedule; check token source IP.
+  limitations: Static threshold per identity class.
+  tests:
+    positive: [{_n: 300, _every: 5, event_category: data, event_type: access, action: read, user_id: svc-etl, attributes: {table: orders}}]
+    negative: [{_n: 299, _every: 5, event_category: data, event_type: access, action: read, user_id: svc-etl, attributes: {table: orders}}]
+
+- id: NX-H-080
+  name: Sensitive-file integrity modification
+  description: Protected document modified without an approved change id.
+  kind: single
+  severity: high
+  confidence: 0.65
+  telemetry: [file_audit]
+  attack: [T1565.001]
+  playbook: IR-07
+  where: [[event_category, eq, file], [event_type, eq, file_modified], [file_path, startswith_ref, protected_documents], [change_id, not_approved, approved_changes]]
+  group_by: [file_path]
+  expected: Alert with file path and writer.
+  false_positives: Normal editing of protected documents by owners (tune by owner list).
+  investigation: Compare versions; verify the editor's authority.
+  limitations: Will be noisy without owner mapping.
+  tests:
+    positive: [{event_category: file, event_type: file_modified, action: modify, hostname: srv-file-01, file_path: /srv/finance/ledger_adjustments.xlsx, user_id: arjun.menon}]
+    negative: [{event_category: file, event_type: file_modified, action: modify, hostname: srv-file-01, file_path: /srv/eng/notes.md, user_id: arjun.menon}]

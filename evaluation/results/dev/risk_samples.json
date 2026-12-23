@@ -1,0 +1,457 @@
+[
+  {
+    "key": "grp-22da9bdb17041b2c",
+    "score": 39.4,
+    "band": "low",
+    "policy_version": 1,
+    "computed_at": "2026-11-03T16:00:13.491Z",
+    "components": [
+      {
+        "component": "detection_severity",
+        "value": 0.25,
+        "missing": false,
+        "source": "max alert severity=low",
+        "weight": 0.22,
+        "contribution": 5.5
+      },
+      {
+        "component": "detection_confidence",
+        "value": 0.4,
+        "missing": false,
+        "source": "max rule confidence (distinct rules)",
+        "weight": 0.14,
+        "contribution": 5.6
+      },
+      {
+        "component": "asset_criticality",
+        "value": 1.0,
+        "missing": false,
+        "source": "assets=['DC-01']",
+        "weight": 0.16,
+        "contribution": 16.0
+      },
+      {
+        "component": "identity_privilege",
+        "value": 0.3,
+        "missing": false,
+        "source": "identities=['sven.lund']",
+        "weight": 0.1,
+        "contribution": 3.0
+      },
+      {
+        "component": "network_exposure",
+        "value": 0.3,
+        "missing": false,
+        "source": "asset exposure",
+        "weight": 0.06,
+        "contribution": 1.8
+      },
+      {
+        "component": "threat_intelligence",
+        "value": 0.0,
+        "missing": false,
+        "source": "active indicators=[]",
+        "weight": 0.1,
+        "contribution": 0.0
+      },
+      {
+        "component": "vulnerability_exposure",
+        "value": 0.0,
+        "missing": false,
+        "source": "max open CVSS on involved assets (does not imply exploitation)",
+        "weight": 0.07,
+        "contribution": 0.0
+      },
+      {
+        "component": "correlation_strength",
+        "value": 0.25,
+        "missing": false,
+        "source": "distinct rules=1 (duplicates ignored)",
+        "weight": 0.1,
+        "contribution": 2.5
+      },
+      {
+        "component": "business_impact",
+        "value": 1.0,
+        "missing": false,
+        "source": "departments=['Finance', 'Information Technology']",
+        "weight": 0.05,
+        "contribution": 5.0
+      }
+    ],
+    "missing_inputs": [],
+    "note": "Advisory score; does not authorize response actions.",
+    "history": [
+      {
+        "at": "2026-11-03T16:00:13.491Z",
+        "score": 39.4,
+        "band": "low",
+        "policy_version": 1
+      }
+    ]
+  },
+  {
+    "key": "grp-0fa2f88010f76ca6",
+    "score": 38.4,
+    "band": "low",
+    "policy_version": 1,
+    "computed_at": "2026-11-03T16:00:13.491Z",
+    "components": [
+      {
+        "component": "detection_severity",
+        "value": 0.25,
+        "missing": false,
+        "source": "max alert severity=low",
+        "weight": 0.22,
+        "contribution": 5.5
+      },
+      {
+        "component": "detection_confidence",
+        "value": 0.4,
+        "missing": false,
+        "source": "max rule confidence (distinct rules)",
+        "weight": 0.14,
+        "contribution": 5.6
+      },
+      {
+        "component": "asset_criticality",
+        "value": 1.0,
+        "missing": false,
+        "source": "assets=['DC-01']",
+        "weight": 0.16,
+        "contribution": 16.0
+      },
+      {
+        "component": "identity_privilege",
+        "value": 0.3,
+        "missing": false,
+        "source": "identities=['tara.bose']",
+        "weight": 0.1,
+        "contribution": 3.0
+      },
+      {
+        "component": "network_exposure",
+        "value": 0.3,
+        "missing": false,
+        "source": "asset exposure",
+        "weight": 0.06,
+        "contribution": 1.8
+      },
+      {
+        "component": "threat_intelligence",
+        "value": 0.0,
+        "missing": false,
+        "source": "active indicators=[]",
+        "weight": 0.1,
+        "contribution": 0.0
+      },
+      {
+        "component": "vulnerability_exposure",
+        "value": 0.0,
+        "missing": false,
+        "source": "max open CVSS on involved assets (does not imply exploitation)",
+        "weight": 0.07,
+        "contribution": 0.0
+      },
+      {
+        "component": "correlation_strength",
+        "value": 0.25,
+        "missing": false,
+        "source": "distinct rules=1 (duplicates ignored)",
+        "weight": 0.1,
+        "contribution": 2.5
+      },
+      {
+        "component": "business_impact",
+        "value": 0.8,
+        "missing": false,
+        "source": "departments=['Customer Support', 'Information Technology']",
+        "weight": 0.05,
+        "contribution": 4.0
+      }
+    ],
+    "missing_inputs": [],
+    "note": "Advisory score; does not authorize response actions.",
+    "history": [
+      {
+        "at": "2026-11-03T16:00:13.491Z",
+        "score": 38.4,
+        "band": "low",
+        "policy_version": 1
+      }
+    ]
+  },
+  {
+    "key": "grp-177e22be62348228",
+    "score": 72.25,
+    "band": "high",
+    "policy_version": 1,
+    "computed_at": "2026-11-03T16:00:13.491Z",
+    "components": [
+      {
+        "component": "detection_severity",
+        "value": 0.75,
+        "missing": false,
+        "source": "max alert severity=high",
+        "weight": 0.22,
+        "contribution": 16.5
+      },
+      {
+        "component": "detection_confidence",
+        "value": 0.75,
+        "missing": false,
+        "source": "max rule confidence (distinct rules)",
+        "weight": 0.14,
+        "contribution": 10.5
+      },
+      {
+        "component": "asset_criticality",
+        "value": 1.0,
+        "missing": false,
+        "source": "assets=['DC-01', 'srv-web-01']",
+        "weight": 0.16,
+        "contribution": 16.0
+      },
+      {
+        "component": "identity_privilege",
+        "value": 0.3,
+        "missing": false,
+        "source": "identities=['alice.ng', 'bruno.silva', 'chen.wei', 'dana.ortiz', 'emeka.obi']",
+        "weight": 0.1,
+        "contribution": 3.0
+      },
+      {
+        "component": "network_exposure",
+        "value": 1.0,
+        "missing": false,
+        "source": "asset exposure",
+        "weight": 0.06,
+        "contribution": 6.0
+      },
+      {
+        "component": "threat_intelligence",
+        "value": 0.0,
+        "missing": false,
+        "source": "active indicators=[]",
+        "weight": 0.1,
+        "contribution": 0.0
+      },
+      {
+        "component": "vulnerability_exposure",
+        "value": 0.75,
+        "missing": false,
+        "source": "max open CVSS on involved assets (does not imply exploitation)",
+        "weight": 0.07,
+        "contribution": 5.25
+      },
+      {
+        "component": "correlation_strength",
+        "value": 1.0,
+        "missing": false,
+        "source": "distinct rules=4 (duplicates ignored)",
+        "weight": 0.1,
+        "contribution": 10.0
+      },
+      {
+        "component": "business_impact",
+        "value": 1.0,
+        "missing": false,
+        "source": "departments=['Customer Support', 'Engineering', 'Finance', 'Human Resources', 'Information Technology', 'Security Operations']",
+        "weight": 0.05,
+        "contribution": 5.0
+      }
+    ],
+    "missing_inputs": [],
+    "note": "Advisory score; does not authorize response actions.",
+    "history": [
+      {
+        "at": "2026-11-03T16:00:13.491Z",
+        "score": 72.25,
+        "band": "high",
+        "policy_version": 1
+      }
+    ]
+  },
+  {
+    "key": "grp-ac48799bbdb0caea",
+    "score": 56.7,
+    "band": "medium",
+    "policy_version": 1,
+    "computed_at": "2026-11-03T16:00:13.491Z",
+    "components": [
+      {
+        "component": "detection_severity",
+        "value": 0.75,
+        "missing": false,
+        "source": "max alert severity=high",
+        "weight": 0.22,
+        "contribution": 16.5
+      },
+      {
+        "component": "detection_confidence",
+        "value": 0.85,
+        "missing": false,
+        "source": "max rule confidence (distinct rules)",
+        "weight": 0.14,
+        "contribution": 11.9
+      },
+      {
+        "component": "asset_criticality",
+        "value": 1.0,
+        "missing": false,
+        "source": "assets=['DC-01']",
+        "weight": 0.16,
+        "contribution": 16.0
+      },
+      {
+        "component": "identity_privilege",
+        "value": 0.3,
+        "missing": false,
+        "source": "identities=['former.employee']",
+        "weight": 0.1,
+        "contribution": 3.0
+      },
+      {
+        "component": "network_exposure",
+        "value": 0.3,
+        "missing": false,
+        "source": "asset exposure",
+        "weight": 0.06,
+        "contribution": 1.8
+      },
+      {
+        "component": "threat_intelligence",
+        "value": 0.0,
+        "missing": false,
+        "source": "active indicators=[]",
+        "weight": 0.1,
+        "contribution": 0.0
+      },
+      {
+        "component": "vulnerability_exposure",
+        "value": 0.0,
+        "missing": false,
+        "source": "max open CVSS on involved assets (does not imply exploitation)",
+        "weight": 0.07,
+        "contribution": 0.0
+      },
+      {
+        "component": "correlation_strength",
+        "value": 0.25,
+        "missing": false,
+        "source": "distinct rules=1 (duplicates ignored)",
+        "weight": 0.1,
+        "contribution": 2.5
+      },
+      {
+        "component": "business_impact",
+        "value": 1.0,
+        "missing": false,
+        "source": "departments=['Finance', 'Information Technology']",
+        "weight": 0.05,
+        "contribution": 5.0
+      }
+    ],
+    "missing_inputs": [],
+    "note": "Advisory score; does not authorize response actions.",
+    "history": [
+      {
+        "at": "2026-11-03T16:00:13.491Z",
+        "score": 56.7,
+        "band": "medium",
+        "policy_version": 1
+      }
+    ]
+  },
+  {
+    "key": "grp-290a5b4eed619c7f",
+    "score": 63.5,
+    "band": "high",
+    "policy_version": 1,
+    "computed_at": "2026-11-03T16:00:13.491Z",
+    "components": [
+      {
+        "component": "detection_severity",
+        "value": 1.0,
+        "missing": false,
+        "source": "max alert severity=critical",
+        "weight": 0.22,
+        "contribution": 22.0
+      },
+      {
+        "component": "detection_confidence",
+        "value": 0.8,
+        "missing": false,
+        "source": "max rule confidence (distinct rules)",
+        "weight": 0.14,
+        "contribution": 11.2
+      },
+      {
+        "component": "asset_criticality",
+        "value": 1.0,
+        "missing": false,
+        "source": "assets=['DC-01', 'hr-portal']",
+        "weight": 0.16,
+        "contribution": 16.0
+      },
+      {
+        "component": "identity_privilege",
+        "value": 0.3,
+        "missing": false,
+        "source": "identities=['dana.ortiz', 'dev.patel', 'kofi.mensah', 'omar.farah', 'quinn.hart']",
+        "weight": 0.1,
+        "contribution": 3.0
+      },
+      {
+        "component": "network_exposure",
+        "value": 0.3,
+        "missing": false,
+        "source": "asset exposure",
+        "weight": 0.06,
+        "contribution": 1.8
+      },
+      {
+        "component": "threat_intelligence",
+        "value": 0.0,
+        "missing": false,
+        "source": "active indicators=[]",
+        "weight": 0.1,
+        "contribution": 0.0
+      },
+      {
+        "component": "vulnerability_exposure",
+        "value": 0.0,
+        "missing": false,
+        "source": "max open CVSS on involved assets (does not imply exploitation)",
+        "weight": 0.07,
+        "contribution": 0.0
+      },
+      {
+        "component": "correlation_strength",
+        "value": 0.5,
+        "missing": false,
+        "source": "distinct rules=2 (duplicates ignored)",
+        "weight": 0.1,
+        "contribution": 5.0
+      },
+      {
+        "component": "business_impact",
+        "value": 0.9,
+        "missing": false,
+        "source": "departments=['Customer Support', 'Engineering', 'Human Resources', 'Information Technology', 'Operations', 'Security Operations']",
+        "weight": 0.05,
+        "contribution": 4.5
+      }
+    ],
+    "missing_inputs": [],
+    "note": "Advisory score; does not authorize response actions.",
+    "history": [
+      {
+        "at": "2026-11-03T16:00:13.491Z",
+        "score": 63.5,
+        "band": "high",
+        "policy_version": 1
+      }
+    ]
+  }
+]

@@ -1,0 +1,20 @@
+title: Response execution without valid approval
+id: 1e18b399-a474-5a57-9e35-aa9d74fc7b83
+status: experimental
+description: Response engine rejected an execution attempt lacking valid, unexpired,
+  independent approval.
+references:
+- nexus:NX-I-088
+author: CyberOps Nexus
+date: '2026-11-01'
+tags: []
+logsource:
+  product: nexus_ncse
+  category: configuration
+detection:
+  selection:
+    event_type: response_unapproved_attempt
+  condition: selection
+falsepositives:
+- Expired approvals in slow incidents.
+level: high

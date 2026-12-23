@@ -1,0 +1,41 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "term": {
+              "event_category": "authentication"
+            }
+          },
+          {
+            "term": {
+              "outcome": "success"
+            }
+          }
+        ],
+        "must_not": []
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "terms": {
+          "field": "user_id",
+          "min_doc_count": 1,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [
+    [
+      "user_id",
+      "outside_hours",
+      "user_hours"
+    ]
+  ],
+  "fully_translatable": false,
+  "verification_class": "NOT_RUN"
+}

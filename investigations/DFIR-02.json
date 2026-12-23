@@ -1,0 +1,54 @@
+{
+  "investigation_id": "DFIR-02",
+  "title": "Unauthorized privileged group modification",
+  "scenario": "SCN-05",
+  "incident_id": "INC-1853B355C7",
+  "verification_class": "SIMULATED",
+  "events": 1,
+  "alerts": [
+    "alr-17f6b03e5c1ee78c"
+  ],
+  "rules_fired": [
+    "NX-A-005"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EVD-836caefd8edd467b",
+      "sha256": "2c741773b899772511173b0e33ca281d9f5acb9018b5d75808238b867d209b0b",
+      "type": "alert_bundle"
+    }
+  ],
+  "integrity_verified": true,
+  "timeline_entries": 3,
+  "response_jobs": [],
+  "incident_state": "new_alert",
+  "recovery_verification": null,
+  "timeline": [
+    {
+      "time": "2026-11-03T08:35:00.000Z",
+      "kind": "event",
+      "source": "windows_security",
+      "summary": "iam group_member_added user_id=dana.ortiz hostname=DC-01 outcome=success",
+      "ingestion_time": "2026-11-03T08:34:56.639Z",
+      "ref": "ev-10e5b060f8406835",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T08:35:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-A-005 Unexpected privileged group membership (critical)",
+      "detected_at": "2026-11-03T08:35:00.000Z",
+      "ref": "alr-17f6b03e5c1ee78c",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T18:07:13.491Z",
+      "kind": "evidence",
+      "source": "nexus_evidence",
+      "summary": "alert_bundle sha256=2c741773b8997725...",
+      "ref": "EVD-836caefd8edd467b",
+      "verification_class": "SIMULATED"
+    }
+  ]
+}

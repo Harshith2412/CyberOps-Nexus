@@ -1,0 +1,77 @@
+
+[01] Enterprise asset inventory (modeled)
+     60 assets, 49 identities
+
+[02] Initial benign telemetry
+     29899 events accepted; 24 malformed dead-lettered
+
+[03] Controlled authentication anomaly
+     2026-11-03T12:26:00.000Z logon failure user=jamal.reed src=203.0.113.130 
+     2026-11-03T12:26:10.000Z logon failure user=jamal.reed src=203.0.113.130 
+     2026-11-03T12:26:20.000Z logon failure user=jamal.reed src=203.0.113.130 
+     2026-11-03T12:26:30.000Z logon failure user=jamal.reed src=203.0.113.130 
+     2026-11-03T12:26:40.000Z logon failure user=jamal.reed src=203.0.113.130 
+     2026-11-03T12:26:50.000Z logon failure user=jamal.reed src=203.0.113.130 
+     2026-11-03T12:27:30.000Z logon success user=jamal.reed src=203.0.113.130 
+
+[04] Unexpected privilege modification
+     2026-11-03T12:36:00.000Z group_member_added success user=jamal.reed src= 
+
+[05] Related application observation
+     2026-11-03T12:41:00.000Z api_request success user=jamal.reed src=203.0.113.130 /api/v1/payroll/2026-11
+
+[06] Detection rule execution
+     NX-A-001 Repeated failed authentication for a single account [medium]
+     NX-A-003 Successful authentication following a failure burst [high]
+     NX-A-008 Authentication from an unfamiliar source [medium]
+     NX-A-005 Unexpected privileged group membership [critical]
+     NX-G-070 Sensitive resource access outside application baseline [medium]
+     NX-H-073 Unauthorized protected document access [high]
+
+[07] Multi-source correlation
+     NX-J-091 Authentication anomaly followed by privilege modification
+     NX-J-098 Suspicious application activity combined with identity anomalies
+
+[08] Threat-intelligence enrichment
+     intel hits: none (source not in any feed)
+
+[09] Risk reassessment
+     group risk 69.2 (high), missing inputs []
+
+[10] Automatic incident creation
+     INC-AA19EB7785 severity=critical confidence=0.9999
+
+[11] Analyst investigation
+     steps: triage, investigation, incident_declared; owner=inv.alex
+
+[12] Forensic evidence collection
+     EVD-4120712141bb4ee0 sha256=2f155396a4c6fd36e50279c3691b5f78177420ab23b8d70c337bc9c7e25a6477
+
+[13] Response dry run
+     {"intended_change": "remove_group_member on jamal.reed", "current_state": {"enabled": true, "sessions": [], "groups": ["Domain Admins"]}, "impact": "medium", "reversible": true}
+
+[14] Authorized approval
+     requester inv.alex, approver appr.sam (independent), job JOB-f4952c755a634c72
+
+[15] Containment execution
+     state=succeeded attempts=1 wall=0.763 ms
+
+[16] Independent verification
+     {"passed": true, "observed": {"enabled": true, "sessions": [], "groups": []}, "at": "2026-11-03T16:14:13.491Z", "method": "independent observe() read after apply"}
+
+[17] Recovery
+     recovery validation passed=True; incident state=post_incident_review
+
+[18] Post-incident recommendations
+     [identity] Enforce phishing-resistant MFA and smart lockout for affected identities; review sign-in policy.
+     [application] Review API authorization checks and rate limits on the affected routes.
+     [data] Review data-access entitlements and DLP coverage for the accessed datasets.
+     [correlation] Add the observed multi-stage pattern to tabletop exercises and verify playbook coverage.
+
+[19] Final incident report
+     reports/demo_incident_report.md
+
+[20] Failure scenario (SCN-42): response cannot be verified
+     job state=rolled_back; rollback={'attempted': True, 'restored_state': {'status': 'Active'}, 'consistent': True}; outcome=response rolled_back; incident escalated; incident state=escalated
+
+Demo complete. User under attack: jamal.reed. Verification class: SIMULATED.

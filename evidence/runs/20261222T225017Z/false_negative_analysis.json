@@ -1,0 +1,14 @@
+{
+  "dev": [],
+  "heldout": [
+    {
+      "scenario": "SCN-34",
+      "category": "application",
+      "evasive_variant": true,
+      "missed_expected": [
+        "NX-G-061"
+      ],
+      "detected_by_other_rules": []
+    }
+  ]
+}

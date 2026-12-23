@@ -1,0 +1,36 @@
+# STATUS: NOT_RUN (GitHub Actions unavailable in the build environment). The same lint/test/SAST steps were run locally.
+name: ci
+on: [push, pull_request]
+permissions: {contents: read}
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.lock
+      - name: Lint
+        run: ruff check .
+      - name: Detection rule validation
+        run: python -m pytest -q tests/detection
+      - name: Unit, integration, security-negative and e2e tests with coverage gate
+        run: python -m pytest -q --cov=backend --cov-fail-under=85 --junitxml=reports/test_results.xml
+      - name: Sigma export validation (pySigma)
+        run: python scripts/export_sigma.py
+      - name: SAST (bandit) - fails on findings
+        run: bandit -q -r backend
+      - name: Semgrep CE
+        run: pip install semgrep && semgrep scan --config p/python --error backend
+      - name: Dependency audit (OSV-Scanner)
+        uses: google/osv-scanner-action/osv-scanner-action@v1
+        with: {scan-args: "--lockfile=requirements.lock"}
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+      - name: SBOM (syft)
+        uses: anchore/sbom-action@v0
+        with: {format: spdx-json, output-file: reports/sbom.spdx.json}
+      - name: Evaluation run
+        run: python evaluation/run_evaluation.py
+      - uses: actions/upload-artifact@v4
+        with: {name: evidence, path: "evidence/runs/\nreports/"}

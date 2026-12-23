@@ -1,0 +1,20 @@
+title: Unapproved incident closure attempt
+id: 0882f072-83a1-512e-af92-0e158e4e7d1e
+status: experimental
+description: Incident closure rejected by the platform (missing evidence/verification
+  or unauthorized actor).
+references:
+- nexus:NX-I-087
+author: CyberOps Nexus
+date: '2026-11-01'
+tags: []
+logsource:
+  product: nexus_ncse
+  category: configuration
+detection:
+  selection:
+    event_type: incident_closure_rejected
+  condition: selection
+falsepositives:
+- Analysts unaware of closure requirements.
+level: medium

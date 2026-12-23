@@ -1,0 +1,207 @@
+category: G
+title: Application and API security
+rules:
+- id: NX-G-061
+  name: Repeated unsuccessful API authentication
+  description: Eight or more failed API logins from one client within five minutes.
+  kind: threshold
+  severity: medium
+  confidence: 0.6
+  telemetry: [app, api_gateway]
+  attack: [T1110]
+  playbook: IR-17
+  where: [[event_category, eq, application], [attributes.event, eq, login_failed]]
+  group_by: [source_ip]
+  threshold: 8
+  window: 300
+  expected: Alert with targeted usernames.
+  false_positives: Mobile app with stale token loops.
+  investigation: Check usernames tried and any later success.
+  limitations: Per-source only.
+  tests:
+    positive: [{_n: 8, _every: 10, event_category: application, event_type: api_request, action: login_failed, application_id: hr-portal, api_route: /api/v1/login, http_method: POST, http_status: 401, source_ip: 198.51.100.30, user_id: rosa.diaz, attributes: {event: login_failed}}]
+    negative: [{_n: 7, _every: 10, event_category: application, event_type: api_request, action: login_failed, application_id: hr-portal, api_route: /api/v1/login, http_method: POST, http_status: 401, source_ip: 198.51.100.30, user_id: rosa.diaz, attributes: {event: login_failed}}]
+
+- id: NX-G-062
+  name: Abnormal unauthorized API requests
+  description: Twenty-five or more 401/403 responses (non-login) to one client within five minutes.
+  kind: threshold
+  severity: medium
+  confidence: 0.55
+  telemetry: [api_gateway]
+  attack: []
+  operational_category: authorization-failures
+  playbook: IR-17
+  where: [[event_category, eq, application], [http_status, in, [401, 403]], [attributes.event, ne, login_failed]]
+  group_by: [source_ip]
+  threshold: 25
+  window: 300
+  expected: Alert with routes probed.
+  false_positives: Expired session cookies across many tabs.
+  investigation: Look for IDOR/forced-browsing patterns in routes.
+  limitations: Count based.
+  tests:
+    positive: [{_n: 25, _every: 5, event_category: application, event_type: api_request, action: request, application_id: support-desk, api_route: /api/v1/tickets/1, http_method: GET, http_status: 403, source_ip: 10.10.0.23, user_id: sven.lund, attributes: {event: request}}]
+    negative: [{_n: 25, _every: 5, event_category: application, event_type: api_request, action: request, application_id: support-desk, api_route: /api/v1/tickets/1, http_method: GET, http_status: 200, source_ip: 10.10.0.23, user_id: sven.lund, attributes: {event: request}}]
+
+- id: NX-G-063
+  name: Repeated cross-tenant access-denial events
+  description: Three or more cross-tenant authorization denials for one user within ten minutes.
+  kind: threshold
+  severity: high
+  confidence: 0.7
+  telemetry: [app]
+  attack: []
+  operational_category: tenant-isolation
+  playbook: IR-17
+  where: [[event_category, eq, application], [attributes.event, eq, cross_tenant_denied]]
+  group_by: [user_id]
+  threshold: 3
+  window: 600
+  expected: Alert with tenants involved.
+  false_positives: Support staff with multi-tenant roles misconfigured.
+  investigation: Validate tenant memberships; review successful requests in same session.
+  limitations: Requires the application to emit tenant-denial events.
+  tests:
+    positive: [{_n: 3, _every: 30, event_category: application, event_type: api_request, action: cross_tenant_denied, application_id: support-desk, api_route: /api/v1/tenants/t-002/tickets, http_method: GET, http_status: 403, user_id: tara.bose, tenant_id: t-002, attributes: {event: cross_tenant_denied, user_tenant: t-001}}]
+    negative: [{_n: 2, _every: 30, event_category: application, event_type: api_request, action: cross_tenant_denied, application_id: support-desk, api_route: /api/v1/tenants/t-002/tickets, http_method: GET, http_status: 403, user_id: tara.bose, tenant_id: t-002, attributes: {event: cross_tenant_denied, user_tenant: t-001}}]
+
+- id: NX-G-064
+  name: Abnormal API request rates
+  description: 300+ API requests from one identity within one minute.
+  kind: threshold
+  severity: medium
+  confidence: 0.5
+  telemetry: [api_gateway]
+  attack: []
+  operational_category: abuse-rate
+  playbook: IR-17
+  where: [[event_category, eq, application]]
+  group_by: [user_id]
+  threshold: 300
+  window: 60
+  expected: Alert with top routes.
+  false_positives: Batch integrations (should use service accounts with own limits).
+  investigation: Determine automation vs scraping.
+  limitations: Static threshold.
+  tests:
+    positive: [{_n: 300, _every: 0.1, event_category: application, event_type: api_request, action: request, application_id: eng-wiki, api_route: /api/v1/pages, http_method: GET, http_status: 200, user_id: umar.ali, attributes: {event: request}}]
+    negative: [{_n: 299, _every: 0.1, event_category: application, event_type: api_request, action: request, application_id: eng-wiki, api_route: /api/v1/pages, http_method: GET, http_status: 200, user_id: umar.ali, attributes: {event: request}}]
+
+- id: NX-G-065
+  name: Unexpected administrative endpoint access
+  description: Request to an admin route by an identity that is not an approved administrator.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [api_gateway]
+  attack: [T1078]
+  playbook: IR-17
+  where: [[event_category, eq, application], [api_route, in_ref, admin_routes], [user_id, nin_ref, approved_admins]]
+  group_by: [user_id, application_id]
+  expected: Alert with route and status.
+  false_positives: Feature flags exposing admin pages to power users.
+  investigation: Check status codes; review the user's role assignments.
+  limitations: Exact-route matching.
+  tests:
+    positive: [{event_category: application, event_type: api_request, action: request, application_id: finance-ledger, api_route: /admin/users, http_method: GET, http_status: 403, user_id: vera.kral, attributes: {event: request}}]
+    negative: [{event_category: application, event_type: api_request, action: request, application_id: finance-ledger, api_route: /admin/users, http_method: GET, http_status: 200, user_id: adm.kofi, attributes: {event: request}}]
+
+- id: NX-G-066
+  name: Unauthorized application permission changes
+  description: Application role/permission modified by a non-administrator.
+  kind: single
+  severity: high
+  confidence: 0.75
+  telemetry: [app]
+  attack: [T1098]
+  playbook: IR-03
+  where: [[event_category, eq, application], [attributes.event, eq, permission_change], [user_id, nin_ref, approved_admins]]
+  group_by: [user_id]
+  expected: Alert with target user and role.
+  false_positives: Delegated team-admin features.
+  investigation: Confirm authorization path in application logs.
+  limitations: Application must emit permission_change events.
+  tests:
+    positive: [{event_category: application, event_type: api_request, action: permission_change, application_id: hr-portal, api_route: /api/v1/roles, http_method: POST, http_status: 200, user_id: wen.liu, attributes: {event: permission_change, target: wen.liu, role: hr-admin}}]
+    negative: [{event_category: application, event_type: api_request, action: permission_change, application_id: hr-portal, api_route: /api/v1/roles, http_method: POST, http_status: 200, user_id: adm.lena, attributes: {event: permission_change, target: wen.liu, role: hr-viewer}}]
+
+- id: NX-G-067
+  name: Suspicious file upload rejection patterns
+  description: Five or more rejected uploads (type/size/AV) for one user within ten minutes.
+  kind: threshold
+  severity: medium
+  confidence: 0.55
+  telemetry: [app]
+  attack: [T1105]
+  playbook: IR-17
+  where: [[event_category, eq, application], [attributes.event, eq, upload_rejected]]
+  group_by: [user_id]
+  threshold: 5
+  window: 600
+  expected: Alert with rejection reasons.
+  false_positives: Users retrying large legitimate files.
+  investigation: Inspect rejected filenames/types; quarantine samples (malware workflow).
+  limitations: Reasons are application-defined.
+  tests:
+    positive: [{_n: 5, _every: 30, event_category: application, event_type: api_request, action: upload_rejected, application_id: support-desk, api_route: /api/v1/attachments, http_method: POST, http_status: 415, user_id: ximena.vega, attributes: {event: upload_rejected, reason: disallowed_type}}]
+    negative: [{_n: 4, _every: 30, event_category: application, event_type: api_request, action: upload_rejected, application_id: support-desk, api_route: /api/v1/attachments, http_method: POST, http_status: 415, user_id: ximena.vega, attributes: {event: upload_rejected, reason: disallowed_type}}]
+
+- id: NX-G-068
+  name: Repeated invalid input validation events
+  description: Fifteen or more input-validation failures from one client within five minutes (fuzzing/injection probing).
+  kind: threshold
+  severity: medium
+  confidence: 0.6
+  telemetry: [app, api_gateway]
+  attack: [T1190]
+  playbook: IR-17
+  where: [[event_category, eq, application], [attributes.event, eq, validation_error]]
+  group_by: [source_ip]
+  threshold: 15
+  window: 300
+  expected: Alert with sample payload categories (redacted).
+  false_positives: Broken client release.
+  investigation: Review payload classes; check WAF logs.
+  limitations: Payload content is not inspected (redacted at ingestion).
+  tests:
+    positive: [{_n: 15, _every: 5, event_category: application, event_type: api_request, action: validation_error, application_id: finance-ledger, api_route: /api/v1/search, http_method: GET, http_status: 400, source_ip: 198.51.100.31, attributes: {event: validation_error}}]
+    negative: [{_n: 14, _every: 5, event_category: application, event_type: api_request, action: validation_error, application_id: finance-ledger, api_route: /api/v1/search, http_method: GET, http_status: 400, source_ip: 198.51.100.31, attributes: {event: validation_error}}]
+
+- id: NX-G-069
+  name: Unexpected service account API activity
+  description: Service account calls an API route outside its declared route baseline.
+  kind: single
+  severity: high
+  confidence: 0.65
+  telemetry: [api_gateway]
+  attack: [T1078]
+  playbook: IR-17
+  where: [[event_category, eq, application], [user_id, in_ref, service_accounts], [api_route, nin_ref_map, [service_routes, user_id]]]
+  group_by: [user_id, api_route]
+  expected: Alert with route.
+  false_positives: Service feature releases.
+  investigation: Check where the token was used from.
+  limitations: Exact route baseline.
+  tests:
+    positive: [{event_category: application, event_type: api_request, action: request, application_id: hr-portal, api_route: /api/v1/hr/records, http_method: GET, http_status: 200, user_id: svc-reporting, attributes: {event: request}}]
+    negative: [{event_category: application, event_type: api_request, action: request, application_id: finance-ledger, api_route: /api/v1/reports, http_method: GET, http_status: 200, user_id: svc-reporting, attributes: {event: request}}]
+
+- id: NX-G-070
+  name: Sensitive resource access outside application baseline
+  description: Payroll/HR-record/ledger-account routes accessed by users outside HR and Finance.
+  kind: single
+  severity: medium
+  confidence: 0.6
+  telemetry: [api_gateway]
+  attack: [T1213]
+  playbook: IR-18
+  where: [[event_category, eq, application], [api_route, regex, "^/api/v1/(payroll|hr/records|ledger/accounts)"], [http_status, lt, 400], [identity.department, nin, [Human Resources, Finance]], [identity.identity_type, ne, service]]
+  group_by: [user_id]
+  expected: Alert with resource route.
+  false_positives: Cross-functional projects.
+  investigation: Confirm business need with data owner.
+  limitations: Department-based baseline only.
+  tests:
+    positive: [{event_category: application, event_type: api_request, action: request, application_id: hr-portal, api_route: /api/v1/payroll/2026-11, http_method: GET, http_status: 200, user_id: alice.ng, attributes: {event: request}}]
+    negative: [{event_category: application, event_type: api_request, action: request, application_id: hr-portal, api_route: /api/v1/payroll/2026-11, http_method: GET, http_status: 200, user_id: emeka.obi, attributes: {event: request}}]

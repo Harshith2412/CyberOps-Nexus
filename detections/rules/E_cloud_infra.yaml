@@ -1,0 +1,194 @@
+category: E
+title: Cloud infrastructure security
+rules:
+- id: NX-E-041
+  name: Unexpected public storage configuration
+  description: Bucket ACL/policy change granting public access on a bucket not approved to be public.
+  kind: single
+  severity: critical
+  confidence: 0.8
+  telemetry: [cloudtrail]
+  attack: [T1530]
+  playbook: IR-13
+  where: [[event_category, eq, cloud], [cloud_action, in, [PutBucketAcl, PutBucketPolicy, DeletePublicAccessBlock]], [outcome, eq, success], [attributes.request, regex, "public-read|AllUsers|'Principal': '\\*'|DeletePublicAccessBlock|'public': True"], [resource_id, ne, "s3://nwm-public-site"]]
+  group_by: [resource_id]
+  expected: Critical alert naming the bucket.
+  false_positives: Intentional static-site buckets (excluded by resource).
+  investigation: Check object listing/access logs during exposure window.
+  limitations: Object-level ACLs not covered.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: PutBucketAcl, cloud_action: PutBucketAcl, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: rosa.diaz, resource_id: "s3://nwm-hr-docs", attributes: {request: {bucketName: nwm-hr-docs, x-amz-acl: [public-read]}}}]
+    negative: [{event_category: cloud, event_type: api_call, action: PutBucketAcl, cloud_action: PutBucketAcl, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: rosa.diaz, resource_id: "s3://nwm-public-site", attributes: {request: {bucketName: nwm-public-site, x-amz-acl: [public-read]}}}]
+
+- id: NX-E-042
+  name: Unapproved cloud security group modification
+  description: Security group ingress/egress change by an identity other than the provisioning pipeline.
+  kind: single
+  severity: medium
+  confidence: 0.6
+  telemetry: [cloudtrail]
+  attack: [T1562.007]
+  playbook: IR-13
+  where: [[event_category, eq, cloud], [cloud_action, in, [AuthorizeSecurityGroupIngress, AuthorizeSecurityGroupEgress, RevokeSecurityGroupIngress, ModifySecurityGroupRules]], [outcome, eq, success], [user_id, nin_ref, cloud_provisioners]]
+  group_by: [user_id, resource_id]
+  expected: Alert with rule changes.
+  false_positives: Emergency firewall changes by network admins.
+  investigation: Diff security group rules; check attached instances.
+  limitations: Change-ticket linkage not available in CloudTrail.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: AuthorizeSecurityGroupIngress, cloud_action: AuthorizeSecurityGroupIngress, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: sven.lund, resource_id: sg-0db, attributes: {request: {groupId: sg-0db, cidr: 10.10.0.0/16}}}]
+    negative: [{event_category: cloud, event_type: api_call, action: AuthorizeSecurityGroupIngress, cloud_action: AuthorizeSecurityGroupIngress, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: ci-deployer, resource_id: sg-0db, attributes: {request: {groupId: sg-0db, cidr: 10.10.0.0/16}}}]
+
+- id: NX-E-043
+  name: Workload exposure outside an approved network boundary
+  description: Ingress from 0.0.0.0/0 or ::/0 added to any security group other than the approved web SG.
+  kind: single
+  severity: critical
+  confidence: 0.8
+  telemetry: [cloudtrail]
+  attack: [T1562.007]
+  playbook: IR-13
+  where: [[event_category, eq, cloud], [cloud_action, eq, AuthorizeSecurityGroupIngress], [outcome, eq, success], [attributes.request, regex, "0\\.0\\.0\\.0/0|::/0"], [resource_id, ne, sg-0web]]
+  group_by: [resource_id]
+  expected: Critical alert.
+  false_positives: Temporary vendor access windows.
+  investigation: Identify exposed ports and attached workloads; check for inbound connections.
+  limitations: Load-balancer listeners are not evaluated.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: AuthorizeSecurityGroupIngress, cloud_action: AuthorizeSecurityGroupIngress, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: ci-deployer, resource_id: sg-0db, attributes: {request: {groupId: sg-0db, cidr: 0.0.0.0/0, port: 5432}}}]
+    negative: [{event_category: cloud, event_type: api_call, action: AuthorizeSecurityGroupIngress, cloud_action: AuthorizeSecurityGroupIngress, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: ci-deployer, resource_id: sg-0web, attributes: {request: {groupId: sg-0web, cidr: 0.0.0.0/0, port: 443}}}]
+
+- id: NX-E-044
+  name: Cloud audit logging interruption
+  description: StopLogging, DeleteTrail or event-selector removal on a trail.
+  kind: single
+  severity: critical
+  confidence: 0.9
+  telemetry: [cloudtrail]
+  attack: [T1562.008]
+  playbook: IR-14
+  where: [[event_category, eq, cloud], [cloud_action, in, [StopLogging, DeleteTrail, PutEventSelectors]], [outcome, eq, success]]
+  group_by: [resource_id]
+  expected: Critical alert; logging gap begins.
+  false_positives: Trail migration projects.
+  investigation: Re-enable logging; reconstruct activity from other sources for the gap.
+  limitations: PutEventSelectors is flagged regardless of content.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: StopLogging, cloud_action: StopLogging, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: tara.bose, resource_id: trail/org-trail}]
+    negative: [{event_category: cloud, event_type: api_call, action: StartLogging, cloud_action: StartLogging, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: tara.bose, resource_id: trail/org-trail}]
+
+- id: NX-E-045
+  name: Unapproved cloud workload creation
+  description: Compute instances launched by an identity other than the provisioning pipeline.
+  kind: single
+  severity: medium
+  confidence: 0.55
+  telemetry: [cloudtrail]
+  attack: [T1578.002]
+  playbook: IR-13
+  where: [[event_category, eq, cloud], [cloud_action, in, [RunInstances, CreateFunction20150331, CreateCluster]], [outcome, eq, success], [user_id, nin_ref, cloud_provisioners]]
+  group_by: [user_id]
+  expected: Alert with instance details.
+  false_positives: Developers using sandbox capacity.
+  investigation: Check instance type (cryptomining), AMI and network exposure.
+  limitations: Spot fleets and ASGs launched via service roles appear as the service.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: RunInstances, cloud_action: RunInstances, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: umar.ali}]
+    negative: [{event_category: cloud, event_type: api_call, action: RunInstances, cloud_action: RunInstances, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: ci-deployer}]
+
+- id: NX-E-046
+  name: Unexpected encryption configuration modification
+  description: Bucket encryption removed or KMS key disabled/scheduled for deletion.
+  kind: single
+  severity: high
+  confidence: 0.75
+  telemetry: [cloudtrail]
+  attack: []
+  operational_category: data-protection-control
+  playbook: IR-13
+  where: [[event_category, eq, cloud], [cloud_action, in, [DeleteBucketEncryption, DisableKey, ScheduleKeyDeletion]], [outcome, eq, success]]
+  group_by: [resource_id]
+  expected: Alert with resource and actor.
+  false_positives: Key rotation clean-up of retired keys.
+  investigation: Determine dependent data stores; cancel key deletion if unexpected.
+  limitations: Encryption-at-rest settings for non-S3/KMS services not covered.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: ScheduleKeyDeletion, cloud_action: ScheduleKeyDeletion, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: vera.kral, resource_id: kms/finance-key}]
+    negative: [{event_category: cloud, event_type: api_call, action: DescribeKey, cloud_action: DescribeKey, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: vera.kral, resource_id: kms/finance-key}]
+
+- id: NX-E-047
+  name: Modification of cloud logging retention
+  description: Log group retention reduced below 90 days or deleted.
+  kind: single
+  severity: medium
+  confidence: 0.65
+  telemetry: [cloudtrail]
+  attack: [T1562.008]
+  playbook: IR-14
+  where: [[event_category, eq, cloud], ["*", any, [[cloud_action, eq, DeleteRetentionPolicy], [attributes.request.retentionInDays, lt, 90]]], [cloud_action, in, [PutRetentionPolicy, DeleteRetentionPolicy]]]
+  group_by: [resource_id]
+  expected: Alert with old/new retention.
+  false_positives: Cost-optimisation on non-security log groups.
+  investigation: Confirm whether security-relevant logs are affected.
+  limitations: Only CloudWatch Logs retention.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: PutRetentionPolicy, cloud_action: PutRetentionPolicy, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: wen.liu, resource_id: logs/app-retention, attributes: {request: {logGroupName: app-retention, retentionInDays: 1}}}]
+    negative: [{event_category: cloud, event_type: api_call, action: PutRetentionPolicy, cloud_action: PutRetentionPolicy, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: wen.liu, resource_id: logs/app-retention, attributes: {request: {logGroupName: app-retention, retentionInDays: 365}}}]
+
+- id: NX-E-048
+  name: Unauthorized cloud resource deletion event
+  description: Deletion of buckets, databases, instances or snapshots by a non-provisioner.
+  kind: single
+  severity: high
+  confidence: 0.65
+  telemetry: [cloudtrail]
+  attack: [T1485]
+  playbook: IR-13
+  where: [[event_category, eq, cloud], [cloud_action, in, [DeleteBucket, DeleteDBInstance, TerminateInstances, DeleteSnapshot, DeleteDBSnapshot]], [outcome, eq, success], [user_id, nin_ref, cloud_provisioners]]
+  group_by: [user_id]
+  expected: Alert with deleted resources.
+  false_positives: Manual clean-up of test resources.
+  investigation: Check backups and recovery point availability.
+  limitations: Deletion via service roles appears under the service.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: DeleteDBInstance, cloud_action: DeleteDBInstance, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: ximena.vega, resource_id: rds/ledger-db}]
+    negative: [{event_category: cloud, event_type: api_call, action: DeleteDBInstance, cloud_action: DeleteDBInstance, cloud_account: "111122223333", cloud_region: us-east-1, outcome: denied, user_id: ximena.vega, resource_id: rds/ledger-db}]
+
+- id: NX-E-049
+  name: Unexpected backup configuration change
+  description: Backup plan/vault deletion or modification.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [cloudtrail]
+  attack: [T1490]
+  playbook: IR-13
+  where: [[event_category, eq, cloud], [cloud_action, in, [DeleteBackupPlan, UpdateBackupPlan, DeleteBackupVault, DeleteRecoveryPoint]], [outcome, eq, success], [user_id, nin_ref, cloud_provisioners]]
+  group_by: [resource_id]
+  expected: Alert with plan id.
+  false_positives: Retention re-design projects.
+  investigation: Verify remaining recovery points.
+  limitations: AWS Backup only.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: DeleteBackupPlan, cloud_action: DeleteBackupPlan, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: yusuf.demir, resource_id: backup/daily-plan}]
+    negative: [{event_category: cloud, event_type: api_call, action: GetBackupPlan, cloud_action: GetBackupPlan, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: yusuf.demir, resource_id: backup/daily-plan}]
+
+- id: NX-E-050
+  name: Cloud infrastructure configuration drift
+  description: Posture check reports a cloud resource drifted from its declared baseline.
+  kind: single
+  severity: medium
+  confidence: 0.6
+  telemetry: [nexus_posture]
+  attack: []
+  operational_category: configuration-management
+  playbook: IR-13
+  where: [[event_category, eq, configuration], [event_type, eq, config_drift], [attributes.resource_type, eq, cloud]]
+  group_by: [resource_id]
+  expected: Alert with drifted attributes.
+  false_positives: Out-of-band but approved console changes awaiting IaC update.
+  investigation: Diff IaC state vs live; decide revert or codify.
+  limitations: Posture checks run on a schedule (lag).
+  tests:
+    positive: [{event_category: configuration, event_type: config_drift, action: drift_detected, resource_id: sg-0bastion, attributes: {resource_type: cloud, drifted: [ingress]}}]
+    negative: [{event_category: configuration, event_type: config_drift, action: drift_detected, hostname: srv-app-01, attributes: {resource_type: host, drifted: [ntp]}}]

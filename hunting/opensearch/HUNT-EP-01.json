@@ -1,0 +1,70 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "term": {
+              "event_category": "process"
+            }
+          }
+        ],
+        "must_not": [
+          {
+            "terms": {
+              "process_name": [
+                "backup-agent",
+                "bash",
+                "chrome.exe",
+                "code.exe",
+                "cron",
+                "excel.exe",
+                "explorer.exe",
+                "gunicorn",
+                "java",
+                "msedge.exe",
+                "nginx",
+                "node",
+                "notepad.exe",
+                "onedrive.exe",
+                "osqueryd",
+                "outlook.exe",
+                "postgres",
+                "python",
+                "rsyslogd",
+                "slack.exe",
+                "sshd",
+                "svchost.exe",
+                "systemd",
+                "teams.exe",
+                "wazuh-agent",
+                "winword.exe"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "multi_terms": {
+          "terms": [
+            {
+              "field": "process_name"
+            },
+            {
+              "field": "hostname"
+            }
+          ],
+          "min_doc_count": 1,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [],
+  "fully_translatable": true,
+  "verification_class": "NOT_RUN"
+}

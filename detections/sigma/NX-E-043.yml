@@ -1,0 +1,25 @@
+title: Workload exposure outside an approved network boundary
+id: a03a95f3-4fd0-5517-b6a4-851eb4bd15c2
+status: experimental
+description: Ingress from 0.0.0.0/0 or ::/0 added to any security group other than
+  the approved web SG.
+references:
+- nexus:NX-E-043
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1562.007
+logsource:
+  product: nexus_ncse
+  category: cloud
+detection:
+  selection:
+    cloud_action: AuthorizeSecurityGroupIngress
+    outcome: success
+    attributes.request|re: 0\.0\.0\.0/0|::/0
+  filter:
+    resource_id: sg-0web
+  condition: selection and not filter
+falsepositives:
+- Temporary vendor access windows.
+level: critical

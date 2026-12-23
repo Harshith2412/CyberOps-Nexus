@@ -1,0 +1,19 @@
+title: Expired security policy exception with unresolved finding
+id: bddaf3e5-4d46-50dd-a3eb-a8efad961001
+status: experimental
+description: A vulnerability exception expired while the finding remains open.
+references:
+- nexus:NX-I-090
+author: CyberOps Nexus
+date: '2026-11-01'
+tags: []
+logsource:
+  product: nexus_ncse
+  category: vulnerability
+detection:
+  selection:
+    event_type: exception_expired
+  condition: selection
+falsepositives:
+- Exceptions renewed late.
+level: medium

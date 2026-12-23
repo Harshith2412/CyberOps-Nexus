@@ -1,0 +1,24 @@
+title: Cloud audit logging interruption
+id: 2154dc5b-5862-5347-83d6-af005bb3f213
+status: experimental
+description: StopLogging, DeleteTrail or event-selector removal on a trail.
+references:
+- nexus:NX-E-044
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1562.008
+logsource:
+  product: nexus_ncse
+  category: cloud
+detection:
+  selection:
+    cloud_action:
+    - StopLogging
+    - DeleteTrail
+    - PutEventSelectors
+    outcome: success
+  condition: selection
+falsepositives:
+- Trail migration projects.
+level: critical

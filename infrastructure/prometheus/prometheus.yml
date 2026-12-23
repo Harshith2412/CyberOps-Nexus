@@ -1,0 +1,7 @@
+# NOT_RUN. Scrapes the Nexus Prometheus-format endpoint (exercised in API tests).
+global: {scrape_interval: 30s}
+scrape_configs:
+  - job_name: nexus
+    metrics_path: /api/v1/metrics/prometheus
+    authorization: {type: Bearer, credentials_file: /etc/prometheus/nexus_token}
+    static_configs: [{targets: ["nexus-api:8080"]}]

@@ -1,0 +1,59 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "term": {
+              "event_category": "network"
+            }
+          },
+          {
+            "exists": {
+              "field": "network_zone"
+            }
+          },
+          {
+            "exists": {
+              "field": "destination_zone"
+            }
+          }
+        ],
+        "must_not": []
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "multi_terms": {
+          "terms": [
+            {
+              "field": "network_zone"
+            },
+            {
+              "field": "destination_zone"
+            },
+            {
+              "field": "source_ip"
+            }
+          ],
+          "min_doc_count": 1,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [
+    [
+      [
+        "network_zone",
+        "destination_zone"
+      ],
+      "nin_ref",
+      "approved_flows"
+    ]
+  ],
+  "fully_translatable": false,
+  "verification_class": "NOT_RUN"
+}

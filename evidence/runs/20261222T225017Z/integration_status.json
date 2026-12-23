@@ -1,0 +1,690 @@
+[
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Nexus ingestion/detection/correlation (original)",
+    "module": "core",
+    "purpose": "Original event processing, detection, correlation, risk, response",
+    "license": "project license",
+    "upstream": "this repository",
+    "api": "Python + REST /api/v1",
+    "auth": "simulation tokens (fail closed outside simulation)",
+    "operations": [
+      "ingest",
+      "detect",
+      "correlate",
+      "respond"
+    ],
+    "verification_class": "LIVE_LOCAL",
+    "verification": "pytest suite + evaluation runs executed locally",
+    "limitations": "single process; no horizontal scaling tested"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "SQLite (PostgreSQL-compatible schema)",
+    "module": "database",
+    "purpose": "Incident, job, evidence, audit persistence",
+    "license": "public domain",
+    "upstream": "https://sqlite.org",
+    "api": "sqlite3",
+    "auth": "file permissions",
+    "operations": [
+      "crud",
+      "backup",
+      "restore"
+    ],
+    "verification_class": "LIVE_LOCAL",
+    "verification": "tests incl. restart persistence and backup/restore exercise",
+    "limitations": "PostgreSQL itself not run"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "PostgreSQL",
+    "module": "database",
+    "purpose": "Production persistence",
+    "license": "PostgreSQL License",
+    "upstream": "https://www.postgresql.org",
+    "api": "SQL",
+    "auth": "password/SCRAM",
+    "operations": [
+      "crud"
+    ],
+    "verification_class": "BLOCKED",
+    "verification": "requires a PostgreSQL server; no container runtime",
+    "limitations": "schema is plain SQL but untested on PostgreSQL"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "YARA (yara-python 4.5.4)",
+    "module": "detection",
+    "purpose": "File classification of registered samples",
+    "license": "BSD-3-Clause",
+    "upstream": "https://github.com/VirusTotal/yara-python",
+    "api": "yara.compile/match",
+    "auth": "none",
+    "operations": [
+      "scan"
+    ],
+    "verification_class": "LIVE_LOCAL",
+    "verification": "detections/yara/nexus_lab.yar compiled and matched against benign fixtures in tests",
+    "limitations": "benign training markers only"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "pySigma",
+    "module": "detection",
+    "purpose": "Validate Sigma exports of Nexus single-event rules",
+    "license": "LGPL-2.1",
+    "upstream": "https://github.com/SigmaHQ/pySigma",
+    "api": "SigmaRule.from_yaml",
+    "auth": "none",
+    "operations": [
+      "parse",
+      "validate"
+    ],
+    "verification_class": "LIVE_LOCAL",
+    "verification": "scripts/export_sigma.py parses every exported rule with pySigma",
+    "limitations": "backend conversion to SIEM queries not run; only portable subset exported"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Wazuh",
+    "module": "siem_xdr",
+    "purpose": "Agent alerts / FIM",
+    "license": "GPL-2.0",
+    "upstream": "https://github.com/wazuh/wazuh",
+    "api": "alerts.json / REST API",
+    "auth": "API user + JWT",
+    "operations": [
+      "ingest_alerts"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "parse_wazuh tested on alerts.json-shaped fixtures; simulator emits syscheck alerts",
+    "limitations": "live manager/agents BLOCKED (no container runtime)"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "OpenSearch",
+    "module": "siem_xdr",
+    "purpose": "Indexing and hunt execution",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/opensearch-project/OpenSearch",
+    "api": "REST _search",
+    "auth": "basic/OIDC",
+    "operations": [
+      "index",
+      "search"
+    ],
+    "verification_class": "NOT_RUN",
+    "verification": "hunts translated to Query DSL (hunting/opensearch/*.json); never executed against a cluster",
+    "limitations": "translation untested against a live cluster"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Fluent Bit",
+    "module": "log_processing",
+    "purpose": "Edge log collection",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/fluent/fluent-bit",
+    "api": "HTTP/forward output",
+    "auth": "TLS",
+    "operations": [
+      "forward"
+    ],
+    "verification_class": "NOT_RUN",
+    "verification": "config in infrastructure/compose; not executed",
+    "limitations": "BLOCKED by missing container runtime"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Vector",
+    "module": "log_processing",
+    "purpose": "Routing/transformation alternative",
+    "license": "MPL-2.0",
+    "upstream": "https://github.com/vectordotdev/vector",
+    "api": "sinks",
+    "auth": "TLS",
+    "operations": [
+      "route"
+    ],
+    "verification_class": "NOT_RUN",
+    "verification": "documented only",
+    "limitations": "not executed"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Apache Kafka",
+    "module": "streaming",
+    "purpose": "Event topics between collectors and Nexus",
+    "license": "Apache-2.0",
+    "upstream": "https://kafka.apache.org",
+    "api": "producer/consumer",
+    "auth": "SASL/TLS",
+    "operations": [
+      "publish",
+      "consume"
+    ],
+    "verification_class": "BLOCKED",
+    "verification": "no broker available; Nexus processes an in-process stream with the same ordering/dedup semantics",
+    "limitations": "consumer offsets/retries untested against Kafka"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "osquery",
+    "module": "endpoint",
+    "purpose": "Host inventory/process observations",
+    "license": "Apache-2.0 / GPL-2.0",
+    "upstream": "https://github.com/osquery/osquery",
+    "api": "results log",
+    "auth": "TLS enroll",
+    "operations": [
+      "ingest_results"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "parse_osquery fixture tests",
+    "limitations": "no live osqueryd"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Suricata",
+    "module": "network",
+    "purpose": "IDS alerts, flows, DNS (EVE JSON)",
+    "license": "GPL-2.0",
+    "upstream": "https://github.com/OISF/suricata",
+    "api": "eve.json",
+    "auth": "none",
+    "operations": [
+      "ingest"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "parse_suricata fixture tests",
+    "limitations": "no live sensor"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Zeek",
+    "module": "network",
+    "purpose": "conn/dns logs",
+    "license": "BSD-3-Clause",
+    "upstream": "https://github.com/zeek/zeek",
+    "api": "JSON logs",
+    "auth": "none",
+    "operations": [
+      "ingest"
+    ],
+    "verification_class": "SIMULATED",
+    "verification": "simulator emits Zeek-shaped JSON processed by parse_zeek_*",
+    "limitations": "no live sensor"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Falco",
+    "module": "cloud_runtime",
+    "purpose": "Runtime alerts",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/falcosecurity/falco",
+    "api": "JSON output",
+    "auth": "none",
+    "operations": [
+      "ingest"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "parse_falco fixture tests",
+    "limitations": "no cluster"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Tetragon",
+    "module": "cloud_runtime",
+    "purpose": "Process exec events",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/cilium/tetragon",
+    "api": "JSON export",
+    "auth": "none",
+    "operations": [
+      "ingest"
+    ],
+    "verification_class": "SIMULATED",
+    "verification": "simulator emits Tetragon-shaped events",
+    "limitations": "no cluster"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "AWS CloudTrail (format)",
+    "module": "cloud",
+    "purpose": "Cloud audit events",
+    "license": "n/a",
+    "upstream": "https://docs.aws.amazon.com/awscloudtrail/",
+    "api": "CloudTrail records",
+    "auth": "IAM",
+    "operations": [
+      "ingest"
+    ],
+    "verification_class": "SIMULATED",
+    "verification": "simulated records only; no AWS account used (not LIVE_CLOUD)",
+    "limitations": "no real AWS deployment"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Kubernetes audit (format)",
+    "module": "kubernetes",
+    "purpose": "API server audit events",
+    "license": "Apache-2.0",
+    "upstream": "https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/",
+    "api": "audit.k8s.io/v1",
+    "auth": "n/a",
+    "operations": [
+      "ingest"
+    ],
+    "verification_class": "SIMULATED",
+    "verification": "simulated audit events",
+    "limitations": "no cluster"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "MISP",
+    "module": "threat_intel",
+    "purpose": "Indicator import",
+    "license": "AGPL-3.0",
+    "upstream": "https://github.com/MISP/MISP",
+    "api": "event JSON export / REST",
+    "auth": "API key",
+    "operations": [
+      "import_event"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "import_misp_event on synthetic event JSON",
+    "limitations": "no live MISP instance"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "OpenCTI (STIX 2.1)",
+    "module": "threat_intel",
+    "purpose": "Indicator import",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/OpenCTI-Platform/opencti",
+    "api": "STIX bundle export / GraphQL",
+    "auth": "token",
+    "operations": [
+      "import_bundle"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "import_stix_bundle on synthetic bundle",
+    "limitations": "only equality patterns parsed"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Velociraptor",
+    "module": "hunting",
+    "purpose": "Endpoint artifact collection",
+    "license": "AGPL-3.0",
+    "upstream": "https://github.com/Velocidex/velociraptor",
+    "api": "gRPC API",
+    "auth": "mTLS",
+    "operations": [
+      "collect"
+    ],
+    "verification_class": "BLOCKED",
+    "verification": "not installed",
+    "limitations": "endpoint collection simulated via event-store export"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Hayabusa",
+    "module": "hunting",
+    "purpose": "Windows event-log timelines",
+    "license": "verify upstream",
+    "upstream": "https://github.com/Yamato-Security/hayabusa",
+    "api": "CLI CSV/JSONL",
+    "auth": "none",
+    "operations": [
+      "timeline"
+    ],
+    "verification_class": "BLOCKED",
+    "verification": "not installed; no EVTX files",
+    "limitations": "-"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Volatility 3",
+    "module": "forensics",
+    "purpose": "Memory analysis",
+    "license": "Volatility Software License",
+    "upstream": "https://github.com/volatilityfoundation/volatility3",
+    "api": "CLI -r json",
+    "auth": "none",
+    "operations": [
+      "pslist_parse"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "parse_vol3_pslist on a hand-written fixture in vol3 JSON-renderer shape",
+    "limitations": "no memory image analysed; live verification outstanding"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Sleuth Kit / Autopsy",
+    "module": "forensics",
+    "purpose": "Disk/filesystem analysis",
+    "license": "IPL/CPL (TSK), Apache-2.0 (Autopsy)",
+    "upstream": "https://github.com/sleuthkit",
+    "api": "fls -m bodyfile",
+    "auth": "none",
+    "operations": [
+      "bodyfile_parse"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "parse_bodyfile on fixture",
+    "limitations": "no disk image analysed"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Plaso / Timesketch",
+    "module": "forensics",
+    "purpose": "Super-timelines",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/log2timeline/plaso",
+    "api": "psort json_line",
+    "auth": "none",
+    "operations": [
+      "timeline_parse"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "parse_plaso_jsonl on fixture; Nexus builds its own unified timelines",
+    "limitations": "Timesketch not deployed"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "CAPE Sandbox",
+    "module": "malware",
+    "purpose": "Isolated dynamic analysis",
+    "license": "verify upstream",
+    "upstream": "https://github.com/kevoreilly/CAPEv2",
+    "api": "report.json",
+    "auth": "API token",
+    "operations": [
+      "report_ingest"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "parse_cape_report on report-format fixture; dynamic analysis disabled",
+    "limitations": "no detonation performed; no live malware obtained"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Ghidra",
+    "module": "malware",
+    "purpose": "Static analysis",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/NationalSecurityAgency/ghidra",
+    "api": "headless analyzer",
+    "auth": "none",
+    "operations": [
+      "static_report"
+    ],
+    "verification_class": "BLOCKED",
+    "verification": "not installed (JDK/Ghidra unavailable)",
+    "limitations": "-"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Shuffle",
+    "module": "soar",
+    "purpose": "External workflow orchestration",
+    "license": "AGPL-3.0",
+    "upstream": "https://github.com/Shuffle/Shuffle",
+    "api": "webhooks",
+    "auth": "API key",
+    "operations": [
+      "trigger"
+    ],
+    "verification_class": "NOT_RUN",
+    "verification": "Nexus implements its own SOAR engine; Shuffle webhook adapter not executed",
+    "limitations": "-"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "DFIR-IRIS",
+    "module": "case_management",
+    "purpose": "Case sync",
+    "license": "LGPL-3.0",
+    "upstream": "https://github.com/dfir-iris/iris-web",
+    "api": "REST",
+    "auth": "API key",
+    "operations": [
+      "create_case"
+    ],
+    "verification_class": "NOT_RUN",
+    "verification": "Nexus has its own incident service; IRIS sync not executed",
+    "limitations": "-"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Atomic Red Team",
+    "module": "adversary_simulation",
+    "purpose": "Reviewed benign tests",
+    "license": "MIT",
+    "upstream": "https://github.com/redcanaryco/atomic-red-team",
+    "api": "Invoke-AtomicTest",
+    "auth": "n/a",
+    "operations": [
+      "run_test"
+    ],
+    "verification_class": "BLOCKED",
+    "verification": "no Windows/PowerShell host; scenarios replaced by synthetic telemetry",
+    "limitations": "-"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "MITRE Caldera",
+    "module": "adversary_simulation",
+    "purpose": "Emulation",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/mitre/caldera",
+    "api": "REST",
+    "auth": "API key",
+    "operations": [
+      "operation"
+    ],
+    "verification_class": "BLOCKED",
+    "verification": "not deployed",
+    "limitations": "-"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Cowrie",
+    "module": "honeypot",
+    "purpose": "SSH honeypot telemetry",
+    "license": "BSD-3-Clause",
+    "upstream": "https://github.com/cowrie/cowrie",
+    "api": "JSON log",
+    "auth": "none",
+    "operations": [
+      "ingest"
+    ],
+    "verification_class": "SIMULATED",
+    "verification": "simulator emits Cowrie-shaped JSON",
+    "limitations": "no live honeypot"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "OpenCanary",
+    "module": "honeypot",
+    "purpose": "Decoy services",
+    "license": "BSD-3-Clause",
+    "upstream": "https://github.com/thinkst/opencanary",
+    "api": "JSON log",
+    "auth": "none",
+    "operations": [
+      "ingest"
+    ],
+    "verification_class": "NOT_RUN",
+    "verification": "no parser yet",
+    "limitations": "-"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Greenbone/OpenVAS",
+    "module": "vulnerability",
+    "purpose": "Vulnerability findings",
+    "license": "GPL",
+    "upstream": "https://github.com/greenbone",
+    "api": "XML report",
+    "auth": "GMP",
+    "operations": [
+      "import_report"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "import_greenbone_xml on synthetic report; XXE rejected",
+    "limitations": "no scanner run (no active scanning performed)"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Nuclei",
+    "module": "vulnerability",
+    "purpose": "Template findings",
+    "license": "MIT",
+    "upstream": "https://github.com/projectdiscovery/nuclei",
+    "api": "JSONL output",
+    "auth": "none",
+    "operations": [
+      "import_jsonl"
+    ],
+    "verification_class": "CONTRACT_TESTED",
+    "verification": "import_nuclei_jsonl on synthetic findings",
+    "limitations": "no scans executed"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Wireshark / Arkime",
+    "module": "network_investigation",
+    "purpose": "Packet analysis",
+    "license": "GPL-2.0 / Apache-2.0",
+    "upstream": "https://www.wireshark.org / https://arkime.com",
+    "api": "pcap/sessions API",
+    "auth": "-",
+    "operations": [],
+    "verification_class": "BLOCKED",
+    "verification": "no packet capture in sandbox",
+    "limitations": "-"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Prometheus exposition",
+    "module": "metrics",
+    "purpose": "Metrics endpoint",
+    "license": "Apache-2.0",
+    "upstream": "https://prometheus.io",
+    "api": "/api/v1/metrics/prometheus text format",
+    "auth": "bearer",
+    "operations": [
+      "scrape"
+    ],
+    "verification_class": "LIVE_LOCAL",
+    "verification": "endpoint exercised in API tests (format only)",
+    "limitations": "Prometheus server and Grafana not run (BLOCKED)"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Grafana",
+    "module": "metrics",
+    "purpose": "Dashboards",
+    "license": "AGPL-3.0",
+    "upstream": "https://github.com/grafana/grafana",
+    "api": "provisioning",
+    "auth": "-",
+    "operations": [],
+    "verification_class": "NOT_RUN",
+    "verification": "dashboard JSON provided only",
+    "limitations": "-"
+  },
+  {
+    "target_version": "unpinned - verify current stable release upstream before deployment",
+    "license_verified": false,
+    "failure_handling": "parse errors -> dead-letter queue with reason; sink errors -> bounded retries then DLQ",
+    "name": "Keycloak",
+    "module": "identity",
+    "purpose": "OIDC authentication + RBAC",
+    "license": "Apache-2.0",
+    "upstream": "https://github.com/keycloak/keycloak",
+    "api": "OIDC",
+    "auth": "OIDC",
+    "operations": [
+      "token_validation"
+    ],
+    "verification_class": "BLOCKED",
+    "verification": "no server; live profiles fail closed without OIDC configuration",
+    "limitations": "JWT validation path not implemented beyond fail-closed guard"
+  }
+]

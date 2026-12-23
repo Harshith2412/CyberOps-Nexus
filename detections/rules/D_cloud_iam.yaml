@@ -1,0 +1,194 @@
+category: D
+title: Cloud identity and IAM
+rules:
+- id: NX-D-031
+  name: Unexpected privileged cloud identity creation
+  description: CreateUser/CreateRole performed by an identity that is not an approved provisioner.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [cloudtrail]
+  attack: [T1136.003]
+  playbook: IR-11
+  where: [[event_category, eq, cloud], [cloud_action, in, [CreateUser, CreateRole, CreateLoginProfile]], [outcome, eq, success], [user_id, nin_ref, cloud_provisioners]]
+  group_by: [user_id]
+  expected: Alert naming the creator and the new principal.
+  false_positives: Break-glass administration by cloud admins outside the pipeline.
+  investigation: Check whether policies/keys were attached to the new principal.
+  limitations: CloudTrail (or equivalent) only; other providers require mapping.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: CreateUser, cloud_action: CreateUser, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: kofi.mensah, resource_id: user/shadow-admin}]
+    negative: [{event_category: cloud, event_type: api_call, action: CreateUser, cloud_action: CreateUser, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: ci-deployer, resource_id: user/app-reader}]
+
+- id: NX-D-032
+  name: Unapproved role policy modification
+  description: Inline or managed policy attached/changed on a role by a non-provisioner.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [cloudtrail]
+  attack: [T1098]
+  playbook: IR-11
+  where: [[event_category, eq, cloud], [cloud_action, in, [PutRolePolicy, AttachRolePolicy, UpdateAssumeRolePolicy, DetachRolePolicy]], [outcome, eq, success], [user_id, nin_ref, cloud_provisioners]]
+  group_by: [user_id, resource_id]
+  expected: Alert with role and policy reference.
+  false_positives: Manual fixes during incidents.
+  investigation: Diff the role's effective permissions before/after.
+  limitations: Policy content is not evaluated (see NX-D-033).
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: PutRolePolicy, cloud_action: PutRolePolicy, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: lena.berg, resource_id: role/DataPipelineRole}]
+    negative: [{event_category: cloud, event_type: api_call, action: PutRolePolicy, cloud_action: PutRolePolicy, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: ci-deployer, resource_id: role/DataPipelineRole}]
+
+- id: NX-D-033
+  name: Expansion of cloud permissions outside baseline
+  description: Attachment of an administrator-equivalent managed policy to any principal.
+  kind: single
+  severity: critical
+  confidence: 0.8
+  telemetry: [cloudtrail]
+  attack: [T1098.003]
+  playbook: IR-11
+  where: [[event_category, eq, cloud], [cloud_action, in, [AttachUserPolicy, AttachRolePolicy, AttachGroupPolicy]], [outcome, eq, success], [attributes.request, regex, "AdministratorAccess|IAMFullAccess|PowerUserAccess"]]
+  group_by: [resource_id]
+  expected: Critical alert with principal and policy ARN.
+  false_positives: Sandbox accounts (scope by account if needed).
+  investigation: Identify the actor's authentication context and revert if unapproved.
+  limitations: Custom inline admin-equivalent policies are not detected here.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: AttachUserPolicy, cloud_action: AttachUserPolicy, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: mateo.lopez, resource_id: user/mateo.lopez, attributes: {request: {policyArn: "arn:aws:iam::aws:policy/AdministratorAccess"}}}]
+    negative: [{event_category: cloud, event_type: api_call, action: AttachUserPolicy, cloud_action: AttachUserPolicy, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: mateo.lopez, resource_id: user/mateo.lopez, attributes: {request: {policyArn: "arn:aws:iam::aws:policy/ReadOnlyAccess"}}}]
+
+- id: NX-D-034
+  name: Unusual cloud identity authentication activity
+  description: Successful console login from a source outside the identity's baseline.
+  kind: single
+  severity: medium
+  confidence: 0.55
+  telemetry: [cloudtrail]
+  attack: [T1078.004]
+  playbook: IR-12
+  where: [[event_category, eq, cloud], [cloud_action, eq, ConsoleLogin], [outcome, eq, success], [source_ip, nin_baseline, [user_sources, user_id]]]
+  group_by: [user_id]
+  expected: Alert with source IP and MFA usage.
+  false_positives: Travel, new home ISP.
+  investigation: Correlate with corporate IdP logs and MFA records.
+  limitations: Federated sessions may present the IdP's IP rather than the user's.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: ConsoleLogin, cloud_action: ConsoleLogin, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: nadia.aziz, source_ip: 203.0.113.61}]
+    negative: [{event_category: cloud, event_type: api_call, action: ConsoleLogin, cloud_action: ConsoleLogin, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: nadia.aziz, source_ip: 10.60.0.15}]
+
+- id: NX-D-035
+  name: Unexpected use of a dormant access key
+  description: API call signed by an access key listed as dormant.
+  kind: single
+  severity: high
+  confidence: 0.8
+  telemetry: [cloudtrail]
+  attack: [T1078.004]
+  playbook: IR-12
+  where: [[event_category, eq, cloud], [attributes.access_key_id, in_ref, dormant_access_keys]]
+  group_by: [user_id]
+  expected: Alert with key id and action.
+  false_positives: Rarely used legitimate automation (should be removed from dormant list).
+  investigation: Determine where the key is stored; plan rotation/deactivation (SOAR-16).
+  limitations: Dormancy list must be maintained from credential reports.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: ListBuckets, cloud_action: ListBuckets, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: billing-bot, attributes: {access_key_id: AKIAEXAMPLEDORMANT01}}]
+    negative: [{event_category: cloud, event_type: api_call, action: ListBuckets, cloud_action: ListBuckets, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: billing-bot, attributes: {access_key_id: AKIAEXAMPLEACTIVE001}}]
+
+- id: NX-D-036
+  name: Repeated denied cloud API requests
+  description: Ten or more AccessDenied API responses for one identity within ten minutes.
+  kind: threshold
+  severity: medium
+  confidence: 0.6
+  telemetry: [cloudtrail]
+  attack: [T1526]
+  playbook: IR-12
+  where: [[event_category, eq, cloud], [outcome, eq, denied]]
+  group_by: [user_id]
+  threshold: 10
+  window: 600
+  expected: Alert with the denied actions.
+  false_positives: Deployments with a missing permission retrying.
+  investigation: Review denied actions for enumeration patterns.
+  limitations: Errors other than AccessDenied are not counted.
+  tests:
+    positive: [{_n: 10, _every: 20, event_category: cloud, event_type: api_call, action: ListUsers, cloud_action: ListUsers, cloud_account: "111122223333", cloud_region: us-east-1, outcome: denied, user_id: data-pipeline}]
+    negative: [{_n: 9, _every: 20, event_category: cloud, event_type: api_call, action: ListUsers, cloud_action: ListUsers, cloud_account: "111122223333", cloud_region: us-east-1, outcome: denied, user_id: data-pipeline}]
+
+- id: NX-D-037
+  name: Cloud activity outside approved regions
+  description: Any API call in a region not on the approved list.
+  kind: single
+  severity: medium
+  confidence: 0.6
+  telemetry: [cloudtrail]
+  attack: [T1535]
+  playbook: IR-11
+  where: [[event_category, eq, cloud], [cloud_region, exists], [cloud_region, nin_ref, approved_regions], [cloud_action, ne, ConsoleLogin]]
+  group_by: [user_id, cloud_region]
+  expected: Alert with region and actions.
+  false_positives: Global services logging in us-east-1 are excluded; new region adoption.
+  investigation: Enumerate resources created in that region.
+  limitations: Requires organisation-wide trail.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: RunInstances, cloud_action: RunInstances, cloud_account: "111122223333", cloud_region: ap-southeast-3, outcome: success, user_id: omar.farah}]
+    negative: [{event_category: cloud, event_type: api_call, action: RunInstances, cloud_action: RunInstances, cloud_account: "111122223333", cloud_region: us-west-2, outcome: success, user_id: omar.farah}]
+
+- id: NX-D-038
+  name: Unapproved cross-account role assumption
+  description: AssumeRole into an account not on the approved account list.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [cloudtrail]
+  attack: [T1078.004]
+  playbook: IR-11
+  where: [[event_category, eq, cloud], [cloud_action, eq, AssumeRole], [attributes.target_account, exists], [attributes.target_account, nin_ref, approved_accounts]]
+  group_by: [user_id]
+  expected: Alert with target account and role.
+  false_positives: Vendor-support access via new accounts.
+  investigation: Validate the external account owner.
+  limitations: Only CloudTrail AssumeRole with roleArn is parsed.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: AssumeRole, cloud_action: AssumeRole, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: priya.iyer, attributes: {target_account: "999988887777"}}]
+    negative: [{event_category: cloud, event_type: api_call, action: AssumeRole, cloud_action: AssumeRole, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: priya.iyer, attributes: {target_account: "444455556666"}}]
+
+- id: NX-D-039
+  name: Unexpected cloud service identity usage
+  description: A service identity performs an IAM-privileged action outside its function.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [cloudtrail]
+  attack: [T1078.004]
+  playbook: IR-12
+  where: [[event_category, eq, cloud], [user_id, in_ref, cloud_service_identities], [cloud_action, in_ref, privileged_cloud_actions]]
+  group_by: [user_id]
+  expected: Alert with service identity and action.
+  false_positives: Pipeline changes that legitimately expand service roles.
+  investigation: Check where the service credentials were used from.
+  limitations: List-based definition of privileged actions.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: CreateAccessKey, cloud_action: CreateAccessKey, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: data-pipeline}]
+    negative: [{event_category: cloud, event_type: api_call, action: GetObject, cloud_action: GetObject, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: data-pipeline}]
+
+- id: NX-D-040
+  name: Modification of cloud identity security controls
+  description: MFA device deactivation or account password policy change/deletion.
+  kind: single
+  severity: high
+  confidence: 0.75
+  telemetry: [cloudtrail]
+  attack: [T1556.006]
+  playbook: IR-11
+  where: [[event_category, eq, cloud], [cloud_action, in, [DeactivateMFADevice, DeleteVirtualMFADevice, UpdateAccountPasswordPolicy, DeleteAccountPasswordPolicy]], [outcome, eq, success]]
+  group_by: [user_id]
+  expected: Alert with control changed.
+  false_positives: Device replacement workflows.
+  investigation: Confirm with account owner; re-enroll MFA.
+  limitations: None beyond trail coverage.
+  tests:
+    positive: [{event_category: cloud, event_type: api_call, action: DeactivateMFADevice, cloud_action: DeactivateMFADevice, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: quinn.hart}]
+    negative: [{event_category: cloud, event_type: api_call, action: ListMFADevices, cloud_action: ListMFADevices, cloud_account: "111122223333", cloud_region: us-east-1, outcome: success, user_id: quinn.hart}]

@@ -1,0 +1,17 @@
+anyio==4.16.0
+bandit==1.9.4
+coverage==7.18.0
+defusedxml==0.7.1
+fastapi==0.115.6
+httpx==0.29.0
+matplotlib==3.11.2
+pydantic==2.14.4
+pydantic_core==2.50.5
+pySigma==2.5.0
+pytest==9.2.0
+pytest-cov==7.1.0
+PyYAML==6.0.5
+ruff==0.17.8
+starlette==0.41.3
+uvicorn==0.58.0
+yara-python==4.5.4

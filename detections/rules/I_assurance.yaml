@@ -1,0 +1,202 @@
+category: I
+title: Defense assurance and integrity
+rules:
+- id: NX-I-081
+  name: Unexpected log collection interruption
+  description: Log forwarder heartbeat from a host stops for more than 15 minutes.
+  kind: absence
+  severity: high
+  confidence: 0.7
+  telemetry: [nexus_heartbeat]
+  attack: [T1562.006]
+  playbook: IR-05
+  where: [[event_category, eq, telemetry], [event_type, eq, heartbeat], [attributes.sensor, eq, log_forwarder]]
+  group_by: [hostname]
+  max_gap: 900
+  expected: Alert per gap; correlation confidence for that host is reduced while degraded.
+  false_positives: Planned maintenance, network outages.
+  investigation: Check forwarder service and buffer state on the host.
+  limitations: Hosts never seen are not tracked.
+  tests:
+    positive: [{_n: 2, _every: 300, event_category: telemetry, event_type: heartbeat, action: heartbeat, hostname: srv-log-01, attributes: {sensor: log_forwarder}}, {_at: 2000, event_category: telemetry, event_type: heartbeat, action: heartbeat, hostname: srv-log-01, attributes: {sensor: log_forwarder}}]
+    negative: [{_n: 6, _every: 300, event_category: telemetry, event_type: heartbeat, action: heartbeat, hostname: srv-log-01, attributes: {sensor: log_forwarder}}]
+
+- id: NX-I-082
+  name: Monitoring agent disabled or unavailable
+  description: EDR/agent heartbeat stops for more than 15 minutes, evaluated at stream checkpoints.
+  kind: absence
+  severity: high
+  confidence: 0.65
+  telemetry: [nexus_heartbeat]
+  attack: []
+  operational_category: monitoring-availability
+  playbook: IR-05
+  where: [[event_category, eq, telemetry], [event_type, eq, heartbeat], [attributes.sensor, eq, edr]]
+  group_by: [hostname]
+  max_gap: 900
+  expected: Alert when no heartbeat by checkpoint.
+  false_positives: Laptops powered off (workstation gaps are expected outside hours).
+  investigation: Contact owner; check device power state and agent health.
+  limitations: Checkpoint cadence bounds detection time.
+  tests:
+    positive: [{_n: 3, _every: 300, event_category: telemetry, event_type: heartbeat, action: heartbeat, hostname: srv-app-01, attributes: {sensor: edr}}]
+    negative: [{_n: 3, _every: 300, event_category: telemetry, event_type: heartbeat, action: heartbeat, hostname: srv-app-01, attributes: {sensor: edr}}]
+    flush_positive: 2400
+    flush_negative: 1200
+
+- id: NX-I-083
+  name: Security policy modification outside approved change
+  description: Security policy (firewall, EDR, GPO security settings) changed without approved change id.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [nexus_config_audit]
+  attack: [T1562]
+  playbook: IR-07
+  where: [[event_category, eq, configuration], [event_type, eq, security_policy_changed], [change_id, not_approved, approved_changes]]
+  group_by: [user_id]
+  expected: Alert with policy and diff summary.
+  false_positives: Emergency changes recorded later.
+  investigation: Retrieve diff; confirm with change board.
+  limitations: Requires config audit feed.
+  tests:
+    positive: [{event_category: configuration, event_type: security_policy_changed, action: modify, user_id: adm.omar, hostname: fw-edge-01, attributes: {policy: edge-inbound}}]
+    negative: [{event_category: configuration, event_type: security_policy_changed, action: modify, user_id: adm.omar, hostname: fw-edge-01, change_id: CHG-1007, attributes: {policy: edge-inbound}}]
+
+- id: NX-I-084
+  name: Unexpected audit configuration change
+  description: Audit policy change or security log cleared on a host.
+  kind: single
+  severity: high
+  confidence: 0.8
+  telemetry: [windows_security]
+  attack: [T1562.002, T1070.001]
+  playbook: IR-05
+  where: [[event_category, eq, configuration], [event_type, in, [audit_policy_changed, audit_log_cleared]], [change_id, not_approved, approved_changes]]
+  group_by: [hostname]
+  expected: Alert per host.
+  false_positives: GPO roll-outs.
+  investigation: Collect remaining logs; check actor session.
+  limitations: Linux auditd changes need equivalent mapping.
+  tests:
+    positive: [{event_category: configuration, event_type: audit_log_cleared, action: audit_log_cleared, hostname: DC-01, user_id: adm.lena}]
+    negative: [{event_category: configuration, event_type: audit_policy_changed, action: audit_policy_changed, hostname: DC-01, user_id: adm.lena, change_id: CHG-1008}]
+
+- id: NX-I-085
+  name: Security evidence integrity mismatch
+  description: The evidence service reports a stored artifact whose SHA-256 no longer matches its record.
+  kind: single
+  severity: critical
+  confidence: 0.95
+  telemetry: [nexus_evidence]
+  attack: []
+  operational_category: evidence-integrity
+  playbook: IR-20
+  where: [[event_category, eq, configuration], [event_type, eq, evidence_integrity_failed]]
+  group_by: [attributes.evidence_id]
+  expected: Critical alert with evidence id and both hashes.
+  false_positives: Storage corruption (still requires investigation).
+  investigation: Review evidence access history and storage logs.
+  limitations: Detects only on verification runs.
+  tests:
+    positive: [{event_category: configuration, event_type: evidence_integrity_failed, action: verify, attributes: {evidence_id: EVD-test01, expected: aa, actual: bb}}]
+    negative: [{event_category: configuration, event_type: evidence_integrity_verified, action: verify, attributes: {evidence_id: EVD-test01}}]
+
+- id: NX-I-086
+  name: Unauthorized detection-rule disablement
+  description: Detection rule disabled/deprecated without approval recorded by the platform.
+  kind: single
+  severity: high
+  confidence: 0.85
+  telemetry: [nexus_audit]
+  attack: [T1562.001]
+  playbook: IR-05
+  where: [[event_category, eq, configuration], [event_type, eq, rule_disabled], [attributes.approved, ne, true]]
+  group_by: [attributes.rule]
+  expected: Alert naming rule and actor.
+  false_positives: None expected; approvals are recorded by the platform.
+  investigation: Re-enable and review actor permissions.
+  limitations: Platform-internal control.
+  tests:
+    positive: [{event_category: configuration, event_type: rule_disabled, action: disable, user_id: zoe.fox, attributes: {rule: NX-A-001, approved: false}}]
+    negative: [{event_category: configuration, event_type: rule_disabled, action: disable, user_id: adm.sven, attributes: {rule: NX-A-001, approved: true}}]
+
+- id: NX-I-087
+  name: Unapproved incident closure attempt
+  description: Incident closure rejected by the platform (missing evidence/verification or unauthorized actor).
+  kind: single
+  severity: medium
+  confidence: 0.9
+  telemetry: [nexus_audit]
+  attack: []
+  operational_category: process-integrity
+  playbook: IR-20
+  where: [[event_category, eq, configuration], [event_type, eq, incident_closure_rejected]]
+  group_by: [user_id]
+  expected: Alert with incident id and reason.
+  false_positives: Analysts unaware of closure requirements.
+  investigation: Coach or review intent.
+  limitations: Platform-internal control.
+  tests:
+    positive: [{event_category: configuration, event_type: incident_closure_rejected, action: close, user_id: zoe.fox, attributes: {incident_id: INC-1, reason: no evidence}}]
+    negative: [{event_category: configuration, event_type: incident_closed, action: close, user_id: adm.sven, attributes: {incident_id: INC-1}}]
+
+- id: NX-I-088
+  name: Response execution without valid approval
+  description: Response engine rejected an execution attempt lacking valid, unexpired, independent approval.
+  kind: single
+  severity: high
+  confidence: 0.9
+  telemetry: [nexus_audit]
+  attack: []
+  operational_category: process-integrity
+  playbook: IR-20
+  where: [[event_category, eq, configuration], [event_type, eq, response_unapproved_attempt]]
+  group_by: [user_id]
+  expected: Alert with job id and rejection reason.
+  false_positives: Expired approvals in slow incidents.
+  investigation: Check whether the actor tried to bypass approvals.
+  limitations: Platform-internal control.
+  tests:
+    positive: [{event_category: configuration, event_type: response_unapproved_attempt, action: execute, user_id: zoe.fox, attributes: {job_id: JOB-1, reason: approval expired}}]
+    negative: [{event_category: configuration, event_type: response_executed, action: execute, user_id: adm.sven, attributes: {job_id: JOB-1}}]
+
+- id: NX-I-089
+  name: Security configuration drift following remediation
+  description: Configuration drift detected on a resource after its remediation was verified.
+  kind: single
+  severity: high
+  confidence: 0.75
+  telemetry: [nexus_posture]
+  attack: []
+  operational_category: remediation-assurance
+  playbook: IR-20
+  where: [[event_category, eq, configuration], [event_type, eq, config_drift], [attributes.after_remediation, eq, true]]
+  group_by: [resource_id]
+  expected: Alert linking to the prior incident.
+  false_positives: IaC reverting a manual fix.
+  investigation: Identify what re-applied the insecure config.
+  limitations: Requires remediation registry.
+  tests:
+    positive: [{event_category: configuration, event_type: config_drift, action: drift_detected, resource_id: "s3://nwm-hr-docs", attributes: {resource_type: cloud, after_remediation: true}}]
+    negative: [{event_category: configuration, event_type: config_drift, action: drift_detected, resource_id: "s3://nwm-hr-docs", attributes: {resource_type: cloud, after_remediation: false}}]
+
+- id: NX-I-090
+  name: Expired security policy exception with unresolved finding
+  description: A vulnerability exception expired while the finding remains open.
+  kind: single
+  severity: medium
+  confidence: 0.9
+  telemetry: [nexus_vuln]
+  attack: []
+  operational_category: vulnerability-governance
+  playbook: IR-19
+  where: [[event_category, eq, vulnerability], [event_type, eq, exception_expired]]
+  group_by: [attributes.finding_id]
+  expected: Alert with finding and asset.
+  false_positives: Exceptions renewed late.
+  investigation: Renew or remediate.
+  limitations: Generated at evaluation checkpoints.
+  tests:
+    positive: [{event_category: vulnerability, event_type: exception_expired, action: exception_expired, asset_id: _asset:srv-app-01, attributes: {finding_id: vuln-x, cve: CVE-2024-0001}}]
+    negative: [{event_category: vulnerability, event_type: exception_granted, action: exception_granted, asset_id: _asset:srv-app-01, attributes: {finding_id: vuln-x, cve: CVE-2024-0001}}]

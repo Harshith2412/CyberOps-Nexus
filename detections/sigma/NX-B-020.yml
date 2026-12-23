@@ -1,0 +1,20 @@
+title: Endpoint file-integrity deviation
+id: eef259d0-ad37-557f-b106-af0679289e11
+status: experimental
+description: File integrity monitoring reports a monitored file changed from baseline.
+references:
+- nexus:NX-B-020
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1565.001
+logsource:
+  product: nexus_ncse
+  category: file
+detection:
+  selection:
+    event_type: integrity_mismatch
+  condition: selection
+falsepositives:
+- Patch installs touching monitored binaries.
+level: medium

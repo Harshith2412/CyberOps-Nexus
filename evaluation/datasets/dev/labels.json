@@ -1,0 +1,1871 @@
+{
+  "variant": "dev",
+  "seed": 1337,
+  "start": "2026-11-02T00:00:00.000Z",
+  "hours": 40,
+  "scenarios": {
+    "SCN-01": {
+      "title": "Authentication failure threshold",
+      "category": "identity",
+      "expected_rules": [
+        "NX-A-001"
+      ],
+      "event_ids": [
+        "ev-0c58a9c48871e9f6",
+        "ev-b38cc797f7f9dd16",
+        "ev-393f42dd2a022bd8",
+        "ev-a6cedd1437eefd1b",
+        "ev-ab79e17efcb5d7ea",
+        "ev-732bbfae335ab0cf"
+      ],
+      "onset": "2026-11-03T08:07:00.000Z",
+      "evasive": false,
+      "params": {
+        "user": "chen.wei",
+        "failures": 6,
+        "spacing_s": 20
+      },
+      "response": null
+    },
+    "SCN-02": {
+      "title": "Failures distributed across test identities",
+      "category": "identity",
+      "expected_rules": [
+        "NX-A-002"
+      ],
+      "event_ids": [
+        "ev-0774d664fecbc51e",
+        "ev-212a066af3b163e4",
+        "ev-b034bdef8444ce10",
+        "ev-367c3f3c1121051c",
+        "ev-971d78f5af2a54bd",
+        "ev-5e193a34b5feb26a",
+        "ev-5e0cbb44fc798bc7"
+      ],
+      "onset": "2026-11-03T08:14:00.000Z",
+      "evasive": false,
+      "params": {
+        "source": "203.0.113.21",
+        "accounts": 7
+      },
+      "response": null
+    },
+    "SCN-03": {
+      "title": "Failure burst followed by successful authentication",
+      "category": "identity",
+      "expected_rules": [
+        "NX-A-003",
+        "NX-A-001",
+        "NX-A-008"
+      ],
+      "event_ids": [
+        "ev-fda1ecc267f6eae0",
+        "ev-e15e0ce56eb5b13f",
+        "ev-08c2ba67b16845a8",
+        "ev-052e53c0f4f62a25",
+        "ev-7e10ca3940c2ba37",
+        "ev-67a7629443a21b6e"
+      ],
+      "onset": "2026-11-03T08:21:00.000Z",
+      "evasive": false,
+      "params": {
+        "user": "bruno.silva",
+        "source": "198.51.100.120"
+      },
+      "response": null
+    },
+    "SCN-04": {
+      "title": "Disabled test account access denied",
+      "category": "identity",
+      "expected_rules": [
+        "NX-A-004"
+      ],
+      "event_ids": [
+        "ev-711e73f738f55f86"
+      ],
+      "onset": "2026-11-03T08:28:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-05": {
+      "title": "Unapproved privileged membership detected",
+      "category": "identity",
+      "expected_rules": [
+        "NX-A-005"
+      ],
+      "event_ids": [
+        "ev-10e5b060f8406835"
+      ],
+      "onset": "2026-11-03T08:35:00.000Z",
+      "evasive": false,
+      "params": {
+        "member": "dana.ortiz"
+      },
+      "response": null
+    },
+    "SCN-06": {
+      "title": "Unexpected authentication source detected",
+      "category": "identity",
+      "expected_rules": [
+        "NX-A-008"
+      ],
+      "event_ids": [
+        "ev-95486405a504e3bb"
+      ],
+      "onset": "2026-11-03T08:42:00.000Z",
+      "evasive": false,
+      "params": {
+        "user": "fatima.khan",
+        "source": "192.0.2.55"
+      },
+      "response": null
+    },
+    "SCN-07": {
+      "title": "Concurrent session anomaly identified",
+      "category": "identity",
+      "expected_rules": [
+        "NX-A-009"
+      ],
+      "event_ids": [
+        "ev-02a908a34cd600e5",
+        "ev-b9747f52cbc157ae",
+        "ev-d5a53ca6bd7c91ba"
+      ],
+      "onset": "2026-11-03T08:49:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-08": {
+      "title": "Expired privileged access grant detected",
+      "category": "identity",
+      "expected_rules": [
+        "NX-A-011"
+      ],
+      "event_ids": [
+        "ev-5a42bd77866dcb2e"
+      ],
+      "onset": "2026-11-03T08:56:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-09": {
+      "title": "Unapproved benign test process observed",
+      "category": "endpoint",
+      "expected_rules": [
+        "NX-B-011"
+      ],
+      "event_ids": [
+        "ev-608f59b8aa0c0b0f"
+      ],
+      "onset": "2026-11-03T09:03:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-10": {
+      "title": "Synthetic unusual parent-child process event",
+      "category": "endpoint",
+      "expected_rules": [
+        "NX-B-012"
+      ],
+      "event_ids": [
+        "ev-0f99597b066c2251"
+      ],
+      "onset": "2026-11-03T09:10:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-11": {
+      "title": "Designated test file integrity change",
+      "category": "endpoint",
+      "expected_rules": [
+        "NX-B-020"
+      ],
+      "event_ids": [
+        "ev-20d95b280e50d308"
+      ],
+      "onset": "2026-11-03T09:17:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-12": {
+      "title": "Synthetic unauthorized service modification event",
+      "category": "endpoint",
+      "expected_rules": [
+        "NX-B-015"
+      ],
+      "event_ids": [
+        "ev-7781f38f0636e187"
+      ],
+      "onset": "2026-11-03T09:24:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-13": {
+      "title": "Synthetic scheduled-task configuration deviation",
+      "category": "endpoint",
+      "expected_rules": [
+        "NX-B-014"
+      ],
+      "event_ids": [
+        "ev-b08cb03861e1b65e"
+      ],
+      "onset": "2026-11-03T09:31:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-14": {
+      "title": "Test security agent heartbeat interruption",
+      "category": "endpoint",
+      "expected_rules": [
+        "NX-I-082"
+      ],
+      "event_ids": [],
+      "onset": "2026-11-03T09:38:00.000Z",
+      "evasive": false,
+      "params": {
+        "suppress_heartbeats": {
+          "hostname": "srv-backup-01",
+          "sensor": "edr",
+          "from": 1793698680.0,
+          "to": 1793701080.0
+        },
+        "attribution": {
+          "rule_id": "NX-I-082",
+          "group_key": "srv-backup-01",
+          "from": 1793698680.0,
+          "to": 1793702280.0
+        }
+      },
+      "response": null
+    },
+    "SCN-15": {
+      "title": "Unauthorized test configuration change",
+      "category": "endpoint",
+      "expected_rules": [
+        "NX-B-017"
+      ],
+      "event_ids": [
+        "ev-349c2ea4b89fbecd"
+      ],
+      "onset": "2026-11-03T09:45:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-16": {
+      "title": "Endpoint quarantine state transition verified",
+      "category": "endpoint",
+      "expected_rules": [
+        "NX-B-012"
+      ],
+      "event_ids": [
+        "ev-30f18afe4b3a8b12"
+      ],
+      "onset": "2026-11-03T09:52:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": {
+        "operation": "isolate_endpoint",
+        "target": "WS-SEC-09",
+        "release": true
+      }
+    },
+    "SCN-17": {
+      "title": "Repeated denied network connection events",
+      "category": "network",
+      "expected_rules": [
+        "NX-C-022"
+      ],
+      "event_ids": [
+        "ev-8965ebf27fc7c86c",
+        "ev-bb0870b69764d5a8",
+        "ev-da113d557644624d",
+        "ev-4fcb57795ff552a1",
+        "ev-6ae82ea0ec2c1926",
+        "ev-719066c46c8c68ef",
+        "ev-de7ba83d755abb35",
+        "ev-82102ed2199ce997",
+        "ev-fea9c3f890dba5e8",
+        "ev-5c5d2e2ab937893d",
+        "ev-fdbae53ca5cacd5d",
+        "ev-b2e009f48de8c0a1",
+        "ev-5c8a6a1a8d601e4f",
+        "ev-3f7998fb22016a9b",
+        "ev-9f19c2cbad6e73e3",
+        "ev-67c0aea0bf63bc1a",
+        "ev-7d186e40e364e493",
+        "ev-1f335ba8a027badd",
+        "ev-34f6a886c50dc8c3",
+        "ev-5654340e85437941",
+        "ev-3985a52f272f6290",
+        "ev-b1636c017c7fac54",
+        "ev-f01691c24f7a2f2e",
+        "ev-3d5da01310c759b2",
+        "ev-489606b893fb0135"
+      ],
+      "onset": "2026-11-03T09:59:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-18": {
+      "title": "Cross-zone access denial",
+      "category": "network",
+      "expected_rules": [
+        "NX-C-029"
+      ],
+      "event_ids": [
+        "ev-e696e52cec338ae7"
+      ],
+      "onset": "2026-11-03T10:06:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-19": {
+      "title": "Synthetic unusual DNS activity",
+      "category": "network",
+      "expected_rules": [
+        "NX-C-027",
+        "NX-C-025"
+      ],
+      "event_ids": [
+        "ev-a6669fca22386a42",
+        "ev-489468f90e1c3136",
+        "ev-b3c83400514101d5",
+        "ev-edc734889a5dd4d3",
+        "ev-07884e0e240a57e5",
+        "ev-7270b818b5ec1c97",
+        "ev-2b2ced70e1a096c1",
+        "ev-b71348b63f9f4391",
+        "ev-1dbe28f7609e8e06",
+        "ev-e9fcb3fe5e1c8b8e",
+        "ev-9f215389905d0a4e",
+        "ev-f24288aafcd3fd5a",
+        "ev-f0d7e4b097b844ac",
+        "ev-498fa3059f7191d1",
+        "ev-7b8b682087d3de0c",
+        "ev-fc87d168fcd80a74",
+        "ev-a151fd63a0a35744",
+        "ev-54d53f19af67e155",
+        "ev-661df03ddf7fa5c3",
+        "ev-45f96aa4c5b987c9",
+        "ev-b09d6897f90188f9",
+        "ev-eea1832942df4052",
+        "ev-611326b14f33facd",
+        "ev-1eada3d11b9765aa",
+        "ev-793ca78ffcbdf63b",
+        "ev-51ea7f5091490646",
+        "ev-d6554a8bcf37d735",
+        "ev-2ef1e060d4d02711",
+        "ev-b334d5e73f867ca3",
+        "ev-0733de8543f93945",
+        "ev-89f1cfe9e0db5365",
+        "ev-5feb4039e7ce3092",
+        "ev-05037dad13dca252",
+        "ev-8c8ad99d0e1fc4bd",
+        "ev-5f88f814b8e862d3",
+        "ev-78e216714194dfda",
+        "ev-72bfa62dd6d2dc80",
+        "ev-6d705690814b882a",
+        "ev-6d98e0e3f0fe0650",
+        "ev-be10e6091b9974ad",
+        "ev-1c849f76aa2402ef",
+        "ev-3dce9884ad86033a",
+        "ev-a90f02556ada29e8",
+        "ev-7b0fc2ef82a1c269",
+        "ev-d90cfae19799ebc8",
+        "ev-60c9d671b0a4b6bc",
+        "ev-a71980a539ccd43a",
+        "ev-5e75b3179493e883",
+        "ev-375b318ae14e7b7f",
+        "ev-0f57b234c290efbe",
+        "ev-961855c0ecb1e8eb",
+        "ev-4b176befffe73a8c",
+        "ev-4f3bd3fe5bd13765",
+        "ev-014cf8ca486d883b",
+        "ev-5962801e67559092",
+        "ev-4f8b26ff24dc90be",
+        "ev-28ec8d9498307478",
+        "ev-05fa87a086b48c3f",
+        "ev-435c31b476f8efd6",
+        "ev-9185424f917cf093",
+        "ev-28678942cac1b675",
+        "ev-f2a815ebfa305d02",
+        "ev-8f24d235dcd13ab1",
+        "ev-3a81f323fea18809",
+        "ev-d23226e35e5a6bde",
+        "ev-5daacb0658e9bcdd",
+        "ev-3af7bfb4454c6a29",
+        "ev-9d7e50f43103685f",
+        "ev-5a7ecb3bd3a2f015",
+        "ev-6676c8d1bc0b5088",
+        "ev-d4a545ecbc449fd4",
+        "ev-3fff948629dbad53",
+        "ev-5fbc75bebd14658f",
+        "ev-b789b9fbadeafafc",
+        "ev-f323ccb3053a5c13",
+        "ev-8c5e3312b155054d",
+        "ev-d7b27edd92521ccc",
+        "ev-752ed7ad5ea9c0f8",
+        "ev-44e88ae2d75e1f76",
+        "ev-1349e7bac894bbaf",
+        "ev-54a42db717cc7466",
+        "ev-405269c339522b61",
+        "ev-ce2a41dcac054b30",
+        "ev-df0e36a8583fe4bb",
+        "ev-54f69fb7651edabd",
+        "ev-30b8946c866e3b11",
+        "ev-56c63907cd4722f0",
+        "ev-4d1c08f422daa486",
+        "ev-a5b1ea4457084f6c",
+        "ev-5862727b7c87c89b",
+        "ev-a53cb0796d9dd40e",
+        "ev-7b39df8742c3ebae",
+        "ev-6ce858deb6b1ad00",
+        "ev-851843c1a7686041",
+        "ev-e0f65dcc1b8db9f4",
+        "ev-34d7134eb982aa2e",
+        "ev-2abc43da3424246b",
+        "ev-ba0ce53f6155b2a6",
+        "ev-54a2962c86e4af04",
+        "ev-b682c829efb31ee0",
+        "ev-172e5cd11937db30",
+        "ev-cda6029c60103400",
+        "ev-5721d874979f7a92",
+        "ev-58fffcf320861292",
+        "ev-19a4521511c136e1",
+        "ev-46dbd632be6ac1b8",
+        "ev-fe1026698254c4dc",
+        "ev-907bb2ab67b6bf54",
+        "ev-9c383419b38992ef",
+        "ev-f7d98c06aa069348",
+        "ev-e89f72bda15c9af2",
+        "ev-8fff714264f30a84",
+        "ev-2f0d46aaddac240a",
+        "ev-5b47aa55daa1c907",
+        "ev-ea8d675431329530",
+        "ev-c1e153c42df30f0a",
+        "ev-caf70dab355eae3b",
+        "ev-c9a29136a5bc4a36",
+        "ev-0f66bd03250c0e71",
+        "ev-ff26fc9160273e20",
+        "ev-c3173435968d05c3",
+        "ev-de24ab97a1ac20b1",
+        "ev-a961cedce0d2ee28",
+        "ev-d5b349e6f35f177c",
+        "ev-300c91bc9c958c27",
+        "ev-0b9e096fafa2e2c5",
+        "ev-c1476fa0db774589",
+        "ev-d2fa56de3ee45c1e",
+        "ev-b491deeadd3e1855",
+        "ev-96f6dfdbf4b85911",
+        "ev-2eca92983e6ea909",
+        "ev-b58bd9a01eabf161",
+        "ev-a00bfa9b2de9e92a",
+        "ev-9c22f5fec2065ced",
+        "ev-eac325dea45d14e7",
+        "ev-292abe3748cfec74",
+        "ev-9ac8fb83c5847437",
+        "ev-61e74d198c4c26ff",
+        "ev-9e68caf31b568e10",
+        "ev-b642d83fe95b7e8d",
+        "ev-dbb5f18bfd586356",
+        "ev-591fe2d975fe9008",
+        "ev-0daccdb5d28c3258",
+        "ev-898e262242ca8484",
+        "ev-f466b0fa243a1889",
+        "ev-45c9b4580b6ebc5b",
+        "ev-afc1f4829b339775",
+        "ev-34c96008cb64be15",
+        "ev-571498e561411feb",
+        "ev-370df603a4912008",
+        "ev-4d93dd4f524f934f",
+        "ev-4821c732c569606f",
+        "ev-d07b60fc03f6ceb6",
+        "ev-8f5689302ec4b902",
+        "ev-3c452f0835d57389",
+        "ev-2593315552906689",
+        "ev-a3d60157d1885c95",
+        "ev-81a76c1346ea9058",
+        "ev-0dd3083fc8c5122b",
+        "ev-996d5bac945d99dc",
+        "ev-7e8a1b3affde28b7",
+        "ev-9a0b53fc0c6a068c",
+        "ev-7ffb84d337cfe84f",
+        "ev-f4084f281a26c6fc",
+        "ev-0c2525af41e87b83",
+        "ev-676a3d19b032d4dd",
+        "ev-d8de96cfd1fbb13a",
+        "ev-861886ba25434574",
+        "ev-5fac3002abe8124f",
+        "ev-c75b0b98c1e61d08",
+        "ev-1551abe944dc93bc",
+        "ev-72379968b869a89c",
+        "ev-833869aebc8bb6a0",
+        "ev-e7af208bfa4d5559",
+        "ev-eac144b8b644a2b7",
+        "ev-455d55088527f91b",
+        "ev-2bafa67f2b7f9346",
+        "ev-3b45e03122d18fa0",
+        "ev-7523b896c9b01949",
+        "ev-fc010559801c9164",
+        "ev-df631eff085c2894",
+        "ev-64b30476064431b3",
+        "ev-850968b0000efd16",
+        "ev-09d1c2d7280993ca",
+        "ev-93d38b959776889c",
+        "ev-7d4023d9968b8a0f",
+        "ev-40598dd0239fbd1b",
+        "ev-f10faa9b3f9e3cbe",
+        "ev-888ccc49c176fe9e",
+        "ev-edfae1becd2c3a1e",
+        "ev-12362331193c8ed6",
+        "ev-75f518e3935b62c3",
+        "ev-cd1c2b96b383a32d",
+        "ev-f9ff2e27aaa7e471",
+        "ev-781570d7cb7bbcb0",
+        "ev-147dc62b5440d38f",
+        "ev-ed7389b6207814d4",
+        "ev-0c9793eb1aabb0b4",
+        "ev-5c71face8431c596",
+        "ev-6f327103591eb738",
+        "ev-a634af09ccb24552",
+        "ev-8cd9b766608f15b9",
+        "ev-59599b8e5f074a68",
+        "ev-97b974c1e5cd3bcf",
+        "ev-dae85b2d759369f0",
+        "ev-ca78c3c33b123074",
+        "ev-a20c3678817fff2a",
+        "ev-18c42e7e159983b6",
+        "ev-8ade30ada94aea31",
+        "ev-9e20bc4db88bc892",
+        "ev-1cc2561d87e3940c",
+        "ev-e69f72455de082d5",
+        "ev-248be53e32034cc4",
+        "ev-8954cf48acef74ad",
+        "ev-a7a2d68763182f65",
+        "ev-514cfd219550de71",
+        "ev-32c248ebb6bb0162",
+        "ev-02e020294c011386",
+        "ev-100f0be5755a8216",
+        "ev-8cd5ce031f860937",
+        "ev-2e9335405d4c090a",
+        "ev-56667771f0947d6a",
+        "ev-eda4b672d970b62d",
+        "ev-8bd0cb2c6f525fee",
+        "ev-24b1facb0d67b6fa",
+        "ev-34ec59648f74c1c3",
+        "ev-503f3a3232d5641c",
+        "ev-2118fadb7dc132b0",
+        "ev-6d112ece4fb70983",
+        "ev-625cc3e16f65873e",
+        "ev-60532226576c2f00",
+        "ev-f725909eb856325c",
+        "ev-6c74753986ace45c",
+        "ev-fb068af888c810ba",
+        "ev-efabdf2928da8bd8",
+        "ev-a4df012db12c653a",
+        "ev-c77f9b9c5f9e6893",
+        "ev-47498c550dbca79c",
+        "ev-3db9972c574a2036",
+        "ev-216066aa35e5cdd0",
+        "ev-3e5b3ce589ba3749",
+        "ev-880af11626252623",
+        "ev-48c5a2fbe3bd8ee4",
+        "ev-f5ebf1a569984a43",
+        "ev-7367c576416e5168",
+        "ev-26cd531d6dcdc205",
+        "ev-cdfb62e5b152f457",
+        "ev-80f19660b9ecc585",
+        "ev-0f4a6285a2f42634",
+        "ev-86e38b8239df069e",
+        "ev-426639a4a14cf248",
+        "ev-01b6f787fcb92417",
+        "ev-a5121298df802f25",
+        "ev-931331aee4013ddf",
+        "ev-a92418de009e6e3c",
+        "ev-6dd06fdcc8630ca5",
+        "ev-7db850bb9e2eb204",
+        "ev-b35028866d07a6bd",
+        "ev-88940d647f29f0f2",
+        "ev-16d80abcbe17232a",
+        "ev-c43279081d2a0d2d",
+        "ev-e204ecd85cfc9a14",
+        "ev-882adcc31065dbbf",
+        "ev-3cd16ddd1676c3d7",
+        "ev-aca3a42598d2468c",
+        "ev-56c0ef729e6b3346",
+        "ev-c3fc1cc6a979cef6",
+        "ev-2e1167023e2cfcbd",
+        "ev-90c73250b351e6ba",
+        "ev-21c6fedc1df96739",
+        "ev-74d101dc102311e5",
+        "ev-636a211a8c199ff4",
+        "ev-81015b22bc32110a",
+        "ev-d10c831ce4089bc7",
+        "ev-c3682228d0ae6580",
+        "ev-75e28878ae02b177",
+        "ev-100a69b621738d87",
+        "ev-fe2f6aee7acae9c2",
+        "ev-9e5be0e6497a07a3",
+        "ev-f89fc586fe3fa341",
+        "ev-209cb3b3a521d54c",
+        "ev-627bb13404310ead",
+        "ev-784b77cedf9c0d9c",
+        "ev-655d9ee530b79fda",
+        "ev-ad4de6dc1126a2f5",
+        "ev-ecce4b5a79e9024d",
+        "ev-16b16633503bf2db",
+        "ev-cbbaa05a901e9e67",
+        "ev-698f20d9afa5fa5b",
+        "ev-5a50609abb1dff0f",
+        "ev-a2824cf0b31bb528",
+        "ev-00d8a1223cf1dc0d",
+        "ev-456a4087eea62b85",
+        "ev-890778b3f5d68c4a",
+        "ev-77ee6c1f5be0e841",
+        "ev-74b0f334c8b9ae6c",
+        "ev-a13ac4335907fa44",
+        "ev-671d59b81d1fd23d",
+        "ev-a6df9ae01e0eb4a3",
+        "ev-dd2921983e56e5c0",
+        "ev-95a2f67b7b63c6ad",
+        "ev-0ec6f72efc4933d1",
+        "ev-394322c88b85c5fc",
+        "ev-62e4bf260002465e",
+        "ev-d88d416ebe84830f",
+        "ev-a217500aaa7a32db",
+        "ev-845674379d42bdf1",
+        "ev-ed7260433671ded4",
+        "ev-ed1a01ac2cb993c0",
+        "ev-d899b883eba38019",
+        "ev-53853cb69a7474a6",
+        "ev-ca666b6977bb21cd",
+        "ev-34f5e030362a8cc8",
+        "ev-befb9c73c64dcd7b",
+        "ev-84d098e310392877",
+        "ev-4c74f1167d32eed0",
+        "ev-d02e7f28ccff2a64",
+        "ev-7e0468b815d8c6d3",
+        "ev-deff20413af24b4a",
+        "ev-503cf66e1f31fca8",
+        "ev-fe6f0b5c49b179ab",
+        "ev-efb8dcea857a3324",
+        "ev-b4bc8516128ca34a",
+        "ev-c58b6d4326178c17",
+        "ev-cc776a262db14130",
+        "ev-6c4897ee6e63d4e5",
+        "ev-87103372941bb56a",
+        "ev-2ced09f29c0a2645",
+        "ev-e6179e18714864ba",
+        "ev-3c7f6f836c8bb0d9",
+        "ev-7495b24c2a792d99",
+        "ev-6f4445ade725a82e",
+        "ev-4143fbcd6338d94e",
+        "ev-8c8f8cde6c41fe6b",
+        "ev-7c10a1e74049f6b4",
+        "ev-7dbea5fc84274e27",
+        "ev-08dd7e7db29eba26",
+        "ev-31f42350234e3e55",
+        "ev-13c1bb6c08c3f15a",
+        "ev-1413b6c462d11d7f",
+        "ev-cf1046dc821198f7",
+        "ev-aac07989e77563c2",
+        "ev-a516bc764a10c664",
+        "ev-d133168bde3e82e0",
+        "ev-c29458569a462cd0",
+        "ev-71934dab41f4368e",
+        "ev-c021227920b80f69",
+        "ev-8efda9b7669fa54b",
+        "ev-36ce1734d87815f4",
+        "ev-e8a66b2019acbd48"
+      ],
+      "onset": "2026-11-03T10:13:00.000Z",
+      "evasive": false,
+      "params": {
+        "queries": 350
+      },
+      "response": null
+    },
+    "SCN-20": {
+      "title": "Synthetic intelligence indicator match",
+      "category": "network",
+      "expected_rules": [
+        "NX-C-028"
+      ],
+      "event_ids": [
+        "ev-8b1f4a163803fdd4"
+      ],
+      "onset": "2026-11-03T10:20:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-21": {
+      "title": "Unusual internal connection pattern",
+      "category": "network",
+      "expected_rules": [
+        "NX-C-023"
+      ],
+      "event_ids": [
+        "ev-37b273a395eae0ae",
+        "ev-407b57c6df2a6cf1",
+        "ev-888146a4e4c84d4a",
+        "ev-5ba0afd2fafdfde2",
+        "ev-4f0654b57b8bea70",
+        "ev-9d5a44e752785672"
+      ],
+      "onset": "2026-11-03T10:27:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-22": {
+      "title": "Unexpected test VPN access",
+      "category": "network",
+      "expected_rules": [
+        "NX-C-030"
+      ],
+      "event_ids": [
+        "ev-3c4ce36e82eb901d"
+      ],
+      "onset": "2026-11-03T10:34:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-23": {
+      "title": "Simulated unauthorized IAM role modification",
+      "category": "cloud",
+      "expected_rules": [
+        "NX-D-032"
+      ],
+      "event_ids": [
+        "ev-a87ac1cd85821c05"
+      ],
+      "onset": "2026-11-03T10:41:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-24": {
+      "title": "Simulated inactive access key usage",
+      "category": "cloud",
+      "expected_rules": [
+        "NX-D-035"
+      ],
+      "event_ids": [
+        "ev-57e76e2bebe51d37"
+      ],
+      "onset": "2026-11-03T10:48:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-25": {
+      "title": "Simulated cloud resource public exposure",
+      "category": "cloud",
+      "expected_rules": [
+        "NX-E-041"
+      ],
+      "event_ids": [
+        "ev-6a1fa255dcb66757"
+      ],
+      "onset": "2026-11-03T10:55:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-26": {
+      "title": "Simulated cloud audit logging interruption",
+      "category": "cloud",
+      "expected_rules": [
+        "NX-E-044"
+      ],
+      "event_ids": [
+        "ev-a7874c5d35bdd3ab"
+      ],
+      "onset": "2026-11-03T11:02:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-27": {
+      "title": "Simulated unauthorized security group modification",
+      "category": "cloud",
+      "expected_rules": [
+        "NX-E-042"
+      ],
+      "event_ids": [
+        "ev-8ef3f4e8fe112e4a"
+      ],
+      "onset": "2026-11-03T11:09:00.000Z",
+      "evasive": false,
+      "params": {
+        "compromised_pipeline_identity": false
+      },
+      "response": null
+    },
+    "SCN-28": {
+      "title": "Simulated unusual cloud API activity",
+      "category": "cloud",
+      "expected_rules": [
+        "NX-D-036"
+      ],
+      "event_ids": [
+        "ev-32d781705dbad244",
+        "ev-8d7cf2fa934978f0",
+        "ev-7678b0398531165b",
+        "ev-33d163168babddca",
+        "ev-9d2263446b2b91f3",
+        "ev-d3d0e1d1a1b66514",
+        "ev-d82732850314712a",
+        "ev-8e180be329ab711d",
+        "ev-22b57e0490439afb",
+        "ev-c3ce1663db10a342",
+        "ev-7318de8f6fe299cb",
+        "ev-67b4067d7f7b5b8d"
+      ],
+      "onset": "2026-11-03T11:16:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-29": {
+      "title": "Unapproved test image admission rejected",
+      "category": "kubernetes",
+      "expected_rules": [
+        "NX-F-051"
+      ],
+      "event_ids": [
+        "ev-9ec8e10d26e2a745"
+      ],
+      "onset": "2026-11-03T11:23:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-30": {
+      "title": "Prohibited privileged workload fixture rejected",
+      "category": "kubernetes",
+      "expected_rules": [
+        "NX-F-052"
+      ],
+      "event_ids": [
+        "ev-1bfdf9baa6048486"
+      ],
+      "onset": "2026-11-03T11:30:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-31": {
+      "title": "Synthetic unexpected workload runtime event",
+      "category": "kubernetes",
+      "expected_rules": [
+        "NX-F-055"
+      ],
+      "event_ids": [
+        "ev-1b79ea4e35b59017"
+      ],
+      "onset": "2026-11-03T11:37:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-32": {
+      "title": "Unauthorized test service account request denied",
+      "category": "kubernetes",
+      "expected_rules": [
+        "NX-F-058"
+      ],
+      "event_ids": [
+        "ev-1b876ddc6b298bbb"
+      ],
+      "onset": "2026-11-03T11:44:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-33": {
+      "title": "Unexpected workload network communication detected",
+      "category": "kubernetes",
+      "expected_rules": [
+        "NX-F-059"
+      ],
+      "event_ids": [
+        "ev-7755103da7658b18"
+      ],
+      "onset": "2026-11-03T11:51:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-34": {
+      "title": "Repeated unsuccessful API authentication",
+      "category": "application",
+      "expected_rules": [
+        "NX-G-061"
+      ],
+      "event_ids": [
+        "ev-dfb3f667d16df3a2",
+        "ev-33293d19b20ab0d4",
+        "ev-a68d3fdd59b1f376",
+        "ev-65f94a6143a4112b",
+        "ev-6deb05ce715aaf5a",
+        "ev-09fbba9c1941a875",
+        "ev-b84b8aa60722d748",
+        "ev-66de1400c4fe5d05",
+        "ev-92824f4fb2156f80",
+        "ev-68b8920d091ac9df"
+      ],
+      "onset": "2026-11-03T11:58:00.000Z",
+      "evasive": false,
+      "params": {
+        "attempts": 10
+      },
+      "response": null
+    },
+    "SCN-35": {
+      "title": "Cross-tenant application access denied",
+      "category": "application",
+      "expected_rules": [
+        "NX-G-063"
+      ],
+      "event_ids": [
+        "ev-aaa23af7d000a183",
+        "ev-90355cba7297fe65",
+        "ev-5bf63e076995c40d",
+        "ev-dbe247ea1ed53c5b"
+      ],
+      "onset": "2026-11-03T12:05:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-36": {
+      "title": "Abnormal synthetic document export activity",
+      "category": "data",
+      "expected_rules": [
+        "NX-H-074"
+      ],
+      "event_ids": [
+        "ev-d2c4a1980701c154",
+        "ev-07e6725476b1f045",
+        "ev-3856b963d0fbae05",
+        "ev-4a8cd7298bb4b5f1",
+        "ev-9b1349b293ca7ed1",
+        "ev-075332b47f0c4660",
+        "ev-4137dc9056e84999",
+        "ev-be60ed6e6787c67d",
+        "ev-8a1fef93d5a3618f",
+        "ev-aa5b3d6dc84b708e",
+        "ev-9c8768fad25a7574",
+        "ev-c8a012bcfcbd9d62"
+      ],
+      "onset": "2026-11-03T12:12:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-37": {
+      "title": "Sensitive-data canary event detected",
+      "category": "data",
+      "expected_rules": [
+        "NX-H-072"
+      ],
+      "event_ids": [
+        "ev-b4e58744f601b1be"
+      ],
+      "onset": "2026-11-03T12:19:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-38": {
+      "title": "Identity anomaly correlated with privilege change (end-to-end demo)",
+      "category": "multi_source",
+      "expected_rules": [
+        "NX-J-091",
+        "NX-A-003",
+        "NX-A-005",
+        "NX-A-008"
+      ],
+      "event_ids": [
+        "ev-ef4c72d426e3d19a",
+        "ev-f411d7894620e9d5",
+        "ev-35986f8af407fca9",
+        "ev-c90c52c9c5d9eab5",
+        "ev-c136ab249431292f",
+        "ev-975449d1c77bacd1",
+        "ev-46c85dcee0711723",
+        "ev-f670463551f500ef",
+        "ev-516748c635918c96",
+        "ev-c4acb5562515335b"
+      ],
+      "onset": "2026-11-03T12:26:00.000Z",
+      "evasive": false,
+      "params": {
+        "user": "jamal.reed",
+        "source": "203.0.113.130"
+      },
+      "response": {
+        "operation": "remove_group_member",
+        "target": "jamal.reed",
+        "params": {
+          "group": "Domain Admins"
+        }
+      }
+    },
+    "SCN-39": {
+      "title": "Threat-intelligence match correlated with endpoint evidence",
+      "category": "multi_source",
+      "expected_rules": [
+        "NX-J-096",
+        "NX-C-028",
+        "NX-B-011"
+      ],
+      "event_ids": [
+        "ev-4c072ec170ad76ed",
+        "ev-3db9f55e4a049d7b"
+      ],
+      "onset": "2026-11-03T12:33:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-40": {
+      "title": "Vulnerability finding correlated with suspicious asset activity",
+      "category": "multi_source",
+      "expected_rules": [
+        "NX-J-095",
+        "NX-B-020"
+      ],
+      "event_ids": [
+        "ev-56433ee422594bae",
+        "ev-f2f6c4085dd4fb75"
+      ],
+      "onset": "2026-11-03T12:40:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": null
+    },
+    "SCN-41": {
+      "title": "Approved containment followed by recovery verification",
+      "category": "multi_source",
+      "expected_rules": [
+        "NX-C-028"
+      ],
+      "event_ids": [
+        "ev-a6d8e2c4ec05511f"
+      ],
+      "onset": "2026-11-03T12:47:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": {
+        "operation": "isolate_endpoint",
+        "target": "WS-FIN-03",
+        "release": true
+      }
+    },
+    "SCN-42": {
+      "title": "Response failure followed by safe rollback or escalation",
+      "category": "multi_source",
+      "expected_rules": [
+        "NX-D-035"
+      ],
+      "event_ids": [
+        "ev-6657a8329b6c9f23"
+      ],
+      "onset": "2026-11-03T12:54:00.000Z",
+      "evasive": false,
+      "params": {},
+      "response": {
+        "operation": "deactivate_access_key",
+        "target": "AKIAEXAMPLEDORMANT02",
+        "inject": "tamper"
+      }
+    }
+  },
+  "hard_benign": {
+    "HB-TRAVEL-1": {
+      "title": "Employee travelling: VPN + logon from hotel network",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-7b5a8d8f2b7a9759",
+        "ev-d1564d4358b990b9"
+      ],
+      "onset": "2026-11-03T13:30:00.000Z",
+      "evasive": false,
+      "params": {
+        "note": "A-008 may fire"
+      },
+      "response": null
+    },
+    "HB-TRAVEL-2": {
+      "title": "Employee travelling: VPN + logon from hotel network",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-158681af67022f12",
+        "ev-68afdb07eb3ea513"
+      ],
+      "onset": "2026-11-03T13:32:17.000Z",
+      "evasive": false,
+      "params": {
+        "note": "A-008 may fire"
+      },
+      "response": null
+    },
+    "HB-TRAVEL-3": {
+      "title": "Employee travelling: VPN + logon from hotel network",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-4519e84e4c4a5fed",
+        "ev-b752433058b79864"
+      ],
+      "onset": "2026-11-03T13:34:34.000Z",
+      "evasive": false,
+      "params": {
+        "note": "A-008 may fire"
+      },
+      "response": null
+    },
+    "HB-TRAVEL-4": {
+      "title": "Employee travelling: VPN + logon from hotel network",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-de51485e99fea20d",
+        "ev-2590c82d27ec5008"
+      ],
+      "onset": "2026-11-03T13:36:51.000Z",
+      "evasive": false,
+      "params": {
+        "note": "A-008 may fire"
+      },
+      "response": null
+    },
+    "HB-TRAVEL-5": {
+      "title": "Employee travelling: VPN + logon from hotel network",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-a9820a56d55655b1",
+        "ev-c316701e67a10566"
+      ],
+      "onset": "2026-11-03T13:39:08.000Z",
+      "evasive": false,
+      "params": {
+        "note": "A-008 may fire"
+      },
+      "response": null
+    },
+    "HB-ONCALL-1": {
+      "title": "On-call logon outside usual hours",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-7ecb2a5b91fce3eb"
+      ],
+      "onset": "2026-11-03T13:41:25.000Z",
+      "evasive": false,
+      "params": {
+        "note": "A-007 may fire"
+      },
+      "response": null
+    },
+    "HB-ONCALL-2": {
+      "title": "On-call logon outside usual hours",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-1b588c871088aa6f"
+      ],
+      "onset": "2026-11-03T13:43:42.000Z",
+      "evasive": false,
+      "params": {
+        "note": "A-007 may fire"
+      },
+      "response": null
+    },
+    "HB-ONCALL-3": {
+      "title": "On-call logon outside usual hours",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-474cc824c0ef089f"
+      ],
+      "onset": "2026-11-03T13:45:59.000Z",
+      "evasive": false,
+      "params": {
+        "note": "A-007 may fire"
+      },
+      "response": null
+    },
+    "HB-ONCALL-4": {
+      "title": "On-call logon outside usual hours",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-a368111e5d975761"
+      ],
+      "onset": "2026-11-03T13:48:16.000Z",
+      "evasive": false,
+      "params": {
+        "note": "A-007 may fire"
+      },
+      "response": null
+    },
+    "HB-ONCALL-5": {
+      "title": "On-call logon outside usual hours",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-1f0fbef5141c19cb"
+      ],
+      "onset": "2026-11-03T13:50:33.000Z",
+      "evasive": false,
+      "params": {
+        "note": "A-007 may fire"
+      },
+      "response": null
+    },
+    "HB-ADMCREATE-1": {
+      "title": "Approved admin account creation with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-92070a2a5ad2bbac"
+      ],
+      "onset": "2026-11-03T13:52:50.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-ADMCREATE-2": {
+      "title": "Approved admin account creation with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-39f4119b510b733d"
+      ],
+      "onset": "2026-11-03T13:55:07.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-ADMCREATE-3": {
+      "title": "Approved admin account creation with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-b3c1d1c6e5b6f54e"
+      ],
+      "onset": "2026-11-03T13:57:24.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-ADMCREATE-4": {
+      "title": "Approved admin account creation with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-85806b5dce75afee"
+      ],
+      "onset": "2026-11-03T13:59:41.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-ADMCREATE-5": {
+      "title": "Approved admin account creation with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-e5379044ad1627d5"
+      ],
+      "onset": "2026-11-03T14:01:58.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-SVC-1": {
+      "title": "Approved service installation with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-2bb2b3c425c06eac"
+      ],
+      "onset": "2026-11-03T14:04:15.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-SVC-2": {
+      "title": "Approved service installation with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-2d0fac34d4188468"
+      ],
+      "onset": "2026-11-03T14:06:32.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-SVC-3": {
+      "title": "Approved service installation with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-b5a9d253a34746a3"
+      ],
+      "onset": "2026-11-03T14:08:49.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-SVC-4": {
+      "title": "Approved service installation with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-4b533b8c97c1e0bc"
+      ],
+      "onset": "2026-11-03T14:11:06.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-SVC-5": {
+      "title": "Approved service installation with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-1ed7a617060af470"
+      ],
+      "onset": "2026-11-03T14:13:23.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-TYPO-1": {
+      "title": "Three password typos then success",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-6995fc01aed0eec6",
+        "ev-9e5ee45e149c07c9",
+        "ev-a04c9ef35ab7edca",
+        "ev-6bfe0a0a66cf064d"
+      ],
+      "onset": "2026-11-03T14:15:40.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-TYPO-2": {
+      "title": "Three password typos then success",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-084472a80f3c14a1",
+        "ev-c709002642f76892",
+        "ev-8e400f046a996ebd",
+        "ev-73d07a1d9edca02a"
+      ],
+      "onset": "2026-11-03T14:17:57.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-TYPO-3": {
+      "title": "Three password typos then success",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-e32ef3935a99378c",
+        "ev-c3cd246dc4c5c628",
+        "ev-21a89c7d57f352de",
+        "ev-ffa58e33ba3d8a97"
+      ],
+      "onset": "2026-11-03T14:20:14.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-TYPO-4": {
+      "title": "Three password typos then success",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-a1e6eb85752fd493",
+        "ev-2c4d456d55ef582e",
+        "ev-6100b8492390f676",
+        "ev-a92a980ab4f80737"
+      ],
+      "onset": "2026-11-03T14:22:31.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-TYPO-5": {
+      "title": "Three password typos then success",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-8e52cdd9c21c678b",
+        "ev-5520d0e187b6cc49",
+        "ev-9e30e98db42b07e8",
+        "ev-d82fd2a93bab2603"
+      ],
+      "onset": "2026-11-03T14:24:48.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-SAAS-1": {
+      "title": "First use of a newly adopted SaaS domain",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-0db017a529e6d788"
+      ],
+      "onset": "2026-11-03T14:27:05.000Z",
+      "evasive": false,
+      "params": {
+        "note": "C-025 may fire"
+      },
+      "response": null
+    },
+    "HB-SAAS-2": {
+      "title": "First use of a newly adopted SaaS domain",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-e7eb727e8b195863"
+      ],
+      "onset": "2026-11-03T14:29:22.000Z",
+      "evasive": false,
+      "params": {
+        "note": "C-025 may fire"
+      },
+      "response": null
+    },
+    "HB-SAAS-3": {
+      "title": "First use of a newly adopted SaaS domain",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-cd4192e04331d6d5"
+      ],
+      "onset": "2026-11-03T14:31:39.000Z",
+      "evasive": false,
+      "params": {
+        "note": "C-025 may fire"
+      },
+      "response": null
+    },
+    "HB-SAAS-4": {
+      "title": "First use of a newly adopted SaaS domain",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-1f948383230d2eef"
+      ],
+      "onset": "2026-11-03T14:33:56.000Z",
+      "evasive": false,
+      "params": {
+        "note": "C-025 may fire"
+      },
+      "response": null
+    },
+    "HB-SAAS-5": {
+      "title": "First use of a newly adopted SaaS domain",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-6d35eec85fd3c2e3"
+      ],
+      "onset": "2026-11-03T14:36:13.000Z",
+      "evasive": false,
+      "params": {
+        "note": "C-025 may fire"
+      },
+      "response": null
+    },
+    "HB-JUMP-1": {
+      "title": "Administrator SSH via jump host",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-57fa1f3f22815ad9",
+        "ev-5c5f0496dcf24ac1"
+      ],
+      "onset": "2026-11-03T14:38:30.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-JUMP-2": {
+      "title": "Administrator SSH via jump host",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-c5cb86770cadc028",
+        "ev-097c118ef5609236"
+      ],
+      "onset": "2026-11-03T14:40:47.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-JUMP-3": {
+      "title": "Administrator SSH via jump host",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-2fd434d1d718c801",
+        "ev-d5ec28a9a82e15f7"
+      ],
+      "onset": "2026-11-03T14:43:04.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-JUMP-4": {
+      "title": "Administrator SSH via jump host",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-b8452d8c5ef53a0c",
+        "ev-f2d1da02dabbf516"
+      ],
+      "onset": "2026-11-03T14:45:21.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-JUMP-5": {
+      "title": "Administrator SSH via jump host",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-f32f984f6bcb38c1",
+        "ev-6da42aeeb78a4d13"
+      ],
+      "onset": "2026-11-03T14:47:38.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-MONTHEND-1": {
+      "title": "Month-end finance exports (8)",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-9820eebfe1d2ba5e",
+        "ev-ccc253b704e8a602",
+        "ev-0168fdcade646ada",
+        "ev-601cf3c8bc2b6148",
+        "ev-772f83ec83544c8e",
+        "ev-963787f1cefb1240",
+        "ev-9f707f2e8e958cdc",
+        "ev-512037b572a8b5fa"
+      ],
+      "onset": "2026-11-03T14:49:55.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-MONTHEND-2": {
+      "title": "Month-end finance exports (8)",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-510c3bcc777c8c64",
+        "ev-aa7005feea18c843",
+        "ev-0ed7cc9e517d41da",
+        "ev-b092d7e03dbf0b49",
+        "ev-ccff0dcc4429981b",
+        "ev-6483061ff36fa9b1",
+        "ev-6a715aaee9ff6c6d",
+        "ev-a276b5ef6f0d90ee"
+      ],
+      "onset": "2026-11-03T14:52:12.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-MONTHEND-3": {
+      "title": "Month-end finance exports (8)",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-116e687b0b455ec1",
+        "ev-e8c08d1ff72231a2",
+        "ev-91d13954282b2a46",
+        "ev-cdce937f336d9646",
+        "ev-76bd1548827ee463",
+        "ev-6e0c9ba4a906e27a",
+        "ev-c205300db140d278",
+        "ev-ac31cf1b54fa5dcd"
+      ],
+      "onset": "2026-11-03T14:54:29.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-MONTHEND-4": {
+      "title": "Month-end finance exports (8)",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-c0ffe242d7e1c1c6",
+        "ev-ba06f27f84ece6e3",
+        "ev-46e4cd7a5431a50a",
+        "ev-5c7185cf7c03e1a8",
+        "ev-c6c20e70fcd1b626",
+        "ev-ce7cbc972b51a66b",
+        "ev-f3fe2271a1e2f007",
+        "ev-214b1342797e4a0e"
+      ],
+      "onset": "2026-11-03T14:56:46.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-MONTHEND-5": {
+      "title": "Month-end finance exports (8)",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-e4e314b4509ecb9a",
+        "ev-e0fa944374ee43e4",
+        "ev-e74acb36449d1d33",
+        "ev-1ae47b947c1aa523",
+        "ev-57b77a2bb27156db",
+        "ev-26497836f0cccef5",
+        "ev-577734b3a651d916",
+        "ev-bcfc984b60ec176a"
+      ],
+      "onset": "2026-11-03T14:59:03.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-PIPELINE-1": {
+      "title": "Pipeline creates role and attaches read-only policy",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-39b36a079edc69e6",
+        "ev-8ff2de7afbb2665d"
+      ],
+      "onset": "2026-11-03T15:01:20.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-PIPELINE-2": {
+      "title": "Pipeline creates role and attaches read-only policy",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-2cd2ebd56135b0c8",
+        "ev-6e07597474560c43"
+      ],
+      "onset": "2026-11-03T15:03:37.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-PIPELINE-3": {
+      "title": "Pipeline creates role and attaches read-only policy",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-47d7a6758b177f3c",
+        "ev-78d3b93e48582b66"
+      ],
+      "onset": "2026-11-03T15:05:54.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-PIPELINE-4": {
+      "title": "Pipeline creates role and attaches read-only policy",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-cb9bd7dc95a71324",
+        "ev-1cc406a40d992aae"
+      ],
+      "onset": "2026-11-03T15:08:11.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-PIPELINE-5": {
+      "title": "Pipeline creates role and attaches read-only policy",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-74ec39eb7cc96ca3",
+        "ev-8462570e5cfd3b45"
+      ],
+      "onset": "2026-11-03T15:10:28.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-POLICY-1": {
+      "title": "Approved firewall policy change with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-74b3701d01d93c07"
+      ],
+      "onset": "2026-11-03T15:12:45.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-POLICY-2": {
+      "title": "Approved firewall policy change with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-75cef4638c2a22c2"
+      ],
+      "onset": "2026-11-03T15:15:02.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-POLICY-3": {
+      "title": "Approved firewall policy change with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-d5f4678896657156"
+      ],
+      "onset": "2026-11-03T15:17:19.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-POLICY-4": {
+      "title": "Approved firewall policy change with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-083ae53b59f82be7"
+      ],
+      "onset": "2026-11-03T15:19:36.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    },
+    "HB-POLICY-5": {
+      "title": "Approved firewall policy change with change id",
+      "category": "hard_benign",
+      "expected_rules": [],
+      "event_ids": [
+        "ev-4c23ee83058a9e47"
+      ],
+      "onset": "2026-11-03T15:21:53.000Z",
+      "evasive": false,
+      "params": {
+        "note": ""
+      },
+      "response": null
+    }
+  },
+  "delivery": {
+    "duplicates_injected": 322,
+    "reordered": 309,
+    "malformed_injected": 24
+  }
+}

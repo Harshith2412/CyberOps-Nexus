@@ -1,0 +1,32 @@
+{
+  "nuclei": [
+    {
+      "template-id": "CVE-2023-44487",
+      "host": "srv-web-01",
+      "ip": "10.30.0.19",
+      "timestamp": "2026-10-30T00:00:00.000Z",
+      "info": {
+        "name": "HTTP/2 Rapid Reset (synthetic finding)",
+        "severity": "high",
+        "classification": {
+          "cve-id": [
+            "cve-2023-44487"
+          ],
+          "cvss-score": 7.5
+        }
+      }
+    },
+    {
+      "template-id": "tech-detect",
+      "host": "srv-web-02",
+      "ip": "10.30.0.20",
+      "timestamp": "2026-10-30T00:00:00.000Z",
+      "info": {
+        "name": "nginx version disclosure",
+        "severity": "info"
+      }
+    }
+  ],
+  "greenbone_xml": "<report><results><result><host>10.20.0.11</host><nvt><name>OpenSSH synthetic weak config</name><refs><ref type='cve' id='CVE-2023-48795'/></refs></nvt><severity>5.9</severity></result><result><host>10.20.0.13</host><nvt><name>PostgreSQL synthetic outdated minor</name><refs><ref type='cve' id='CVE-2024-0985'/></refs></nvt><severity>8.0</severity></result></results></report>",
+  "scanned_at": "2026-10-31T00:00:00.000Z"
+}

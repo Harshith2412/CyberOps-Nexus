@@ -1,0 +1,1689 @@
+{
+  "dev": {
+    "SCN-01": {
+      "title": "Authentication failure threshold",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-001"
+      ],
+      "fired_rules": [
+        "NX-A-001"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-001"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:07:00.000Z",
+      "first_detection_watermark": "2026-11-03T08:08:20.000Z",
+      "mttd_sim_seconds": 80.0
+    },
+    "SCN-02": {
+      "title": "Failures distributed across test identities",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-002"
+      ],
+      "fired_rules": [
+        "NX-A-002"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-002"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:14:00.000Z",
+      "first_detection_watermark": "2026-11-03T08:15:15.000Z",
+      "mttd_sim_seconds": 75.0
+    },
+    "SCN-03": {
+      "title": "Failure burst followed by successful authentication",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-003",
+        "NX-A-001",
+        "NX-A-008"
+      ],
+      "fired_rules": [
+        "NX-A-001",
+        "NX-A-003",
+        "NX-A-008"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-003",
+        "NX-A-001",
+        "NX-A-008"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:21:00.000Z",
+      "first_detection_watermark": "2026-11-03T08:21:48.000Z",
+      "mttd_sim_seconds": 48.0
+    },
+    "SCN-04": {
+      "title": "Disabled test account access denied",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-004"
+      ],
+      "fired_rules": [
+        "NX-A-004"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-004"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:28:00.000Z",
+      "first_detection_watermark": "2026-11-03T08:28:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-05": {
+      "title": "Unapproved privileged membership detected",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-005"
+      ],
+      "fired_rules": [
+        "NX-A-005"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-005"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:35:00.000Z",
+      "first_detection_watermark": "2026-11-03T08:35:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-06": {
+      "title": "Unexpected authentication source detected",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-008"
+      ],
+      "fired_rules": [
+        "NX-A-008"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-008"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:42:00.000Z",
+      "first_detection_watermark": "2026-11-03T08:42:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-07": {
+      "title": "Concurrent session anomaly identified",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-009"
+      ],
+      "fired_rules": [
+        "NX-A-008",
+        "NX-A-009"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-009"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:49:00.000Z",
+      "first_detection_watermark": "2026-11-03T08:49:40.000Z",
+      "mttd_sim_seconds": 40.0
+    },
+    "SCN-08": {
+      "title": "Expired privileged access grant detected",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-011"
+      ],
+      "fired_rules": [
+        "NX-A-011"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-011"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:56:00.000Z",
+      "first_detection_watermark": "2026-11-03T08:56:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-09": {
+      "title": "Unapproved benign test process observed",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-011"
+      ],
+      "fired_rules": [
+        "NX-B-011"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-011"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:03:00.000Z",
+      "first_detection_watermark": "2026-11-03T09:03:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-10": {
+      "title": "Synthetic unusual parent-child process event",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-012"
+      ],
+      "fired_rules": [
+        "NX-B-011",
+        "NX-B-012"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-012"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:10:00.000Z",
+      "first_detection_watermark": "2026-11-03T09:10:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-11": {
+      "title": "Designated test file integrity change",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-020"
+      ],
+      "fired_rules": [
+        "NX-B-020"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-020"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:17:00.000Z",
+      "first_detection_watermark": "2026-11-03T09:17:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-12": {
+      "title": "Synthetic unauthorized service modification event",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-015"
+      ],
+      "fired_rules": [
+        "NX-B-015"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-015"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:24:00.000Z",
+      "first_detection_watermark": "2026-11-03T09:24:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-13": {
+      "title": "Synthetic scheduled-task configuration deviation",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-014"
+      ],
+      "fired_rules": [
+        "NX-B-014"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-014"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:31:00.000Z",
+      "first_detection_watermark": "2026-11-03T09:31:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-14": {
+      "title": "Test security agent heartbeat interruption",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-I-082"
+      ],
+      "fired_rules": [
+        "NX-I-082"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-I-082"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:38:00.000Z",
+      "first_detection_watermark": "2026-11-03T09:50:55.788Z",
+      "mttd_sim_seconds": 775.8
+    },
+    "SCN-15": {
+      "title": "Unauthorized test configuration change",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-017"
+      ],
+      "fired_rules": [
+        "NX-B-017"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-017"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:45:00.000Z",
+      "first_detection_watermark": "2026-11-03T09:45:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-16": {
+      "title": "Endpoint quarantine state transition verified",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-012"
+      ],
+      "fired_rules": [
+        "NX-B-011",
+        "NX-B-012"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-012"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:52:00.000Z",
+      "first_detection_watermark": "2026-11-03T09:52:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-17": {
+      "title": "Repeated denied network connection events",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-022"
+      ],
+      "fired_rules": [
+        "NX-C-022"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-022"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:59:00.000Z",
+      "first_detection_watermark": "2026-11-03T10:00:54.000Z",
+      "mttd_sim_seconds": 114.0
+    },
+    "SCN-18": {
+      "title": "Cross-zone access denial",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-029"
+      ],
+      "fired_rules": [
+        "NX-C-029",
+        "NX-J-095"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-029"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:06:00.000Z",
+      "first_detection_watermark": "2026-11-03T10:06:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-19": {
+      "title": "Synthetic unusual DNS activity",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-027",
+        "NX-C-025"
+      ],
+      "fired_rules": [
+        "NX-C-025",
+        "NX-C-027"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-027",
+        "NX-C-025"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:13:00.000Z",
+      "first_detection_watermark": "2026-11-03T10:13:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-20": {
+      "title": "Synthetic intelligence indicator match",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-028"
+      ],
+      "fired_rules": [
+        "NX-C-028"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-028"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:20:00.000Z",
+      "first_detection_watermark": "2026-11-03T10:20:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-21": {
+      "title": "Unusual internal connection pattern",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-023"
+      ],
+      "fired_rules": [
+        "NX-C-023",
+        "NX-C-026"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-023"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:27:00.000Z",
+      "first_detection_watermark": "2026-11-03T10:27:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-22": {
+      "title": "Unexpected test VPN access",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-030"
+      ],
+      "fired_rules": [
+        "NX-A-008",
+        "NX-C-030"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-030"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:34:00.000Z",
+      "first_detection_watermark": "2026-11-03T10:34:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-23": {
+      "title": "Simulated unauthorized IAM role modification",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-D-032"
+      ],
+      "fired_rules": [
+        "NX-D-032"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-D-032"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:41:00.000Z",
+      "first_detection_watermark": "2026-11-03T10:41:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-24": {
+      "title": "Simulated inactive access key usage",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-D-035"
+      ],
+      "fired_rules": [
+        "NX-D-035"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-D-035"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:48:00.000Z",
+      "first_detection_watermark": "2026-11-03T10:48:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-25": {
+      "title": "Simulated cloud resource public exposure",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-E-041"
+      ],
+      "fired_rules": [
+        "NX-E-041"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-E-041"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:55:00.000Z",
+      "first_detection_watermark": "2026-11-03T10:55:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-26": {
+      "title": "Simulated cloud audit logging interruption",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-E-044"
+      ],
+      "fired_rules": [
+        "NX-E-044"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-E-044"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:02:00.000Z",
+      "first_detection_watermark": "2026-11-03T11:02:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-27": {
+      "title": "Simulated unauthorized security group modification",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-E-042"
+      ],
+      "fired_rules": [
+        "NX-E-042"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-E-042"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:09:00.000Z",
+      "first_detection_watermark": "2026-11-03T11:09:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-28": {
+      "title": "Simulated unusual cloud API activity",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-D-036"
+      ],
+      "fired_rules": [
+        "NX-D-036"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-D-036"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:16:00.000Z",
+      "first_detection_watermark": "2026-11-03T11:19:45.000Z",
+      "mttd_sim_seconds": 225.0
+    },
+    "SCN-29": {
+      "title": "Unapproved test image admission rejected",
+      "category": "kubernetes",
+      "evasive": false,
+      "expected_rules": [
+        "NX-F-051"
+      ],
+      "fired_rules": [
+        "NX-F-051"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-F-051"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:23:00.000Z",
+      "first_detection_watermark": "2026-11-03T11:23:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-30": {
+      "title": "Prohibited privileged workload fixture rejected",
+      "category": "kubernetes",
+      "evasive": false,
+      "expected_rules": [
+        "NX-F-052"
+      ],
+      "fired_rules": [
+        "NX-F-052"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-F-052"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:30:00.000Z",
+      "first_detection_watermark": "2026-11-03T11:30:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-31": {
+      "title": "Synthetic unexpected workload runtime event",
+      "category": "kubernetes",
+      "evasive": false,
+      "expected_rules": [
+        "NX-F-055"
+      ],
+      "fired_rules": [
+        "NX-B-012",
+        "NX-F-055"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-F-055"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:37:00.000Z",
+      "first_detection_watermark": "2026-11-03T11:37:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-32": {
+      "title": "Unauthorized test service account request denied",
+      "category": "kubernetes",
+      "evasive": false,
+      "expected_rules": [
+        "NX-F-058"
+      ],
+      "fired_rules": [
+        "NX-F-058"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-F-058"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:44:00.000Z",
+      "first_detection_watermark": "2026-11-03T11:44:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-33": {
+      "title": "Unexpected workload network communication detected",
+      "category": "kubernetes",
+      "evasive": false,
+      "expected_rules": [
+        "NX-F-059"
+      ],
+      "fired_rules": [
+        "NX-C-026",
+        "NX-F-059"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-F-059"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:51:00.000Z",
+      "first_detection_watermark": "2026-11-03T11:51:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-34": {
+      "title": "Repeated unsuccessful API authentication",
+      "category": "application",
+      "evasive": false,
+      "expected_rules": [
+        "NX-G-061"
+      ],
+      "fired_rules": [
+        "NX-G-061"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-G-061"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:58:00.000Z",
+      "first_detection_watermark": "2026-11-03T11:58:56.000Z",
+      "mttd_sim_seconds": 56.0
+    },
+    "SCN-35": {
+      "title": "Cross-tenant application access denied",
+      "category": "application",
+      "evasive": false,
+      "expected_rules": [
+        "NX-G-063"
+      ],
+      "fired_rules": [
+        "NX-G-063"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-G-063"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:05:00.000Z",
+      "first_detection_watermark": "2026-11-03T12:06:20.000Z",
+      "mttd_sim_seconds": 80.0
+    },
+    "SCN-36": {
+      "title": "Abnormal synthetic document export activity",
+      "category": "data",
+      "evasive": false,
+      "expected_rules": [
+        "NX-H-074"
+      ],
+      "fired_rules": [
+        "NX-H-074"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-H-074"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:12:00.000Z",
+      "first_detection_watermark": "2026-11-03T12:25:30.000Z",
+      "mttd_sim_seconds": 810.0
+    },
+    "SCN-37": {
+      "title": "Sensitive-data canary event detected",
+      "category": "data",
+      "evasive": false,
+      "expected_rules": [
+        "NX-H-072"
+      ],
+      "fired_rules": [
+        "NX-H-072"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-H-072"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:19:00.000Z",
+      "first_detection_watermark": "2026-11-03T12:19:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-38": {
+      "title": "Identity anomaly correlated with privilege change (end-to-end demo)",
+      "category": "multi_source",
+      "evasive": false,
+      "expected_rules": [
+        "NX-J-091",
+        "NX-A-003",
+        "NX-A-005",
+        "NX-A-008"
+      ],
+      "fired_rules": [
+        "NX-A-001",
+        "NX-A-003",
+        "NX-A-005",
+        "NX-A-008",
+        "NX-G-070",
+        "NX-H-073",
+        "NX-J-091",
+        "NX-J-098"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-J-091",
+        "NX-A-003",
+        "NX-A-005",
+        "NX-A-008"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:26:00.000Z",
+      "first_detection_watermark": "2026-11-03T12:26:40.000Z",
+      "mttd_sim_seconds": 40.0
+    },
+    "SCN-39": {
+      "title": "Threat-intelligence match correlated with endpoint evidence",
+      "category": "multi_source",
+      "evasive": false,
+      "expected_rules": [
+        "NX-J-096",
+        "NX-C-028",
+        "NX-B-011"
+      ],
+      "fired_rules": [
+        "NX-B-011",
+        "NX-C-025",
+        "NX-C-028",
+        "NX-J-094",
+        "NX-J-096"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-J-096",
+        "NX-C-028",
+        "NX-B-011"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:33:00.000Z",
+      "first_detection_watermark": "2026-11-03T12:33:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-40": {
+      "title": "Vulnerability finding correlated with suspicious asset activity",
+      "category": "multi_source",
+      "evasive": false,
+      "expected_rules": [
+        "NX-J-095",
+        "NX-B-020"
+      ],
+      "fired_rules": [
+        "NX-B-011",
+        "NX-B-020",
+        "NX-J-095"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-J-095",
+        "NX-B-020"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:40:00.000Z",
+      "first_detection_watermark": "2026-11-03T12:40:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-41": {
+      "title": "Approved containment followed by recovery verification",
+      "category": "multi_source",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-028"
+      ],
+      "fired_rules": [
+        "NX-C-028"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-028"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:47:00.000Z",
+      "first_detection_watermark": "2026-11-03T12:47:00.000Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-42": {
+      "title": "Response failure followed by safe rollback or escalation",
+      "category": "multi_source",
+      "evasive": false,
+      "expected_rules": [
+        "NX-D-035"
+      ],
+      "fired_rules": [
+        "NX-D-035"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-D-035"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:54:00.000Z",
+      "first_detection_watermark": "2026-11-03T12:54:00.000Z",
+      "mttd_sim_seconds": 0.0
+    }
+  },
+  "heldout": {
+    "SCN-01": {
+      "title": "Authentication failure threshold",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-001"
+      ],
+      "fired_rules": [
+        "NX-A-001"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-001"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:06:24.691Z",
+      "first_detection_watermark": "2026-11-03T08:07:44.691Z",
+      "mttd_sim_seconds": 80.0
+    },
+    "SCN-02": {
+      "title": "Failures distributed across test identities",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-002"
+      ],
+      "fired_rules": [
+        "NX-A-002"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-002"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:14:54.353Z",
+      "first_detection_watermark": "2026-11-03T08:16:09.353Z",
+      "mttd_sim_seconds": 75.0
+    },
+    "SCN-03": {
+      "title": "Failure burst followed by successful authentication",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-003",
+        "NX-A-001",
+        "NX-A-008"
+      ],
+      "fired_rules": [
+        "NX-A-001",
+        "NX-A-003",
+        "NX-A-008"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-003",
+        "NX-A-001",
+        "NX-A-008"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:21:46.984Z",
+      "first_detection_watermark": "2026-11-03T08:22:34.984Z",
+      "mttd_sim_seconds": 48.0
+    },
+    "SCN-04": {
+      "title": "Disabled test account access denied",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-004"
+      ],
+      "fired_rules": [
+        "NX-A-004"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-004"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:30:23.875Z",
+      "first_detection_watermark": "2026-11-03T08:30:23.875Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-05": {
+      "title": "Unapproved privileged membership detected",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-005"
+      ],
+      "fired_rules": [
+        "NX-A-005"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-005"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:38:13.638Z",
+      "first_detection_watermark": "2026-11-03T08:38:13.638Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-06": {
+      "title": "Unexpected authentication source detected",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-008"
+      ],
+      "fired_rules": [
+        "NX-A-008"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-008"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:44:47.921Z",
+      "first_detection_watermark": "2026-11-03T08:44:49.188Z",
+      "mttd_sim_seconds": 1.3
+    },
+    "SCN-07": {
+      "title": "Concurrent session anomaly identified",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-009"
+      ],
+      "fired_rules": [
+        "NX-A-008",
+        "NX-A-009"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-009"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:51:13.276Z",
+      "first_detection_watermark": "2026-11-03T08:51:53.276Z",
+      "mttd_sim_seconds": 40.0
+    },
+    "SCN-08": {
+      "title": "Expired privileged access grant detected",
+      "category": "identity",
+      "evasive": false,
+      "expected_rules": [
+        "NX-A-011"
+      ],
+      "fired_rules": [
+        "NX-A-011"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-A-011"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T08:57:44.760Z",
+      "first_detection_watermark": "2026-11-03T08:57:53.639Z",
+      "mttd_sim_seconds": 8.9
+    },
+    "SCN-09": {
+      "title": "Unapproved benign test process observed",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-011"
+      ],
+      "fired_rules": [
+        "NX-B-011"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-011"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:05:19.031Z",
+      "first_detection_watermark": "2026-11-03T09:05:19.031Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-10": {
+      "title": "Synthetic unusual parent-child process event",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-012"
+      ],
+      "fired_rules": [
+        "NX-B-011",
+        "NX-B-012"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-012"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:13:17.632Z",
+      "first_detection_watermark": "2026-11-03T09:13:17.632Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-11": {
+      "title": "Designated test file integrity change",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-020"
+      ],
+      "fired_rules": [
+        "NX-B-020"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-020"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:19:54.784Z",
+      "first_detection_watermark": "2026-11-03T09:19:54.784Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-12": {
+      "title": "Synthetic unauthorized service modification event",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-015"
+      ],
+      "fired_rules": [
+        "NX-B-015"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-015"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:26:53.265Z",
+      "first_detection_watermark": "2026-11-03T09:26:53.265Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-13": {
+      "title": "Synthetic scheduled-task configuration deviation",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-014"
+      ],
+      "fired_rules": [
+        "NX-B-014",
+        "NX-J-094"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-014"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:34:56.799Z",
+      "first_detection_watermark": "2026-11-03T09:34:56.799Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-14": {
+      "title": "Test security agent heartbeat interruption",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-I-082"
+      ],
+      "fired_rules": [
+        "NX-I-082"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-I-082"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:41:36.912Z",
+      "first_detection_watermark": "2026-11-03T09:58:38.578Z",
+      "mttd_sim_seconds": 1021.7
+    },
+    "SCN-15": {
+      "title": "Unauthorized test configuration change",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-017"
+      ],
+      "fired_rules": [
+        "NX-B-017",
+        "NX-J-094"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-017"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:50:01.091Z",
+      "first_detection_watermark": "2026-11-03T09:50:01.091Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-16": {
+      "title": "Endpoint quarantine state transition verified",
+      "category": "endpoint",
+      "evasive": false,
+      "expected_rules": [
+        "NX-B-012"
+      ],
+      "fired_rules": [
+        "NX-B-011",
+        "NX-B-012"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-B-012"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T09:57:28.594Z",
+      "first_detection_watermark": "2026-11-03T09:57:28.594Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-17": {
+      "title": "Repeated denied network connection events",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-022"
+      ],
+      "fired_rules": [
+        "NX-C-022"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-022"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:06:05.066Z",
+      "first_detection_watermark": "2026-11-03T10:07:59.066Z",
+      "mttd_sim_seconds": 114.0
+    },
+    "SCN-18": {
+      "title": "Cross-zone access denial",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-029"
+      ],
+      "fired_rules": [
+        "NX-C-029",
+        "NX-J-095"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-029"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:13:43.357Z",
+      "first_detection_watermark": "2026-11-03T10:13:43.357Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-19": {
+      "title": "Synthetic unusual DNS activity",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-027",
+        "NX-C-025"
+      ],
+      "fired_rules": [
+        "NX-C-025",
+        "NX-C-027",
+        "NX-J-094"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-027",
+        "NX-C-025"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:20:27.817Z",
+      "first_detection_watermark": "2026-11-03T10:20:27.817Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-20": {
+      "title": "Synthetic intelligence indicator match",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-028"
+      ],
+      "fired_rules": [
+        "NX-C-028"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-028"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:27:45.396Z",
+      "first_detection_watermark": "2026-11-03T10:27:45.396Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-21": {
+      "title": "Unusual internal connection pattern",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-023"
+      ],
+      "fired_rules": [
+        "NX-C-023",
+        "NX-C-026",
+        "NX-J-094"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-023"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:34:38.480Z",
+      "first_detection_watermark": "2026-11-03T10:34:38.480Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-22": {
+      "title": "Unexpected test VPN access",
+      "category": "network",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-030"
+      ],
+      "fired_rules": [
+        "NX-A-008",
+        "NX-C-030"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-030"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:41:52.361Z",
+      "first_detection_watermark": "2026-11-03T10:41:52.361Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-23": {
+      "title": "Simulated unauthorized IAM role modification",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-D-032"
+      ],
+      "fired_rules": [
+        "NX-D-032"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-D-032"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:49:16.893Z",
+      "first_detection_watermark": "2026-11-03T10:49:16.893Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-24": {
+      "title": "Simulated inactive access key usage",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-D-035"
+      ],
+      "fired_rules": [
+        "NX-D-035"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-D-035"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T10:55:46.766Z",
+      "first_detection_watermark": "2026-11-03T10:55:46.766Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-25": {
+      "title": "Simulated cloud resource public exposure",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-E-041"
+      ],
+      "fired_rules": [
+        "NX-E-041"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-E-041"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:04:21.807Z",
+      "first_detection_watermark": "2026-11-03T11:04:21.807Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-26": {
+      "title": "Simulated cloud audit logging interruption",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-E-044"
+      ],
+      "fired_rules": [
+        "NX-E-044"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-E-044"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:11:25.887Z",
+      "first_detection_watermark": "2026-11-03T11:11:25.887Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-27": {
+      "title": "Simulated unauthorized security group modification",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-E-042"
+      ],
+      "fired_rules": [
+        "NX-E-042"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-E-042"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:17:50.220Z",
+      "first_detection_watermark": "2026-11-03T11:17:50.220Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-28": {
+      "title": "Simulated unusual cloud API activity",
+      "category": "cloud",
+      "evasive": false,
+      "expected_rules": [
+        "NX-D-036"
+      ],
+      "fired_rules": [
+        "NX-D-036"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-D-036"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:25:15.783Z",
+      "first_detection_watermark": "2026-11-03T11:29:00.783Z",
+      "mttd_sim_seconds": 225.0
+    },
+    "SCN-29": {
+      "title": "Unapproved test image admission rejected",
+      "category": "kubernetes",
+      "evasive": false,
+      "expected_rules": [
+        "NX-F-051"
+      ],
+      "fired_rules": [
+        "NX-F-051"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-F-051"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:33:50.514Z",
+      "first_detection_watermark": "2026-11-03T11:33:50.514Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-30": {
+      "title": "Prohibited privileged workload fixture rejected",
+      "category": "kubernetes",
+      "evasive": false,
+      "expected_rules": [
+        "NX-F-052"
+      ],
+      "fired_rules": [
+        "NX-F-052"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-F-052"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:41:09.195Z",
+      "first_detection_watermark": "2026-11-03T11:41:14.553Z",
+      "mttd_sim_seconds": 5.4
+    },
+    "SCN-31": {
+      "title": "Synthetic unexpected workload runtime event",
+      "category": "kubernetes",
+      "evasive": false,
+      "expected_rules": [
+        "NX-F-055"
+      ],
+      "fired_rules": [
+        "NX-B-012",
+        "NX-F-055"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-F-055"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:49:08.037Z",
+      "first_detection_watermark": "2026-11-03T11:49:08.037Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-32": {
+      "title": "Unauthorized test service account request denied",
+      "category": "kubernetes",
+      "evasive": false,
+      "expected_rules": [
+        "NX-F-058"
+      ],
+      "fired_rules": [
+        "NX-F-058"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-F-058"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T11:56:58.755Z",
+      "first_detection_watermark": "2026-11-03T11:56:58.755Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-33": {
+      "title": "Unexpected workload network communication detected",
+      "category": "kubernetes",
+      "evasive": false,
+      "expected_rules": [
+        "NX-F-059"
+      ],
+      "fired_rules": [
+        "NX-C-026",
+        "NX-F-059"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-F-059"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:03:49.050Z",
+      "first_detection_watermark": "2026-11-03T12:03:49.050Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-34": {
+      "title": "Repeated unsuccessful API authentication",
+      "category": "application",
+      "evasive": true,
+      "expected_rules": [
+        "NX-G-061"
+      ],
+      "fired_rules": [],
+      "detected": false,
+      "expected_detected": [],
+      "missed_expected": [
+        "NX-G-061"
+      ],
+      "onset": "2026-11-03T12:11:29.229Z",
+      "first_detection_watermark": null,
+      "mttd_sim_seconds": null
+    },
+    "SCN-35": {
+      "title": "Cross-tenant application access denied",
+      "category": "application",
+      "evasive": false,
+      "expected_rules": [
+        "NX-G-063"
+      ],
+      "fired_rules": [
+        "NX-G-063"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-G-063"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:19:40.077Z",
+      "first_detection_watermark": "2026-11-03T12:21:00.077Z",
+      "mttd_sim_seconds": 80.0
+    },
+    "SCN-36": {
+      "title": "Abnormal synthetic document export activity",
+      "category": "data",
+      "evasive": false,
+      "expected_rules": [
+        "NX-H-074"
+      ],
+      "fired_rules": [
+        "NX-H-074"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-H-074"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:26:47.051Z",
+      "first_detection_watermark": "2026-11-03T12:40:17.051Z",
+      "mttd_sim_seconds": 810.0
+    },
+    "SCN-37": {
+      "title": "Sensitive-data canary event detected",
+      "category": "data",
+      "evasive": false,
+      "expected_rules": [
+        "NX-H-072"
+      ],
+      "fired_rules": [
+        "NX-H-072",
+        "NX-H-073"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-H-072"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:33:32.021Z",
+      "first_detection_watermark": "2026-11-03T12:33:32.021Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-38": {
+      "title": "Identity anomaly correlated with privilege change (end-to-end demo)",
+      "category": "multi_source",
+      "evasive": false,
+      "expected_rules": [
+        "NX-J-091",
+        "NX-A-003",
+        "NX-A-005",
+        "NX-A-008"
+      ],
+      "fired_rules": [
+        "NX-A-001",
+        "NX-A-003",
+        "NX-A-005",
+        "NX-A-008",
+        "NX-G-070",
+        "NX-H-073",
+        "NX-J-091",
+        "NX-J-098"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-J-091",
+        "NX-A-003",
+        "NX-A-005",
+        "NX-A-008"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:41:50.015Z",
+      "first_detection_watermark": "2026-11-03T12:33:32.021Z",
+      "mttd_sim_seconds": -498.0
+    },
+    "SCN-39": {
+      "title": "Threat-intelligence match correlated with endpoint evidence",
+      "category": "multi_source",
+      "evasive": false,
+      "expected_rules": [
+        "NX-J-096",
+        "NX-C-028",
+        "NX-B-011"
+      ],
+      "fired_rules": [
+        "NX-B-011",
+        "NX-C-025",
+        "NX-C-028",
+        "NX-J-094",
+        "NX-J-096"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-J-096",
+        "NX-C-028",
+        "NX-B-011"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:49:52.071Z",
+      "first_detection_watermark": "2026-11-03T12:49:52.071Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-40": {
+      "title": "Vulnerability finding correlated with suspicious asset activity",
+      "category": "multi_source",
+      "evasive": false,
+      "expected_rules": [
+        "NX-J-095",
+        "NX-B-020"
+      ],
+      "fired_rules": [
+        "NX-B-011",
+        "NX-B-020",
+        "NX-J-095"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-J-095",
+        "NX-B-020"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T12:58:06.598Z",
+      "first_detection_watermark": "2026-11-03T12:58:06.598Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-41": {
+      "title": "Approved containment followed by recovery verification",
+      "category": "multi_source",
+      "evasive": false,
+      "expected_rules": [
+        "NX-C-028"
+      ],
+      "fired_rules": [
+        "NX-C-028"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-C-028"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T13:04:40.486Z",
+      "first_detection_watermark": "2026-11-03T13:04:40.486Z",
+      "mttd_sim_seconds": 0.0
+    },
+    "SCN-42": {
+      "title": "Response failure followed by safe rollback or escalation",
+      "category": "multi_source",
+      "evasive": false,
+      "expected_rules": [
+        "NX-D-035"
+      ],
+      "fired_rules": [
+        "NX-D-035"
+      ],
+      "detected": true,
+      "expected_detected": [
+        "NX-D-035"
+      ],
+      "missed_expected": [],
+      "onset": "2026-11-03T13:11:28.991Z",
+      "first_detection_watermark": "2026-11-03T13:11:28.991Z",
+      "mttd_sim_seconds": 0.0
+    }
+  }
+}

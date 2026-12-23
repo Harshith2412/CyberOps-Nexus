@@ -1,0 +1,54 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "term": {
+              "event_category": "iam"
+            }
+          },
+          {
+            "term": {
+              "event_type": "group_member_added"
+            }
+          },
+          {
+            "terms": {
+              "attributes.group": [
+                "Administrators",
+                "Domain Admins",
+                "Enterprise Admins",
+                "Schema Admins",
+                "sudo",
+                "wheel"
+              ]
+            }
+          }
+        ],
+        "must_not": []
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "multi_terms": {
+          "terms": [
+            {
+              "field": "attributes.group"
+            },
+            {
+              "field": "user_id"
+            }
+          ],
+          "min_doc_count": 1,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [],
+  "fully_translatable": true,
+  "verification_class": "NOT_RUN"
+}

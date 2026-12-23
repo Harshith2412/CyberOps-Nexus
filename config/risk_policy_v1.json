@@ -1,0 +1,28 @@
+{
+  "policy_id": "risk-policy",
+  "version": 1,
+  "status": "active",
+  "note": "Weights are engineering judgements chosen for explainability, NOT statistically validated.",
+  "weights": {
+    "detection_severity": 0.22,
+    "detection_confidence": 0.14,
+    "asset_criticality": 0.16,
+    "identity_privilege": 0.10,
+    "network_exposure": 0.06,
+    "threat_intelligence": 0.10,
+    "vulnerability_exposure": 0.07,
+    "correlation_strength": 0.10,
+    "business_impact": 0.05
+  },
+  "maps": {
+    "severity": {"info": 0.05, "low": 0.25, "medium": 0.5, "high": 0.75, "critical": 1.0},
+    "criticality": {"low": 0.25, "medium": 0.5, "high": 0.75, "critical": 1.0},
+    "privilege": {"privileged": 1.0, "service": 0.6, "cloud_iam": 0.6, "employee": 0.3},
+    "exposure": {"internal": 0.3, "dmz": 0.7, "internet": 1.0},
+    "department_impact": {"Finance": 1.0, "Human Resources": 0.9, "Information Technology": 0.8,
+                          "Security Operations": 0.8, "Engineering": 0.6, "Customer Support": 0.6, "Operations": 0.5}
+  },
+  "missing_value": 0.5,
+  "correlation_saturation_rules": 4,
+  "thresholds": {"low": 0, "medium": 40, "high": 60, "critical": 80}
+}

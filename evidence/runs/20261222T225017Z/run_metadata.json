@@ -1,0 +1,13 @@
+{
+  "run": "20261222T225017Z",
+  "git": null,
+  "variants": [
+    "dev",
+    "heldout"
+  ],
+  "seeds": {
+    "dev": 1337,
+    "heldout": 9001
+  },
+  "step_seconds_modeled": 120
+}

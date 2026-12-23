@@ -1,0 +1,25 @@
+title: Modification of cloud identity security controls
+id: 89a771ba-c58e-52ac-9e76-f8c5d2f726b9
+status: experimental
+description: MFA device deactivation or account password policy change/deletion.
+references:
+- nexus:NX-D-040
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1556.006
+logsource:
+  product: nexus_ncse
+  category: cloud
+detection:
+  selection:
+    cloud_action:
+    - DeactivateMFADevice
+    - DeleteVirtualMFADevice
+    - UpdateAccountPasswordPolicy
+    - DeleteAccountPasswordPolicy
+    outcome: success
+  condition: selection
+falsepositives:
+- Device replacement workflows.
+level: high

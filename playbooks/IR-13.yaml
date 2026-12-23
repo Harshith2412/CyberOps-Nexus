@@ -1,0 +1,62 @@
+id: IR-13
+title: Unexpected cloud public exposure
+version: 1
+domain: cloud
+1_trigger_criteria:
+  rules:
+  - NX-E-041
+  - NX-E-042
+  - NX-E-043
+  - NX-E-045
+  - NX-E-046
+  - NX-E-048
+  - NX-E-049
+  - NX-E-050
+  - NX-J-097
+  also: Analyst escalation or hunt finding in the same domain.
+2_initial_triage:
+- Confirm alert is not a known false positive or suppressed change
+- Check asset criticality and identity privilege (SOAR-01/03)
+- Review risk score explanation
+- Assign owner (SOAR-07)
+3_required_evidence:
+- resource configuration before/after
+- access logs during exposure
+- actor
+- alert bundle hashed by SOAR-19
+4_investigation_steps:
+- Determine exposure window
+- Check access logs for external reads
+5_severity_classification:
+  critical: privileged identity, critical asset, confirmed data access, or correlated J-rule
+  high: confirmed malicious activity on non-critical asset
+  medium: suspicious, unconfirmed
+  low: policy deviation without malicious indicators
+6_business_impact: Data exposure and regulatory impact.
+7_containment_options:
+- SOAR-17 exposure remediation
+8_required_approval: Independent approver (role 'approver', not the requester); approval expires after 30 minutes.
+  Indicator-based justification requires an active indicator with confidence >= 80.
+9_remediation: Remove the root cause in the cloud domain via approved change; update baselines/allowlists only with
+  justification.
+10_recovery: Reverse temporary containment (inverse operation) once remediation is verified; restore service.
+11_independent_verification: SOAR-20 re-observes target state through an independent read path; a different analyst
+  signs off.
+12_escalation_criteria:
+- Response job ends rolled_back/escalated
+- Scope includes privileged identities or critical assets
+- Evidence of data leaving the organisation
+- Approval not obtainable within SLA
+13_evidence_preservation: Collect via evidence service (SHA-256, write-once storage, chain of custody); verify hashes
+  before export.
+14_closure_criteria:
+- disposition recorded
+- '>=1 evidence record'
+- verification passed (true positive)
+- or authorized escalated closure by administrator with justification
+15_post_incident_review:
+- timeline review
+- detection gaps
+- SOAR-22 hardening recommendations (proposed, not auto-applied)
+- rule tuning notes
+verification_class: SIMULATED

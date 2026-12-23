@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberOps Nexus — Security operations</title>
+<style>
+:root{
+  --ink:#1d2733; --ink-2:#4b5b6b; --line:#d5dde5; --paper:#f3f6f9; --panel:#ffffff;
+  --sim:#6d4fc2; --live:#1f8a4c; --contract:#2867b2; --blocked:#8a94a0; --failed:#b3261e;
+  --sev-low:#5f7d95; --sev-medium:#b7791f; --sev-high:#c2410c; --sev-critical:#a51d2d;
+  font-family:"IBM Plex Sans","Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-size:15px;line-height:1.45}
+header{display:flex;align-items:baseline;gap:1.5rem;padding:1rem 1.5rem;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:1.15rem;margin:0;font-weight:600;letter-spacing:.01em}
+header .who{margin-left:auto;color:var(--ink-2);font-size:.9rem}
+select,button,input{font:inherit;color:inherit}
+button{border:1px solid var(--line);background:var(--panel);padding:.3rem .7rem;border-radius:4px;cursor:pointer}
+button:hover{border-color:var(--ink-2)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--contract);outline-offset:2px}
+.layout{display:grid;grid-template-columns:200px 1fr;min-height:calc(100vh - 58px)}
+nav{border-right:1px solid var(--line);padding:1rem 0;background:var(--panel)}
+nav button{display:block;width:100%;text-align:left;border:0;border-left:3px solid transparent;border-radius:0;padding:.45rem 1.2rem}
+nav button[aria-current="page"]{border-left-color:var(--ink);font-weight:600;background:var(--paper)}
+main{padding:1.25rem 1.5rem;max-width:1200px}
+.panel{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--sim);border-radius:3px;padding:1rem 1.2rem;margin-bottom:1rem}
+.panel h2{font-size:1rem;margin:0 0 .6rem;font-weight:600}
+.panel .prov{float:right;font-size:.8rem;color:var(--ink-2)}
+.prov-LIVE_LOCAL{border-left-color:var(--live)} .prov-CONTRACT_TESTED{border-left-color:var(--contract)}
+.prov-BLOCKED,.prov-NOT_RUN{border-left-color:var(--blocked)} .prov-FAILED{border-left-color:var(--failed)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem}
+.stat{border-top:1px solid var(--line);padding-top:.4rem}
+.stat b{display:block;font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.stat span{color:var(--ink-2);font-size:.85rem}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th{text-align:left;font-weight:600;color:var(--ink-2);border-bottom:1px solid var(--line);padding:.35rem .4rem}
+td{border-bottom:1px solid #edf1f5;padding:.35rem .4rem;vertical-align:top}
+tr.click{cursor:pointer} tr.click:hover td{background:#f7f9fb}
+.sev{display:inline-block;min-width:4.5em;padding:0 .4em;border-radius:3px;color:#fff;font-size:.8rem;text-align:center}
+.sev-low{background:var(--sev-low)}.sev-medium{background:var(--sev-medium)}.sev-high{background:var(--sev-high)}.sev-critical{background:var(--sev-critical)}
+.vc{font-size:.78rem;padding:0 .35em;border:1px solid currentColor;border-radius:3px}
+.vc-SIMULATED{color:var(--sim)}.vc-LIVE_LOCAL{color:var(--live)}.vc-CONTRACT_TESTED{color:var(--contract)}
+.vc-BLOCKED,.vc-NOT_RUN{color:var(--blocked)}.vc-FAILED{color:var(--failed)}
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem}
+pre{white-space:pre-wrap;background:var(--paper);padding:.6rem;border-radius:3px;font-size:.82rem;max-height:420px;overflow:auto}
+.msg{color:var(--ink-2)} .err{color:var(--failed)}
+@media (max-width:760px){.layout{grid-template-columns:1fr}nav{display:flex;overflow-x:auto;padding:0}nav button{width:auto;border-left:0;border-bottom:3px solid transparent}nav button[aria-current="page"]{border-bottom-color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>CyberOps Nexus</h1>
+  <span class="msg">Simulation profile — fictional organisation, synthetic telemetry</span>
+  <label class="who">Signed in as
+    <select id="token" aria-label="Lab identity">
+      <option value="sim-analyst">ana.riley (analyst)</option>
+      <option value="sim-investigator" selected>inv.alex (investigator)</option>
+      <option value="sim-operator">op.jordan (operator)</option>
+      <option value="sim-approver">appr.sam (approver)</option>
+      <option value="sim-admin">admin.kim (admin)</option>
+      <option value="sim-auditor">auditor.lee (auditor)</option>
+    </select></label>
+</header>
+<div class="layout">
+<nav aria-label="Sections" id="nav"></nav>
+<main id="main" tabindex="-1"><p class="msg">Loading…</p></main>
+</div>
+<script>
+const views = ["Overview","Alerts","Incidents","Detections","Threat intel","Hunting","Forensics","Automation","Integrations"];
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sev = s => `<span class="sev sev-${esc(s)}">${esc(s)}</span>`;
+const vc = c => `<span class="vc vc-${esc(c)}">${esc(c)}</span>`;
+async function api(path, opts={}) {
+  const r = await fetch(path, {...opts, headers:{"Authorization":"Bearer "+$("#token").value,"Content-Type":"application/json",...(opts.headers||{})}});
+  const body = r.headers.get("content-type")?.includes("json") ? await r.json() : await r.text();
+  if (!r.ok) throw new Error(body?.error ? `${body.error.code}: ${body.error.message}` : r.status);
+  return body;
+}
+function panel(title, html, prov="SIMULATED") {
+  return `<section class="panel prov-${prov}"><span class="prov">${vc(prov)}</span><h2>${esc(title)}</h2>${html}</section>`;
+}
+function table(cols, rows, onclick) {
+  const id = "t"+Math.random().toString(36).slice(2);
+  setTimeout(()=>{ if(onclick) document.querySelectorAll(`#${id} tr.click`).forEach((tr,i)=>tr.onclick=()=>onclick(rows[i])); });
+  return `<table id="${id}"><thead><tr>${cols.map(c=>`<th>${esc(c[0])}</th>`).join("")}</tr></thead><tbody>${
+    rows.map(r=>`<tr class="${onclick?'click':''}">${cols.map(c=>`<td>${c[1](r)}</td>`).join("")}</tr>`).join("") ||
+    `<tr><td colspan="${cols.length}" class="msg">Nothing here yet.</td></tr>`}</tbody></table>`;
+}
+async function render(view) {
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-current", b.textContent===view?"page":"false"));
+  const m = $("#main"); m.innerHTML = `<p class="msg">Loading ${esc(view)}…</p>`;
+  try { m.innerHTML = await VIEWS[view](); } catch(e) { m.innerHTML = panel(view, `<p class="err">${esc(e.message)}</p>`, "FAILED"); }
+}
+const VIEWS = {
+  async "Overview"() {
+    const [m, integ] = await Promise.all([api("/api/v1/metrics"), api("/api/v1/integrations")]);
+    let ev = null; try { ev = await api("/api/v1/reports/evaluation"); } catch(e) {}
+    const st = (v,l)=>`<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+    const counts = {}; integ.items.forEach(i=>counts[i.verification_class]=(counts[i.verification_class]||0)+1);
+    let html = panel("Current operations", `<div class="stats">${st(m.events_ingested,"events ingested")}${st(m.alerts,"alerts")}${
+      st(m.alerts_by_severity.critical,"critical alerts")}${st(m.incidents,"incidents")}${st(m.monitored_assets,"monitored assets (modeled)")}${
+      st(m.rules_active,"active rules")}${st(m.response_jobs,"response jobs")}${st(m.events_dead_lettered,"dead-lettered events")}</div>`);
+    html += panel("Incidents by state", table([["State",r=>esc(r[0])],["Count",r=>esc(r[1])]], Object.entries(m.incidents_by_state)));
+    if (ev) { const d = ev.variants.heldout || ev.variants.dev; const s = d.sequence_level;
+      html += panel("Measured detection quality (held-out synthetic dataset)", `<div class="stats">${st(s.precision,"precision")}${st(s.recall,"recall")}${
+        st(s.f1,"F1")}${st(s.fpr,"FPR (hard-benign sequences)")}${st(d.event_level.fpr,"FPR (benign events)")}</div>
+        <p class="msg">Unit: labelled sequence. Synthetic data; not evidence of real-world performance.</p>`); }
+    html += panel("Integration verification", table([["Class",r=>vc(r[0])],["Integrations",r=>esc(r[1])]], Object.entries(counts)), "CONTRACT_TESTED");
+    return html;
+  },
+  async "Alerts"() {
+    const sevSel = window._sev || "";
+    const d = await api(`/api/v1/alerts?limit=200${sevSel?"&severity="+sevSel:""}`);
+    const f = `<div class="filters">${["","critical","high","medium","low"].map(s=>`<button onclick="window._sev='${s}';render('Alerts')">${s||"all"}</button>`).join("")}</div>`;
+    return panel(`Alerts (${d.total})`, f + table([["Severity",a=>sev(a.severity)],["Rule",a=>esc(a.rule_id)],["Name",a=>esc(a.rule_name)],
+      ["Entity",a=>esc(Object.entries(a.entities).filter(([k])=>["user_id","hostname","resource_id","workload_id"].includes(k)).map(([k,v])=>v[0]).join(", "))],
+      ["First seen",a=>esc(a.first_time)],["Source",a=>vc(a.verification_class)]], d.items, showAlert));
+  },
+  async "Incidents"() {
+    const d = await api("/api/v1/incidents?limit=200");
+    return panel(`Incidents (${d.total})`, table([["Incident",i=>esc(i.incident_id)],["Severity",i=>sev(i.severity)],["State",i=>esc(i.state)],
+      ["Title",i=>esc(i.title)],["Risk",i=>esc(i.risk?.score)],["Evidence",i=>esc(i.evidence_ids.length)]], d.items, showIncident));
+  },
+  async "Detections"() {
+    const d = await api("/api/v1/detections?limit=500");
+    return panel(`Detection rules (${d.total})`, table([["Rule",r=>esc(r.id)],["Name",r=>esc(r.name)],["Kind",r=>esc(r.kind)],
+      ["Severity",r=>sev(r.severity)],["ATT&CK",r=>esc(r.attack.join(", "))],["Status",r=>esc(r.status)],["Alerts",r=>esc(r.alerts)]], d.items, async r=>{
+        const t = await api(`/api/v1/detections/${r.id}/test`, {method:"POST"});
+        $("#main").insertAdjacentHTML("afterbegin", panel(`Validation run: ${r.id}`, `<pre>${esc(JSON.stringify(t.results,null,2))}</pre>`, "LIVE_LOCAL"));
+      }));
+  },
+  async "Threat intel"() {
+    const d = await api("/api/v1/indicators?limit=200");
+    return panel("Indicators", table([["Indicator",i=>esc(i.key)],["Confidence",i=>esc(i.confidence)],["Sources",i=>esc(i.sources.join(", "))],
+      ["Expires",i=>esc(i.expires)],["Active",i=>i.active?"yes":"no"],["Conflicts",i=>esc(i.conflicts.length)]], d.items), "CONTRACT_TESTED");
+  },
+  async "Hunting"() {
+    const d = await api("/api/v1/hunts");
+    return panel("Saved hunts (click to run)", table([["Hunt",h=>esc(h.id)],["Name",h=>esc(h.name)],["Category",h=>esc(h.category)],["Hypothesis",h=>esc(h.hypothesis)]], d.items, async h=>{
+      const r = await api(`/api/v1/hunts/${h.id}/run`, {method:"POST"});
+      $("#main").insertAdjacentHTML("afterbegin", panel(`${h.id}: ${r.matched_events} matching events, ${r.result_rows} rows`,
+        table([["Key",x=>esc(x.key)],["Count",x=>esc(x.metric)],["First",x=>esc(x.first_seen)],["Last",x=>esc(x.last_seen)]], r.rows)));
+    }));
+  },
+  async "Forensics"() {
+    const [inv, evd] = await Promise.all([api("/api/v1/investigations"), api("/api/v1/evidence")]);
+    return panel("Investigations", table([["Case",i=>esc(i.id)],["Title",i=>esc(i.title)],["Scenario",i=>esc(i.scenario)]], inv.items, async i=>{
+      const r = await api(`/api/v1/investigations/${i.id}`);
+      $("#main").insertAdjacentHTML("afterbegin", panel(`${r.investigation_id}: ${r.title}`, `<pre>${esc(JSON.stringify({...r, timeline: r.timeline.slice(0,25)},null,2))}</pre>`));
+    })) + panel("Evidence (click to verify hash)", table([["Evidence",e=>esc(e.evidence_id)],["Incident",e=>esc(e.incident_id)],["Type",e=>esc(e.evidence_type)],
+      ["SHA-256",e=>esc(e.sha256.slice(0,20))+"…"],["Integrity",e=>esc(e.integrity_verification_status)]], evd.items, async e=>{
+        const v = await api(`/api/v1/evidence/${e.evidence_id}/verify`, {method:"POST"});
+        alertBox(`${e.evidence_id}: ${v.valid ? "hash matches" : "HASH MISMATCH"}`);
+      }));
+  },
+  async "Automation"() {
+    const [wf, jobs, runs] = await Promise.all([api("/api/v1/workflows"), api("/api/v1/approvals"), api("/api/v1/workflows/runs?limit=50")]);
+    return panel("Response jobs and approvals", table([["Job",j=>esc(j.job_id)],["Operation",j=>esc(j.operation)],["Target",j=>esc(j.target)],
+      ["State",j=>esc(j.state)],["Requested by",j=>esc(j.requester)],["Approved by",j=>esc(j.approval?.by)],["Verified",j=>esc(j.verification?.passed)]], jobs.items, j=>{
+        $("#main").insertAdjacentHTML("afterbegin", panel(`Dry run and log: ${j.job_id}`, `<pre>${esc(JSON.stringify({dry_run:j.dry_run, log:j.log, rollback:j.rollback, escalation:j.escalation},null,2))}</pre>`));
+      })) + panel("Workflow catalogue", table([["Workflow",w=>esc(w.id)],["Name",w=>esc(w.name)],["Mode",w=>esc(w.kind)]], wf.items))
+      + panel("Recent workflow runs", table([["When",r=>esc(r.at)],["Workflow",r=>esc(r.workflow)],["Actor",r=>esc(r.actor)],["Status",r=>esc(r.status)]], runs.items));
+  },
+  async "Integrations"() {
+    const d = await api("/api/v1/integrations");
+    return panel("External tools and their actual verification status", table([["Tool",i=>esc(i.name)],["Module",i=>esc(i.module)],
+      ["Status",i=>vc(i.verification_class)],["How verified",i=>esc(i.verification)],["Limitations",i=>esc(i.limitations)]], d.items), "CONTRACT_TESTED");
+  },
+};
+function alertBox(text){ $("#main").insertAdjacentHTML("afterbegin", panel("Result", `<p>${esc(text)}</p>`, "LIVE_LOCAL")); }
+async function showAlert(a) {
+  const [risk] = await Promise.all([api(`/api/v1/alerts/${a.alert_id}/risk`)]);
+  $("#main").insertAdjacentHTML("afterbegin", panel(`${a.rule_id} — risk ${risk.score} (${risk.band})`,
+    table([["Component",c=>esc(c.component)],["Value",c=>esc(c.value)+(c.missing?" (missing)":"")],["Weight",c=>esc(c.weight)],["Contribution",c=>esc(c.contribution)],["Source",c=>esc(c.source)]], risk.components)
+    + `<p class="msg">${esc(risk.note)}</p>`));
+}
+async function showIncident(i) {
+  const [rep] = await Promise.all([api(`/api/v1/reports/incidents/${i.incident_id}`)]);
+  $("#main").insertAdjacentHTML("afterbegin", panel(`Incident ${i.incident_id}`, `<pre>${esc(rep)}</pre>`));
+}
+$("#nav").innerHTML = views.map(v=>`<button>${v}</button>`).join("");
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>render(b.textContent));
+$("#token").onchange = ()=>render(document.querySelector('nav button[aria-current="page"]')?.textContent || "Overview");
+render("Overview");
+</script>
+</body>
+</html>

@@ -1,0 +1,282 @@
+[
+  {
+    "workflow": "SOAR-05",
+    "name": "Automatic incident creation",
+    "at": "2026-11-03T16:00:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": null
+  },
+  {
+    "workflow": "SOAR-07",
+    "name": "Investigation task assignment",
+    "at": "2026-11-03T16:02:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-FBB6A3530E"
+  },
+  {
+    "workflow": "SOAR-08",
+    "name": "Analyst notification",
+    "at": "2026-11-03T16:02:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": null
+  },
+  {
+    "workflow": "SOAR-19",
+    "name": "Forensic evidence collection and hashing",
+    "at": "2026-11-03T16:04:13.491Z",
+    "actor": "inv.alex",
+    "status": "succeeded",
+    "result_ref": "EVD-5342a34a3bbb4849"
+  },
+  {
+    "workflow": "SOAR-06",
+    "name": "Incident severity reassessment",
+    "at": "2026-11-03T16:06:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-FBB6A3530E"
+  },
+  {
+    "workflow": "SOAR-09",
+    "name": "Approved test endpoint containment",
+    "at": "2026-11-03T16:08:13.491Z",
+    "actor": "inv.alex",
+    "status": "pending_approval",
+    "result_ref": "JOB-a95ddd8179ab4c98"
+  },
+  {
+    "workflow": "SOAR-20",
+    "name": "Recovery validation and incident closure preparation",
+    "at": "2026-11-03T16:22:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-FBB6A3530E"
+  },
+  {
+    "workflow": "SOAR-22",
+    "name": "Post-incident hardening recommendation",
+    "at": "2026-11-03T16:26:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-FBB6A3530E"
+  },
+  {
+    "workflow": "SOAR-07",
+    "name": "Investigation task assignment",
+    "at": "2026-11-03T16:30:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-AA19EB7785"
+  },
+  {
+    "workflow": "SOAR-08",
+    "name": "Analyst notification",
+    "at": "2026-11-03T16:30:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": null
+  },
+  {
+    "workflow": "SOAR-19",
+    "name": "Forensic evidence collection and hashing",
+    "at": "2026-11-03T16:32:13.491Z",
+    "actor": "inv.alex",
+    "status": "succeeded",
+    "result_ref": "EVD-05a11ef372554ebb"
+  },
+  {
+    "workflow": "SOAR-06",
+    "name": "Incident severity reassessment",
+    "at": "2026-11-03T16:34:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-AA19EB7785"
+  },
+  {
+    "workflow": "SOAR-13",
+    "name": "Approved removal of unauthorized privileged membership",
+    "at": "2026-11-03T16:36:13.491Z",
+    "actor": "inv.alex",
+    "status": "pending_approval",
+    "result_ref": "JOB-1b74e59b37b14693"
+  },
+  {
+    "workflow": "SOAR-20",
+    "name": "Recovery validation and incident closure preparation",
+    "at": "2026-11-03T16:48:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-AA19EB7785"
+  },
+  {
+    "workflow": "SOAR-22",
+    "name": "Post-incident hardening recommendation",
+    "at": "2026-11-03T16:52:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-AA19EB7785"
+  },
+  {
+    "workflow": "SOAR-07",
+    "name": "Investigation task assignment",
+    "at": "2026-11-03T16:56:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-44A1B68303"
+  },
+  {
+    "workflow": "SOAR-08",
+    "name": "Analyst notification",
+    "at": "2026-11-03T16:56:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": null
+  },
+  {
+    "workflow": "SOAR-19",
+    "name": "Forensic evidence collection and hashing",
+    "at": "2026-11-03T16:58:13.491Z",
+    "actor": "inv.alex",
+    "status": "succeeded",
+    "result_ref": "EVD-8223fe2f2ae2429f"
+  },
+  {
+    "workflow": "SOAR-06",
+    "name": "Incident severity reassessment",
+    "at": "2026-11-03T17:00:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-44A1B68303"
+  },
+  {
+    "workflow": "SOAR-09",
+    "name": "Approved test endpoint containment",
+    "at": "2026-11-03T17:02:13.491Z",
+    "actor": "inv.alex",
+    "status": "pending_approval",
+    "result_ref": "JOB-36ff91269f2043c9"
+  },
+  {
+    "workflow": "SOAR-20",
+    "name": "Recovery validation and incident closure preparation",
+    "at": "2026-11-03T17:16:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-44A1B68303"
+  },
+  {
+    "workflow": "SOAR-22",
+    "name": "Post-incident hardening recommendation",
+    "at": "2026-11-03T17:20:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-44A1B68303"
+  },
+  {
+    "workflow": "SOAR-07",
+    "name": "Investigation task assignment",
+    "at": "2026-11-03T17:24:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-1E8CB26F6C"
+  },
+  {
+    "workflow": "SOAR-08",
+    "name": "Analyst notification",
+    "at": "2026-11-03T17:24:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": null
+  },
+  {
+    "workflow": "SOAR-19",
+    "name": "Forensic evidence collection and hashing",
+    "at": "2026-11-03T17:26:13.491Z",
+    "actor": "inv.alex",
+    "status": "succeeded",
+    "result_ref": "EVD-5c35b5a4c3f64fb4"
+  },
+  {
+    "workflow": "SOAR-06",
+    "name": "Incident severity reassessment",
+    "at": "2026-11-03T17:28:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-1E8CB26F6C"
+  },
+  {
+    "workflow": "SOAR-16",
+    "name": "Approved simulated cloud access key deactivation",
+    "at": "2026-11-03T17:30:13.491Z",
+    "actor": "inv.alex",
+    "status": "pending_approval",
+    "result_ref": "JOB-0d483064156545c4"
+  },
+  {
+    "workflow": "SOAR-21",
+    "name": "Failed response rollback or escalation",
+    "at": "2026-11-03T17:36:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-1E8CB26F6C"
+  },
+  {
+    "workflow": "SOAR-22",
+    "name": "Post-incident hardening recommendation",
+    "at": "2026-11-03T17:36:13.491Z",
+    "actor": "system",
+    "status": "succeeded",
+    "result_ref": "INC-1E8CB26F6C"
+  },
+  {
+    "workflow": "SOAR-19",
+    "name": "Forensic evidence collection and hashing",
+    "at": "2026-11-03T18:07:13.491Z",
+    "actor": "inv.alex",
+    "status": "succeeded",
+    "result_ref": "EVD-836caefd8edd467b"
+  },
+  {
+    "workflow": "SOAR-19",
+    "name": "Forensic evidence collection and hashing",
+    "at": "2026-11-03T18:07:13.491Z",
+    "actor": "inv.alex",
+    "status": "succeeded",
+    "result_ref": "EVD-b0cb6b5a37074fe4"
+  },
+  {
+    "workflow": "SOAR-19",
+    "name": "Forensic evidence collection and hashing",
+    "at": "2026-11-03T18:07:13.491Z",
+    "actor": "inv.alex",
+    "status": "succeeded",
+    "result_ref": "EVD-aebef09b0cf74326"
+  },
+  {
+    "workflow": "SOAR-19",
+    "name": "Forensic evidence collection and hashing",
+    "at": "2026-11-03T18:07:13.491Z",
+    "actor": "inv.alex",
+    "status": "succeeded",
+    "result_ref": "EVD-c29c659fb7474f3c"
+  },
+  {
+    "workflow": "SOAR-19",
+    "name": "Forensic evidence collection and hashing",
+    "at": "2026-11-03T18:07:13.491Z",
+    "actor": "inv.alex",
+    "status": "succeeded",
+    "result_ref": "EVD-f5914457943940b3"
+  },
+  {
+    "workflow": "SOAR-19",
+    "name": "Forensic evidence collection and hashing",
+    "at": "2026-11-03T18:07:13.491Z",
+    "actor": "inv.alex",
+    "status": "succeeded",
+    "result_ref": "EVD-35193767b6974abd"
+  }
+]

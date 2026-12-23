@@ -1,0 +1,273 @@
+[
+  {
+    "scenario": "SCN-16",
+    "operation": "isolate_endpoint",
+    "target": "WS-SEC-09",
+    "steps": [
+      "triage",
+      "investigation",
+      "incident_declared",
+      "containment_requested",
+      "approval",
+      "containment_executed",
+      "remediation",
+      "recovery",
+      "independent_verification",
+      "closure",
+      "post_incident_review"
+    ],
+    "incident_id": "INC-FBB6A3530E",
+    "dry_run": {
+      "operation": "isolate_endpoint",
+      "description": "Network-isolate a lab endpoint",
+      "target": "WS-SEC-09",
+      "params": {},
+      "current_state": {
+        "isolated": false
+      },
+      "intended_change": "isolate_endpoint on WS-SEC-09",
+      "impact": "low",
+      "affected": [
+        "Security Operations",
+        "owner quinn.hart"
+      ],
+      "reversible": true,
+      "rollback_policy": "rollback",
+      "compensation": "inverse operation release_endpoint",
+      "requires_approval": true
+    },
+    "execute_wall_ms": 1.259,
+    "job": {
+      "job_id": "JOB-a95ddd8179ab4c98",
+      "state": "succeeded",
+      "attempts": 1,
+      "verification": {
+        "passed": true,
+        "observed": {
+          "isolated": true
+        },
+        "at": "2026-11-03T16:14:13.491Z",
+        "method": "independent observe() read after apply"
+      },
+      "rollback": null,
+      "escalation": null,
+      "duration_ms": 0.588
+    },
+    "release_job": {
+      "job_id": "JOB-bc0c94ba4f6e4334",
+      "operation": "release_endpoint",
+      "state": "succeeded",
+      "verification": {
+        "passed": true,
+        "observed": {
+          "isolated": false
+        },
+        "at": "2026-11-03T16:20:13.491Z",
+        "method": "independent observe() read after apply"
+      }
+    },
+    "recovery_validation": true,
+    "outcome": "resolved",
+    "incident_state": "post_incident_review"
+  },
+  {
+    "scenario": "SCN-38",
+    "operation": "remove_group_member",
+    "target": "jamal.reed",
+    "steps": [
+      "triage",
+      "investigation",
+      "incident_declared",
+      "containment_requested",
+      "approval",
+      "containment_executed",
+      "remediation",
+      "recovery",
+      "independent_verification",
+      "closure",
+      "post_incident_review"
+    ],
+    "incident_id": "INC-AA19EB7785",
+    "dry_run": {
+      "operation": "remove_group_member",
+      "description": "Remove unauthorized privileged membership",
+      "target": "jamal.reed",
+      "params": {
+        "group": "Domain Admins"
+      },
+      "current_state": {
+        "enabled": true,
+        "sessions": [],
+        "groups": [
+          "Domain Admins"
+        ]
+      },
+      "intended_change": "remove_group_member on jamal.reed",
+      "impact": "medium",
+      "affected": [
+        "Security Operations"
+      ],
+      "reversible": true,
+      "rollback_policy": "rollback",
+      "compensation": "manual restore",
+      "requires_approval": true
+    },
+    "execute_wall_ms": 0.994,
+    "job": {
+      "job_id": "JOB-1b74e59b37b14693",
+      "state": "succeeded",
+      "attempts": 1,
+      "verification": {
+        "passed": true,
+        "observed": {
+          "enabled": true,
+          "sessions": [],
+          "groups": []
+        },
+        "at": "2026-11-03T16:42:13.491Z",
+        "method": "independent observe() read after apply"
+      },
+      "rollback": null,
+      "escalation": null,
+      "duration_ms": 0.217
+    },
+    "recovery_validation": true,
+    "outcome": "resolved",
+    "incident_state": "post_incident_review"
+  },
+  {
+    "scenario": "SCN-41",
+    "operation": "isolate_endpoint",
+    "target": "WS-FIN-03",
+    "steps": [
+      "triage",
+      "investigation",
+      "incident_declared",
+      "containment_requested",
+      "approval",
+      "containment_executed",
+      "remediation",
+      "recovery",
+      "independent_verification",
+      "closure",
+      "post_incident_review"
+    ],
+    "incident_id": "INC-44A1B68303",
+    "dry_run": {
+      "operation": "isolate_endpoint",
+      "description": "Network-isolate a lab endpoint",
+      "target": "WS-FIN-03",
+      "params": {},
+      "current_state": {
+        "isolated": false
+      },
+      "intended_change": "isolate_endpoint on WS-FIN-03",
+      "impact": "low",
+      "affected": [
+        "Finance",
+        "owner emeka.obi"
+      ],
+      "reversible": true,
+      "rollback_policy": "rollback",
+      "compensation": "inverse operation release_endpoint",
+      "requires_approval": true
+    },
+    "execute_wall_ms": 0.766,
+    "job": {
+      "job_id": "JOB-36ff91269f2043c9",
+      "state": "succeeded",
+      "attempts": 1,
+      "verification": {
+        "passed": true,
+        "observed": {
+          "isolated": true
+        },
+        "at": "2026-11-03T17:08:13.491Z",
+        "method": "independent observe() read after apply"
+      },
+      "rollback": null,
+      "escalation": null,
+      "duration_ms": 0.224
+    },
+    "release_job": {
+      "job_id": "JOB-5771dbb75d894a86",
+      "operation": "release_endpoint",
+      "state": "succeeded",
+      "verification": {
+        "passed": true,
+        "observed": {
+          "isolated": false
+        },
+        "at": "2026-11-03T17:14:13.491Z",
+        "method": "independent observe() read after apply"
+      }
+    },
+    "recovery_validation": true,
+    "outcome": "resolved",
+    "incident_state": "post_incident_review"
+  },
+  {
+    "scenario": "SCN-42",
+    "operation": "deactivate_access_key",
+    "target": "AKIAEXAMPLEDORMANT02",
+    "steps": [
+      "triage",
+      "investigation",
+      "incident_declared",
+      "containment_requested",
+      "approval"
+    ],
+    "incident_id": "INC-1E8CB26F6C",
+    "dry_run": {
+      "operation": "deactivate_access_key",
+      "description": "Deactivate a (simulated) cloud access key",
+      "target": "AKIAEXAMPLEDORMANT02",
+      "params": {},
+      "current_state": {
+        "status": "Active"
+      },
+      "intended_change": "deactivate_access_key on AKIAEXAMPLEDORMANT02",
+      "impact": "unknown",
+      "affected": [],
+      "reversible": true,
+      "rollback_policy": "rollback",
+      "compensation": "manual restore",
+      "requires_approval": true
+    },
+    "execute_wall_ms": 1.0,
+    "job": {
+      "job_id": "JOB-0d483064156545c4",
+      "state": "rolled_back",
+      "attempts": 1,
+      "verification": {
+        "passed": false,
+        "observed": {
+          "status": "Active"
+        },
+        "at": "2026-11-03T17:36:13.491Z",
+        "method": "independent observe() read after apply"
+      },
+      "rollback": {
+        "attempted": true,
+        "restored_state": {
+          "status": "Active"
+        },
+        "consistent": true
+      },
+      "escalation": null,
+      "duration_ms": 0.391
+    },
+    "failure_handling": {
+      "incident_id": "INC-1E8CB26F6C",
+      "action": "escalated",
+      "jobs": [
+        [
+          "JOB-0d483064156545c4",
+          "rolled_back"
+        ]
+      ]
+    },
+    "outcome": "response rolled_back; incident escalated",
+    "incident_state": "escalated"
+  }
+]

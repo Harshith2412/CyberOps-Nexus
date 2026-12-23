@@ -1,0 +1,20 @@
+title: Execution from an unauthorized temporary location
+id: 6caefcb2-faf3-5439-859d-003ac93d1d3d
+status: experimental
+description: Process image located in Temp, Downloads, /tmp or /dev/shm.
+references:
+- nexus:NX-B-013
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1204.002
+logsource:
+  product: nexus_ncse
+  category: process
+detection:
+  selection:
+    file_path|re: (\\Temp\\|\\AppData\\Local\\Temp\\|\\Downloads\\|^/tmp/|^/dev/shm/)
+  condition: selection
+falsepositives:
+- Installers that self-extract into Temp.
+level: medium

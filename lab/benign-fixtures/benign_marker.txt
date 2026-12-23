@@ -1,0 +1,2 @@
+NEXUS-BENIGN-TRAINING-SAMPLE
+This file is harmless and contains no executable logic.

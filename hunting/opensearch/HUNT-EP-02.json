@@ -1,0 +1,67 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "terms": {
+              "event_category": [
+                "process",
+                "container"
+              ]
+            }
+          },
+          {
+            "terms": {
+              "process_name": [
+                "powershell.exe",
+                "cmd.exe",
+                "bash",
+                "sh"
+              ]
+            }
+          }
+        ],
+        "must_not": [
+          {
+            "terms": {
+              "parent_process": [
+                "explorer.exe",
+                "bash",
+                "sshd",
+                "sudo",
+                "cron",
+                "systemd",
+                "tini"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "multi_terms": {
+          "terms": [
+            {
+              "field": "hostname"
+            },
+            {
+              "field": "parent_process"
+            },
+            {
+              "field": "process_name"
+            }
+          ],
+          "min_doc_count": 1,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [],
+  "fully_translatable": true,
+  "verification_class": "NOT_RUN"
+}

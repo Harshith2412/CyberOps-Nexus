@@ -1,0 +1,22 @@
+title: Unauthorized detection-rule disablement
+id: 279c1d08-e10a-53d4-b70f-e187b85797bf
+status: experimental
+description: Detection rule disabled/deprecated without approval recorded by the platform.
+references:
+- nexus:NX-I-086
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1562.001
+logsource:
+  product: nexus_ncse
+  category: configuration
+detection:
+  selection:
+    event_type: rule_disabled
+  filter:
+    attributes.approved: true
+  condition: selection and not filter
+falsepositives:
+- None expected; approvals are recorded by the platform.
+level: high

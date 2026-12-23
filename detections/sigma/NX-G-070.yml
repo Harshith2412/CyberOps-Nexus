@@ -1,0 +1,27 @@
+title: Sensitive resource access outside application baseline
+id: 60e08d59-7b74-5257-b4d5-f2dce26376d0
+status: experimental
+description: Payroll/HR-record/ledger-account routes accessed by users outside HR
+  and Finance.
+references:
+- nexus:NX-G-070
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1213
+logsource:
+  product: nexus_ncse
+  category: application
+detection:
+  selection:
+    api_route|re: ^/api/v1/(payroll|hr/records|ledger/accounts)
+    http_status|lt: 400
+  filter:
+    identity.department:
+    - Human Resources
+    - Finance
+    identity.identity_type: service
+  condition: selection and not filter
+falsepositives:
+- Cross-functional projects.
+level: medium

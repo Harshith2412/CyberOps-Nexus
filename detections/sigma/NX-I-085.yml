@@ -1,0 +1,20 @@
+title: Security evidence integrity mismatch
+id: 12a3fd81-4ee1-5898-8084-8551b9bbdc6e
+status: experimental
+description: The evidence service reports a stored artifact whose SHA-256 no longer
+  matches its record.
+references:
+- nexus:NX-I-085
+author: CyberOps Nexus
+date: '2026-11-01'
+tags: []
+logsource:
+  product: nexus_ncse
+  category: configuration
+detection:
+  selection:
+    event_type: evidence_integrity_failed
+  condition: selection
+falsepositives:
+- Storage corruption (still requires investigation).
+level: critical

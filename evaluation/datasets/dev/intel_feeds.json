@@ -1,0 +1,78 @@
+{
+  "misp": {
+    "Event": {
+      "uuid": "5f1c0a2e-nexus-synthetic",
+      "info": "Synthetic campaign NX-LAB-1",
+      "threat_level_id": "1",
+      "timestamp": "1793491200",
+      "Tag": [
+        {
+          "name": "tlp:clear"
+        },
+        {
+          "name": "synthetic"
+        }
+      ],
+      "Attribute": [
+        {
+          "type": "ip-dst",
+          "value": "198.51.100.66",
+          "to_ids": true,
+          "timestamp": "1793491200"
+        },
+        {
+          "type": "domain",
+          "value": "c2-beacon.example",
+          "to_ids": true,
+          "timestamp": "1793491200"
+        },
+        {
+          "type": "sha256",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "to_ids": true,
+          "timestamp": "1793491200"
+        }
+      ]
+    }
+  },
+  "stix": {
+    "type": "bundle",
+    "id": "bundle--nexus-synthetic",
+    "objects": [
+      {
+        "type": "indicator",
+        "id": "indicator--lowconf",
+        "confidence": 30,
+        "pattern_type": "stix",
+        "pattern": "[ipv4-addr:value = '198.51.100.77']",
+        "valid_from": "2026-11-01T00:00:00.000Z",
+        "labels": [
+          "synthetic"
+        ]
+      },
+      {
+        "type": "indicator",
+        "id": "indicator--expired",
+        "confidence": 95,
+        "pattern_type": "stix",
+        "pattern": "[ipv4-addr:value = '198.51.100.88']",
+        "valid_from": "2026-08-04T00:00:00.000Z",
+        "valid_until": "2026-11-01T00:00:00.000Z",
+        "labels": [
+          "synthetic"
+        ]
+      },
+      {
+        "type": "indicator",
+        "id": "indicator--dup",
+        "confidence": 70,
+        "pattern_type": "stix",
+        "pattern": "[domain-name:value = 'c2-beacon.example']",
+        "valid_from": "2026-11-01T23:00:00.000Z",
+        "labels": [
+          "synthetic"
+        ]
+      }
+    ]
+  }
+}

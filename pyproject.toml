@@ -1,0 +1,28 @@
+[project]
+name = "cyberops-nexus"
+version = "1.0.0"
+requires-python = ">=3.11"
+description = "Unified detection, threat intelligence, security automation and incident response (simulation profile)."
+
+[tool.ruff]
+line-length = 130
+target-version = "py311"
+exclude = ["evaluation/work", "evaluation/datasets"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "S", "UP", "I"]
+ignore = ["S101", "S311", "B008", "S324", "E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B", "E501"]
+"lab/*" = ["S", "E702", "E501"]
+"scripts/gen_playbooks.py" = ["E501"]
+"evaluation/*" = ["E501"]
+"scripts/gen_docs.py" = ["E501"]
+"cli/nexus.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["backend"]

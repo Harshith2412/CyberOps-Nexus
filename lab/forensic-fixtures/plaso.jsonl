@@ -1,0 +1,2 @@
+{"timestamp": 1793696400000000, "timestamp_desc": "Content Modification Time", "parser": "filestat", "message": "/var/www/html/index.php modified"}
+{"timestamp": 1793696520000000, "timestamp_desc": "Recorded Time", "parser": "syslog", "message": "sudo: www-data COMMAND=/usr/bin/id"}

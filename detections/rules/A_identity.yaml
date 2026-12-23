@@ -1,0 +1,226 @@
+category: A
+title: Identity and access security
+rules:
+- id: NX-A-001
+  name: Repeated failed authentication for a single account
+  description: Five or more failed logons for the same account within five minutes.
+  kind: threshold
+  severity: medium
+  confidence: 0.6
+  telemetry: [windows_security, linux_auth, vpn]
+  attack: [T1110.001]
+  playbook: IR-01
+  where: [[event_category, eq, authentication], [outcome, eq, failure]]
+  group_by: [user_id]
+  threshold: 5
+  window: 300
+  expected: One alert per account per suppression window with the failure count.
+  false_positives: Users with expired passwords cached on a phone or mapped drive.
+  investigation: Check source IPs of failures, whether a success followed, and lockout status.
+  limitations: Slow brute force below 5 attempts per 5 minutes is not detected by this rule.
+  tests:
+    positive: [{_n: 5, _every: 20, event_category: authentication, event_type: logon, outcome: failure, user_id: alice.ng, source_ip: 10.10.0.11, hostname: DC-01}]
+    negative: [{_n: 4, _every: 20, event_category: authentication, event_type: logon, outcome: failure, user_id: alice.ng, source_ip: 10.10.0.11, hostname: DC-01}]
+
+- id: NX-A-002
+  name: Authentication failures across multiple accounts
+  description: One source fails authentication against six or more distinct accounts within ten minutes (password spraying).
+  kind: threshold
+  severity: high
+  confidence: 0.7
+  telemetry: [windows_security, linux_auth]
+  attack: [T1110.003]
+  playbook: IR-01
+  where: [[event_category, eq, authentication], [outcome, eq, failure]]
+  group_by: [source_ip]
+  distinct: user_id
+  threshold: 6
+  window: 600
+  expected: One alert per spraying source.
+  false_positives: Shared kiosks or a misconfigured service iterating over accounts.
+  investigation: List targeted accounts; check for any subsequent success from the same source.
+  limitations: Distributed spraying from many sources is not grouped.
+  tests:
+    positive: [{_n: 1, event_category: authentication, event_type: logon, outcome: failure, user_id: alice.ng, source_ip: 203.0.113.9}, {event_category: authentication, event_type: logon, outcome: failure, user_id: bruno.silva, source_ip: 203.0.113.9}, {event_category: authentication, event_type: logon, outcome: failure, user_id: chen.wei, source_ip: 203.0.113.9}, {event_category: authentication, event_type: logon, outcome: failure, user_id: dana.ortiz, source_ip: 203.0.113.9}, {event_category: authentication, event_type: logon, outcome: failure, user_id: emeka.obi, source_ip: 203.0.113.9}, {event_category: authentication, event_type: logon, outcome: failure, user_id: fatima.khan, source_ip: 203.0.113.9}]
+    negative: [{_n: 8, event_category: authentication, event_type: logon, outcome: failure, user_id: alice.ng, source_ip: 203.0.113.9}]
+
+- id: NX-A-003
+  name: Successful authentication following a failure burst
+  description: Five failures followed by a success for the same account within ten minutes.
+  kind: sequence
+  severity: high
+  confidence: 0.75
+  telemetry: [windows_security, linux_auth]
+  attack: [T1110]
+  playbook: IR-02
+  steps:
+  - [[event_category, eq, authentication], [outcome, eq, failure]]
+  - [[event_category, eq, authentication], [outcome, eq, failure]]
+  - [[event_category, eq, authentication], [outcome, eq, failure]]
+  - [[event_category, eq, authentication], [outcome, eq, failure]]
+  - [[event_category, eq, authentication], [outcome, eq, failure]]
+  - [[event_category, eq, authentication], [outcome, eq, success]]
+  group_by: [user_id]
+  window: 600
+  expected: Alert containing the failure chain and the success event.
+  false_positives: A user who forgot a changed password and eventually types it correctly.
+  investigation: Compare failure and success source IPs; check MFA prompt history.
+  limitations: Failures and success must share the same user_id value.
+  tests:
+    positive: [{_n: 5, _every: 15, event_category: authentication, event_type: logon, outcome: failure, user_id: bruno.silva, source_ip: 203.0.113.40}, {event_category: authentication, event_type: logon, outcome: success, user_id: bruno.silva, source_ip: 203.0.113.40}]
+    negative: [{_n: 2, _every: 15, event_category: authentication, event_type: logon, outcome: failure, user_id: bruno.silva, source_ip: 10.10.0.13}, {event_category: authentication, event_type: logon, outcome: success, user_id: bruno.silva, source_ip: 10.10.0.13}]
+
+- id: NX-A-004
+  name: Access attempt by a disabled account
+  description: Any authentication attempt for an identity marked disabled in the inventory or reported disabled by the source.
+  kind: single
+  severity: high
+  confidence: 0.85
+  telemetry: [windows_security, linux_auth, inventory]
+  attack: [T1078]
+  playbook: IR-01
+  where: [[event_category, eq, authentication], ["*", any, [[identity.status, eq, disabled], [attributes.status, eq, account_disabled]]]]
+  group_by: [user_id]
+  expected: One alert per disabled account per hour.
+  false_positives: Stale scheduled jobs still using a departed employee's credentials.
+  investigation: Identify the source host and any process still configured with the account.
+  limitations: Depends on HR offboarding being reflected in the inventory.
+  tests:
+    positive: [{event_category: authentication, event_type: logon, outcome: failure, user_id: former.employee, source_ip: 10.10.0.20}]
+    negative: [{event_category: authentication, event_type: logon, outcome: failure, user_id: alice.ng, source_ip: 10.10.0.11}]
+
+- id: NX-A-005
+  name: Unexpected privileged group membership
+  description: A non-approved identity is added to a domain/cloud administrative group.
+  kind: single
+  severity: critical
+  confidence: 0.8
+  telemetry: [windows_security, linux_auth]
+  attack: [T1098]
+  playbook: IR-03
+  where: [[event_category, eq, iam], [event_type, eq, group_member_added], [attributes.group, in_ref, admin_groups], [attributes.scope, ne, local], [user_id, nin_ref, approved_admins]]
+  group_by: [user_id]
+  expected: Alert naming the member, group and actor.
+  false_positives: Emergency access granted outside the approved-admin list.
+  investigation: Confirm a change ticket; review actor's recent authentication.
+  limitations: Nested group membership changes are not expanded.
+  tests:
+    positive: [{event_category: iam, event_type: group_member_added, action: group_member_added, user_id: chen.wei, hostname: DC-01, attributes: {group: Domain Admins, scope: domain, actor: chen.wei}}]
+    negative: [{event_category: iam, event_type: group_member_added, action: group_member_added, user_id: adm.kofi, hostname: DC-01, attributes: {group: Domain Admins, scope: domain, actor: adm.lena}}]
+
+- id: NX-A-006
+  name: Unapproved administrator account creation
+  description: Creation of an admin-style or service-style account without an approved change identifier.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [windows_security, linux_auth]
+  attack: [T1136.001]
+  playbook: IR-03
+  where: [[event_category, eq, iam], [event_type, eq, user_created], [attributes.new_account, regex, "^(adm|admin|svc-|root)|admin$"], [change_id, not_approved, approved_changes]]
+  group_by: [hostname]
+  expected: Alert with the new account name and creating actor.
+  false_positives: Provisioning performed by automation that does not pass a change id.
+  investigation: Verify ticket; check whether the account was used after creation.
+  limitations: Naming-convention based; an innocuously named privileged account is missed here (see NX-A-005).
+  tests:
+    positive: [{event_category: iam, event_type: user_created, action: user_created, hostname: DC-01, attributes: {new_account: adm.backdoor, actor: chen.wei}}]
+    negative: [{event_category: iam, event_type: user_created, action: user_created, hostname: DC-01, change_id: CHG-1001, attributes: {new_account: adm.newhire, actor: adm.lena}}]
+
+- id: NX-A-007
+  name: Authentication outside the account's access baseline hours
+  description: Successful logon outside the configured working-hour baseline for the identity.
+  kind: single
+  severity: low
+  confidence: 0.4
+  telemetry: [windows_security, linux_auth, vpn]
+  attack: [T1078]
+  playbook: IR-01
+  where: [[event_category, eq, authentication], [outcome, eq, success], [identity_type, in, [employee, privileged]], [user_id, outside_hours, user_hours]]
+  group_by: [user_id]
+  expected: Low-severity alert used mainly as correlation input.
+  false_positives: Travel, on-call work and deadline weeks (see hard-benign dataset).
+  investigation: Check source and whether the activity matches a known on-call rota.
+  limitations: Static hour baselines do not adapt to time zones or shift changes.
+  tests:
+    positive: [{_at: -43200, event_category: authentication, event_type: logon, outcome: success, user_id: alice.ng, source_ip: 10.10.0.11}]
+    negative: [{event_category: authentication, event_type: logon, outcome: success, user_id: alice.ng, source_ip: 10.10.0.11}]
+
+- id: NX-A-008
+  name: Authentication from an unfamiliar source
+  description: Successful logon from a source IP not in the identity's source baseline.
+  kind: single
+  severity: medium
+  confidence: 0.5
+  telemetry: [windows_security, linux_auth, vpn]
+  attack: [T1078]
+  playbook: IR-01
+  where: [[event_category, eq, authentication], [outcome, eq, success], [identity_type, in, [employee, privileged]], [source_ip, nin_baseline, [user_sources, user_id]]]
+  group_by: [user_id]
+  expected: Alert with the new source; enrichment adds TI context.
+  false_positives: New laptop, hotel networks, DHCP churn.
+  investigation: Geolocate/own the IP; check device registration and MFA logs.
+  limitations: Identities without a baseline are not evaluated.
+  tests:
+    positive: [{event_category: authentication, event_type: logon, outcome: success, user_id: alice.ng, source_ip: 203.0.113.50}]
+    negative: [{event_category: authentication, event_type: logon, outcome: success, user_id: alice.ng, source_ip: 10.10.0.11}]
+
+- id: NX-A-009
+  name: Suspicious concurrent session behavior
+  description: Successful sessions for one identity from three or more distinct sources within five minutes.
+  kind: threshold
+  severity: medium
+  confidence: 0.6
+  telemetry: [windows_security, linux_auth, vpn, app]
+  attack: [T1078]
+  playbook: IR-02
+  where: [[event_category, eq, authentication], [outcome, eq, success]]
+  group_by: [user_id]
+  distinct: source_ip
+  threshold: 3
+  window: 300
+  expected: Alert listing concurrent sources.
+  false_positives: VPN reconnects plus mobile clients.
+  investigation: Compare session ids and device fingerprints; revoke if inexplicable.
+  limitations: Sessions sharing a NAT address count as one source.
+  tests:
+    positive: [{event_category: authentication, event_type: logon, outcome: success, user_id: dana.ortiz, source_ip: 10.10.0.14}, {event_category: authentication, event_type: logon, outcome: success, user_id: dana.ortiz, source_ip: 198.51.100.20}, {event_category: authentication, event_type: logon, outcome: success, user_id: dana.ortiz, source_ip: 192.0.2.77}]
+    negative: [{event_category: authentication, event_type: logon, outcome: success, user_id: dana.ortiz, source_ip: 10.10.0.14}, {event_category: authentication, event_type: logon, outcome: success, user_id: dana.ortiz, source_ip: 10.60.0.5}]
+
+- id: NX-A-010
+  name: Unexpected MFA or authentication policy modification
+  description: MFA or password/authentication policy change without an approved change id.
+  kind: single
+  severity: high
+  confidence: 0.75
+  telemetry: [idp_audit]
+  attack: [T1556]
+  playbook: IR-03
+  where: [[event_category, eq, iam], [event_type, in, [mfa_policy_changed, mfa_device_removed, password_policy_changed]], [change_id, not_approved, approved_changes]]
+  group_by: [user_id]
+  expected: Alert with old/new policy where available.
+  false_positives: Help-desk MFA resets for lost devices without a ticket reference.
+  investigation: Confirm with the actor and the affected user out-of-band.
+  limitations: Requires IdP audit events in NCSE form.
+  tests:
+    positive: [{event_category: iam, event_type: mfa_device_removed, action: mfa_device_removed, user_id: emeka.obi, attributes: {actor: emeka.obi}}]
+    negative: [{event_category: iam, event_type: mfa_device_removed, action: mfa_device_removed, user_id: emeka.obi, change_id: CHG-1002, attributes: {actor: adm.omar}}]
+
+- id: NX-A-011
+  name: Expired privileged access grant still active
+  description: Access-review job reports a time-bound privileged grant past expiry that is still effective.
+  kind: single
+  severity: high
+  confidence: 0.85
+  telemetry: [nexus_access_review]
+  attack: [T1078]
+  playbook: IR-03
+  where: [[event_category, eq, iam], [event_type, eq, grant_expired_active]]
+  group_by: [user_id, attributes.group]
+  expected: Alert with grant, expiry and group.
+  false_positives: Grant renewed but review data stale.
+  investigation: Confirm renewal ticket; otherwise remove membership (SOAR-13).
+  limitations: Depends on the access-review job cadence.
+  tests:
+    positive: [{event_category: iam, event_type: grant_expired_active, action: access_review, user_id: hiro.sato, attributes: {group: Domain Admins, expired_at: "2026-11-01T00:00:00Z"}}]
+    negative: [{event_category: iam, event_type: grant_active, action: access_review, user_id: hiro.sato, attributes: {group: Domain Admins, expires_at: "2026-12-01T00:00:00Z"}}]

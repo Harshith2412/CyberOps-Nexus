@@ -1,0 +1,59 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "term": {
+              "event_category": "network"
+            }
+          },
+          {
+            "terms": {
+              "destination_port": [
+                "22",
+                "23",
+                "3389",
+                "5985",
+                "5986"
+              ]
+            }
+          }
+        ],
+        "must_not": [
+          {
+            "terms": {
+              "network_zone": [
+                "mgmt"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "multi_terms": {
+          "terms": [
+            {
+              "field": "source_ip"
+            },
+            {
+              "field": "destination_ip"
+            },
+            {
+              "field": "destination_port"
+            }
+          ],
+          "min_doc_count": 1,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [],
+  "fully_translatable": true,
+  "verification_class": "NOT_RUN"
+}

@@ -1,0 +1,873 @@
+{
+  "HUNT-ID-01": {
+    "name": "Accounts with abnormal authentication failures",
+    "category": "identity",
+    "matched_events": 47,
+    "result_rows": 7,
+    "top": [
+      {
+        "key": "chen.wei",
+        "count": 7,
+        "metric": 7,
+        "first_seen": "2026-11-03T08:07:00.000Z",
+        "last_seen": "2026-11-03T08:14:30.000Z",
+        "sample_event_ids": [
+          "ev-0c58a9c48871e9f6",
+          "ev-b38cc797f7f9dd16",
+          "ev-393f42dd2a022bd8",
+          "ev-a6cedd1437eefd1b",
+          "ev-ab79e17efcb5d7ea"
+        ]
+      },
+      {
+        "key": "bruno.silva",
+        "count": 6,
+        "metric": 6,
+        "first_seen": "2026-11-03T08:14:15.000Z",
+        "last_seen": "2026-11-03T08:21:48.000Z",
+        "sample_event_ids": [
+          "ev-212a066af3b163e4",
+          "ev-fda1ecc267f6eae0",
+          "ev-e15e0ce56eb5b13f",
+          "ev-08c2ba67b16845a8",
+          "ev-052e53c0f4f62a25"
+        ]
+      },
+      {
+        "key": "jamal.reed",
+        "count": 6,
+        "metric": 6,
+        "first_seen": "2026-11-03T12:26:00.000Z",
+        "last_seen": "2026-11-03T12:26:50.000Z",
+        "sample_event_ids": [
+          "ev-ef4c72d426e3d19a",
+          "ev-f411d7894620e9d5",
+          "ev-35986f8af407fca9",
+          "ev-c90c52c9c5d9eab5",
+          "ev-c136ab249431292f"
+        ]
+      }
+    ]
+  },
+  "HUNT-ID-02": {
+    "name": "Successful logons from sources outside the identity baseline",
+    "category": "identity",
+    "matched_events": 16,
+    "result_rows": 11,
+    "top": [
+      {
+        "key": "hiro.sato|192.0.2.100",
+        "count": 2,
+        "metric": 2,
+        "first_seen": "2026-11-03T13:30:00.000Z",
+        "last_seen": "2026-11-03T13:30:30.000Z",
+        "sample_event_ids": [
+          "ev-7b5a8d8f2b7a9759",
+          "ev-d1564d4358b990b9"
+        ]
+      },
+      {
+        "key": "chen.wei|192.0.2.101",
+        "count": 2,
+        "metric": 2,
+        "first_seen": "2026-11-03T13:32:17.000Z",
+        "last_seen": "2026-11-03T13:32:47.000Z",
+        "sample_event_ids": [
+          "ev-158681af67022f12",
+          "ev-68afdb07eb3ea513"
+        ]
+      },
+      {
+        "key": "bruno.silva|192.0.2.102",
+        "count": 2,
+        "metric": 2,
+        "first_seen": "2026-11-03T13:34:34.000Z",
+        "last_seen": "2026-11-03T13:35:04.000Z",
+        "sample_event_ids": [
+          "ev-4519e84e4c4a5fed",
+          "ev-b752433058b79864"
+        ]
+      }
+    ]
+  },
+  "HUNT-ID-03": {
+    "name": "Recently modified privileged groups",
+    "category": "identity",
+    "matched_events": 2,
+    "result_rows": 2,
+    "top": [
+      {
+        "key": "Domain Admins|dana.ortiz",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T08:35:00.000Z",
+        "last_seen": "2026-11-03T08:35:00.000Z",
+        "sample_event_ids": [
+          "ev-10e5b060f8406835"
+        ]
+      },
+      {
+        "key": "Domain Admins|jamal.reed",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T12:36:00.000Z",
+        "last_seen": "2026-11-03T12:36:00.000Z",
+        "sample_event_ids": [
+          "ev-f670463551f500ef"
+        ]
+      }
+    ]
+  },
+  "HUNT-ID-04": {
+    "name": "Logons outside working-hour baselines",
+    "category": "identity",
+    "matched_events": 3,
+    "result_rows": 2,
+    "top": [
+      {
+        "key": "sven.lund",
+        "count": 2,
+        "metric": 2,
+        "first_seen": "2026-11-03T02:00:00.000Z",
+        "last_seen": "2026-11-03T02:01:00.000Z",
+        "sample_event_ids": [
+          "ev-7ecb2a5b91fce3eb",
+          "ev-1b588c871088aa6f"
+        ]
+      },
+      {
+        "key": "tara.bose",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T02:02:00.000Z",
+        "last_seen": "2026-11-03T02:02:00.000Z",
+        "sample_event_ids": [
+          "ev-474cc824c0ef089f"
+        ]
+      }
+    ]
+  },
+  "HUNT-ID-05": {
+    "name": "Disabled or departed identities attempting access",
+    "category": "identity",
+    "matched_events": 1,
+    "result_rows": 1,
+    "top": [
+      {
+        "key": "former.employee|10.10.0.30",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T08:28:00.000Z",
+        "last_seen": "2026-11-03T08:28:00.000Z",
+        "sample_event_ids": [
+          "ev-711e73f738f55f86"
+        ]
+      }
+    ]
+  },
+  "HUNT-EP-01": {
+    "name": "Processes not on the allowlist",
+    "category": "endpoint",
+    "matched_events": 5,
+    "result_rows": 5,
+    "top": [
+      {
+        "key": "nexus-benign-test.exe|WS-INF-05",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T09:03:00.000Z",
+        "last_seen": "2026-11-03T09:03:00.000Z",
+        "sample_event_ids": [
+          "ev-608f59b8aa0c0b0f"
+        ]
+      },
+      {
+        "key": "powershell.exe|WS-HUM-06",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T09:10:00.000Z",
+        "last_seen": "2026-11-03T09:10:00.000Z",
+        "sample_event_ids": [
+          "ev-0f99597b066c2251"
+        ]
+      },
+      {
+        "key": "cmd.exe|WS-SEC-09",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T09:52:00.000Z",
+        "last_seen": "2026-11-03T09:52:00.000Z",
+        "sample_event_ids": [
+          "ev-30f18afe4b3a8b12"
+        ]
+      }
+    ]
+  },
+  "HUNT-EP-02": {
+    "name": "Shells spawned by office or server processes",
+    "category": "endpoint",
+    "matched_events": 3,
+    "result_rows": 3,
+    "top": [
+      {
+        "key": "WS-HUM-06|winword.exe|powershell.exe",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T09:10:00.000Z",
+        "last_seen": "2026-11-03T09:10:00.000Z",
+        "sample_event_ids": [
+          "ev-0f99597b066c2251"
+        ]
+      },
+      {
+        "key": "WS-SEC-09|excel.exe|cmd.exe",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T09:52:00.000Z",
+        "last_seen": "2026-11-03T09:52:00.000Z",
+        "sample_event_ids": [
+          "ev-30f18afe4b3a8b12"
+        ]
+      },
+      {
+        "key": "payments-api|java|sh",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T11:37:00.000Z",
+        "last_seen": "2026-11-03T11:37:00.000Z",
+        "sample_event_ids": [
+          "ev-1b79ea4e35b59017"
+        ]
+      }
+    ]
+  },
+  "HUNT-EP-03": {
+    "name": "Execution from user-writable temporary paths",
+    "category": "endpoint",
+    "matched_events": 0,
+    "result_rows": 0,
+    "top": []
+  },
+  "HUNT-EP-04": {
+    "name": "Persistence mechanisms created without change ids",
+    "category": "endpoint",
+    "matched_events": 2,
+    "result_rows": 2,
+    "top": [
+      {
+        "key": "srv-app-02|service_created",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T09:24:00.000Z",
+        "last_seen": "2026-11-03T09:24:00.000Z",
+        "sample_event_ids": [
+          "ev-7781f38f0636e187"
+        ]
+      },
+      {
+        "key": "WS-CUS-07|scheduled_task_created",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T09:31:00.000Z",
+        "last_seen": "2026-11-03T09:31:00.000Z",
+        "sample_event_ids": [
+          "ev-b08cb03861e1b65e"
+        ]
+      }
+    ]
+  },
+  "HUNT-EP-05": {
+    "name": "Hosts missing or interrupting security telemetry",
+    "category": "endpoint",
+    "matched_events": 0,
+    "result_rows": 0,
+    "top": []
+  },
+  "HUNT-NET-01": {
+    "name": "Communication outside approved zone flows",
+    "category": "network",
+    "matched_events": 1,
+    "result_rows": 1,
+    "top": [
+      {
+        "key": "dmz|corp|10.30.0.19",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T10:06:00.000Z",
+        "last_seen": "2026-11-03T10:06:00.000Z",
+        "sample_event_ids": [
+          "ev-e696e52cec338ae7"
+        ]
+      }
+    ]
+  },
+  "HUNT-NET-02": {
+    "name": "Assets communicating with threat-intelligence indicators",
+    "category": "network",
+    "matched_events": 3,
+    "result_rows": 3,
+    "top": [
+      {
+        "key": "10.10.0.22",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T10:20:00.000Z",
+        "last_seen": "2026-11-03T10:20:00.000Z",
+        "sample_event_ids": [
+          "ev-8b1f4a163803fdd4"
+        ]
+      },
+      {
+        "key": "10.10.0.14",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T12:33:00.000Z",
+        "last_seen": "2026-11-03T12:33:00.000Z",
+        "sample_event_ids": [
+          "ev-4c072ec170ad76ed"
+        ]
+      },
+      {
+        "key": "10.10.0.13",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T12:47:00.000Z",
+        "last_seen": "2026-11-03T12:47:00.000Z",
+        "sample_event_ids": [
+          "ev-a6d8e2c4ec05511f"
+        ]
+      }
+    ]
+  },
+  "HUNT-NET-03": {
+    "name": "Admin protocols from non-management zones",
+    "category": "network",
+    "matched_events": 29,
+    "result_rows": 5,
+    "top": [
+      {
+        "key": "10.10.0.20|10.40.0.21|22",
+        "count": 25,
+        "metric": 25,
+        "first_seen": "2026-11-03T09:59:00.000Z",
+        "last_seen": "2026-11-03T10:01:24.000Z",
+        "sample_event_ids": [
+          "ev-8965ebf27fc7c86c",
+          "ev-bb0870b69764d5a8",
+          "ev-da113d557644624d",
+          "ev-4fcb57795ff552a1",
+          "ev-6ae82ea0ec2c1926"
+        ]
+      },
+      {
+        "key": "10.10.0.11|10.20.0.11|3389",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T10:27:00.000Z",
+        "last_seen": "2026-11-03T10:27:00.000Z",
+        "sample_event_ids": [
+          "ev-37b273a395eae0ae"
+        ]
+      },
+      {
+        "key": "10.10.0.11|10.20.0.13|3389",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T10:28:00.000Z",
+        "last_seen": "2026-11-03T10:28:00.000Z",
+        "sample_event_ids": [
+          "ev-888146a4e4c84d4a"
+        ]
+      }
+    ]
+  },
+  "HUNT-NET-04": {
+    "name": "Top DNS talkers and unapproved domains",
+    "category": "network",
+    "matched_events": 356,
+    "result_rows": 356,
+    "top": [
+      {
+        "key": "10.10.0.21|95d86d3df7ae.tunnel-test.example",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T10:13:00.000Z",
+        "last_seen": "2026-11-03T10:13:00.000Z",
+        "sample_event_ids": [
+          "ev-a6669fca22386a42"
+        ]
+      },
+      {
+        "key": "10.10.0.21|4f077afbac30.tunnel-test.example",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T10:13:00.700Z",
+        "last_seen": "2026-11-03T10:13:00.700Z",
+        "sample_event_ids": [
+          "ev-489468f90e1c3136"
+        ]
+      },
+      {
+        "key": "10.10.0.21|4c783ff5bf79.tunnel-test.example",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T10:13:01.400Z",
+        "last_seen": "2026-11-03T10:13:01.400Z",
+        "sample_event_ids": [
+          "ev-b3c83400514101d5"
+        ]
+      }
+    ]
+  },
+  "HUNT-NET-05": {
+    "name": "Hosts with many denied connections",
+    "category": "network",
+    "matched_events": 26,
+    "result_rows": 1,
+    "top": [
+      {
+        "key": "10.10.0.20",
+        "count": 25,
+        "metric": 25,
+        "first_seen": "2026-11-03T09:59:00.000Z",
+        "last_seen": "2026-11-03T10:01:24.000Z",
+        "sample_event_ids": [
+          "ev-8965ebf27fc7c86c",
+          "ev-bb0870b69764d5a8",
+          "ev-da113d557644624d",
+          "ev-4fcb57795ff552a1",
+          "ev-6ae82ea0ec2c1926"
+        ]
+      }
+    ]
+  },
+  "HUNT-CL-01": {
+    "name": "IAM changes by non-provisioning identities",
+    "category": "cloud",
+    "matched_events": 1,
+    "result_rows": 1,
+    "top": [
+      {
+        "key": "carl.jung|PutRolePolicy",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T10:41:00.000Z",
+        "last_seen": "2026-11-03T10:41:00.000Z",
+        "sample_event_ids": [
+          "ev-a87ac1cd85821c05"
+        ]
+      }
+    ]
+  },
+  "HUNT-CL-02": {
+    "name": "Cloud API activity outside approved regions",
+    "category": "cloud",
+    "matched_events": 0,
+    "result_rows": 0,
+    "top": []
+  },
+  "HUNT-CL-03": {
+    "name": "Denied cloud API calls by identity",
+    "category": "cloud",
+    "matched_events": 12,
+    "result_rows": 1,
+    "top": [
+      {
+        "key": "data-pipeline",
+        "count": 12,
+        "metric": 12,
+        "first_seen": "2026-11-03T11:16:00.000Z",
+        "last_seen": "2026-11-03T11:20:35.000Z",
+        "sample_event_ids": [
+          "ev-32d781705dbad244",
+          "ev-8d7cf2fa934978f0",
+          "ev-7678b0398531165b",
+          "ev-33d163168babddca",
+          "ev-9d2263446b2b91f3"
+        ]
+      }
+    ]
+  },
+  "HUNT-CL-04": {
+    "name": "Exposure and logging control changes",
+    "category": "cloud",
+    "matched_events": 3,
+    "result_rows": 3,
+    "top": [
+      {
+        "key": "PutBucketAcl|s3://nwm-finance-reports",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T10:55:00.000Z",
+        "last_seen": "2026-11-03T10:55:00.000Z",
+        "sample_event_ids": [
+          "ev-6a1fa255dcb66757"
+        ]
+      },
+      {
+        "key": "StopLogging|trail/org-trail",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T11:02:00.000Z",
+        "last_seen": "2026-11-03T11:02:00.000Z",
+        "sample_event_ids": [
+          "ev-a7874c5d35bdd3ab"
+        ]
+      },
+      {
+        "key": "AuthorizeSecurityGroupIngress|sg-0db",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T11:09:00.000Z",
+        "last_seen": "2026-11-03T11:09:00.000Z",
+        "sample_event_ids": [
+          "ev-8ef3f4e8fe112e4a"
+        ]
+      }
+    ]
+  },
+  "HUNT-CL-05": {
+    "name": "Access key usage by key id",
+    "category": "cloud",
+    "matched_events": 42,
+    "result_rows": 3,
+    "top": [
+      {
+        "key": "AKIAEXAMPLEACTIVE001|billing-bot|10.20.0.12",
+        "count": 40,
+        "metric": 40,
+        "first_seen": "2026-11-02T00:19:50.837Z",
+        "last_seen": "2026-11-03T15:14:39.889Z",
+        "sample_event_ids": [
+          "ev-00890ee6a8fb0ef7",
+          "ev-efa7e249ef0f7291",
+          "ev-ac5e3e73961bde95",
+          "ev-1056c5b809ff05a6",
+          "ev-fe5e19bfb5fafa30"
+        ]
+      },
+      {
+        "key": "AKIAEXAMPLEDORMANT01|billing-bot|203.0.113.77",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T10:48:00.000Z",
+        "last_seen": "2026-11-03T10:48:00.000Z",
+        "sample_event_ids": [
+          "ev-57e76e2bebe51d37"
+        ]
+      },
+      {
+        "key": "AKIAEXAMPLEDORMANT02|billing-bot|203.0.113.78",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T12:54:00.000Z",
+        "last_seen": "2026-11-03T12:54:00.000Z",
+        "sample_event_ids": [
+          "ev-6657a8329b6c9f23"
+        ]
+      }
+    ]
+  },
+  "HUNT-K8S-01": {
+    "name": "Workloads deviating from approved images or security context",
+    "category": "kubernetes",
+    "matched_events": 2,
+    "result_rows": 2,
+    "top": [
+      {
+        "key": "prod|nexus-test-unapproved|bea.lam",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T11:23:00.000Z",
+        "last_seen": "2026-11-03T11:23:00.000Z",
+        "sample_event_ids": [
+          "ev-9ec8e10d26e2a745"
+        ]
+      },
+      {
+        "key": "prod|nexus-test-priv|bea.lam",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T11:30:00.000Z",
+        "last_seen": "2026-11-03T11:30:00.000Z",
+        "sample_event_ids": [
+          "ev-1bfdf9baa6048486"
+        ]
+      }
+    ]
+  },
+  "HUNT-K8S-02": {
+    "name": "Exec sessions and secret reads by identity",
+    "category": "kubernetes",
+    "matched_events": 41,
+    "result_rows": 2,
+    "top": [
+      {
+        "key": "system:serviceaccount:prod:auth-svc|prod",
+        "count": 40,
+        "metric": 40,
+        "first_seen": "2026-11-02T00:21:55.042Z",
+        "last_seen": "2026-11-03T15:48:49.103Z",
+        "sample_event_ids": [
+          "ev-c617d480182edc70",
+          "ev-9e222b0b6c4d8947",
+          "ev-21955658ff90f64d",
+          "ev-4cdabfcb54a5d696",
+          "ev-8543cca550efab5b"
+        ]
+      },
+      {
+        "key": "system:serviceaccount:prod:orders-worker|prod",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T11:44:00.000Z",
+        "last_seen": "2026-11-03T11:44:00.000Z",
+        "sample_event_ids": [
+          "ev-1b876ddc6b298bbb"
+        ]
+      }
+    ]
+  },
+  "HUNT-K8S-03": {
+    "name": "Runtime alerts and unexpected process executions",
+    "category": "kubernetes",
+    "matched_events": 41,
+    "result_rows": 2,
+    "top": [
+      {
+        "key": "payments-api|java",
+        "count": 40,
+        "metric": 40,
+        "first_seen": "2026-11-02T00:20:28.960Z",
+        "last_seen": "2026-11-03T15:10:16.516Z",
+        "sample_event_ids": [
+          "ev-9f965b1cbc2bae8c",
+          "ev-333b933a1eb5ceb5",
+          "ev-b310e9c2afbd5171",
+          "ev-9e6ec869e046aa8f",
+          "ev-4b64f5779c521208"
+        ]
+      },
+      {
+        "key": "payments-api|sh",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T11:37:00.000Z",
+        "last_seen": "2026-11-03T11:37:00.000Z",
+        "sample_event_ids": [
+          "ev-1b79ea4e35b59017"
+        ]
+      }
+    ]
+  },
+  "HUNT-APP-01": {
+    "name": "Admin route access by non-admins",
+    "category": "application",
+    "matched_events": 0,
+    "result_rows": 0,
+    "top": []
+  },
+  "HUNT-APP-02": {
+    "name": "Cross-tenant denials and validation errors by client",
+    "category": "application",
+    "matched_events": 4,
+    "result_rows": 1,
+    "top": [
+      {
+        "key": "10.60.0.31|dev.patel|cross_tenant_denied",
+        "count": 4,
+        "metric": 4,
+        "first_seen": "2026-11-03T12:05:00.000Z",
+        "last_seen": "2026-11-03T12:07:00.000Z",
+        "sample_event_ids": [
+          "ev-aaa23af7d000a183",
+          "ev-90355cba7297fe65",
+          "ev-5bf63e076995c40d",
+          "ev-dbe247ea1ed53c5b"
+        ]
+      }
+    ]
+  },
+  "HUNT-APP-03": {
+    "name": "Sensitive routes accessed outside owning departments",
+    "category": "application",
+    "matched_events": 1,
+    "result_rows": 1,
+    "top": [
+      {
+        "key": "jamal.reed|/api/v1/payroll/2026-11",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T12:41:00.000Z",
+        "last_seen": "2026-11-03T12:41:00.000Z",
+        "sample_event_ids": [
+          "ev-516748c635918c96"
+        ]
+      }
+    ]
+  },
+  "HUNT-MS-01": {
+    "name": "Assets with both high-risk vulnerabilities and detections",
+    "category": "multi_source",
+    "matched_events": 3,
+    "result_rows": 3,
+    "top": [
+      {
+        "key": "AST-817279|NX-C-029",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T10:06:00.000Z",
+        "last_seen": "2026-11-03T10:06:00.000Z",
+        "sample_event_ids": [
+          "det-484f02d8f484e830"
+        ]
+      },
+      {
+        "key": "AST-817279|NX-B-020",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T12:40:00.000Z",
+        "last_seen": "2026-11-03T12:40:00.000Z",
+        "sample_event_ids": [
+          "det-2f360eab3209c0f2"
+        ]
+      },
+      {
+        "key": "AST-817279|NX-B-011",
+        "count": 1,
+        "metric": 1,
+        "first_seen": "2026-11-03T12:42:00.000Z",
+        "last_seen": "2026-11-03T12:42:00.000Z",
+        "sample_event_ids": [
+          "det-dd80a92b341b198d"
+        ]
+      }
+    ]
+  },
+  "HUNT-MS-02": {
+    "name": "Repeated detections involving the same user",
+    "category": "multi_source",
+    "matched_events": 52,
+    "result_rows": 12,
+    "top": [
+      {
+        "key": "jamal.reed",
+        "count": 6,
+        "metric": 6,
+        "first_seen": "2026-11-03T12:26:40.000Z",
+        "last_seen": "2026-11-03T12:42:00.000Z",
+        "sample_event_ids": [
+          "det-14c32839eb6db12d",
+          "det-4bac9ac3d18feb6e",
+          "det-2a9453f76e0d7bc7",
+          "det-f524da44dac08c2f",
+          "det-b6e16e8e0d46e783"
+        ]
+      },
+      {
+        "key": "bruno.silva",
+        "count": 4,
+        "metric": 3,
+        "first_seen": "2026-11-03T08:21:48.000Z",
+        "last_seen": "2026-11-03T13:34:34.000Z",
+        "sample_event_ids": [
+          "det-86291547c0aa28c8",
+          "det-4f93cbe57d385330",
+          "det-f45868b4343470de",
+          "det-10abcc879f211191"
+        ]
+      },
+      {
+        "key": "gita.rao",
+        "count": 3,
+        "metric": 3,
+        "first_seen": "2026-11-03T08:49:40.000Z",
+        "last_seen": "2026-11-03T12:34:00.000Z",
+        "sample_event_ids": [
+          "det-a1395a429ec41e03",
+          "det-67525c71c56b8d43",
+          "det-9de7b8d93b5e5599"
+        ]
+      }
+    ]
+  },
+  "HUNT-MS-03": {
+    "name": "Sensitive data access by identities with authentication anomalies",
+    "category": "multi_source",
+    "matched_events": 28,
+    "result_rows": 2,
+    "top": [
+      {
+        "key": "sven.lund",
+        "count": 2,
+        "metric": 2,
+        "first_seen": "2026-11-03T02:00:00.000Z",
+        "last_seen": "2026-11-03T15:01:09.000Z",
+        "sample_event_ids": [
+          "det-22da9bdb17041b2c",
+          "det-49252f822fd2d4e3"
+        ]
+      },
+      {
+        "key": "jamal.reed",
+        "count": 5,
+        "metric": 2,
+        "first_seen": "2026-11-03T12:26:40.000Z",
+        "last_seen": "2026-11-03T12:42:00.000Z",
+        "sample_event_ids": [
+          "det-14c32839eb6db12d",
+          "det-4bac9ac3d18feb6e",
+          "det-2a9453f76e0d7bc7",
+          "det-f524da44dac08c2f",
+          "det-f8f30244529457f2"
+        ]
+      }
+    ]
+  },
+  "HUNT-MS-04": {
+    "name": "Repeated detections involving the same host",
+    "category": "multi_source",
+    "matched_events": 39,
+    "result_rows": 11,
+    "top": [
+      {
+        "key": "WS-HUM-06",
+        "count": 3,
+        "metric": 3,
+        "first_seen": "2026-11-03T09:10:00.000Z",
+        "last_seen": "2026-11-03T14:29:22.000Z",
+        "sample_event_ids": [
+          "det-5e68e20da47fdc42",
+          "det-401fea5c0bfc342c",
+          "det-ae0da3367e597515"
+        ]
+      },
+      {
+        "key": "srv-web-01",
+        "count": 3,
+        "metric": 3,
+        "first_seen": "2026-11-03T10:06:00.000Z",
+        "last_seen": "2026-11-03T12:42:00.000Z",
+        "sample_event_ids": [
+          "det-484f02d8f484e830",
+          "det-2f360eab3209c0f2",
+          "det-dd80a92b341b198d"
+        ]
+      },
+      {
+        "key": "WS-ENG-01",
+        "count": 5,
+        "metric": 3,
+        "first_seen": "2026-11-03T10:27:00.000Z",
+        "last_seen": "2026-11-03T14:31:39.000Z",
+        "sample_event_ids": [
+          "det-938da435f8076e1a",
+          "det-7004dd5681d8e08e",
+          "det-4bff4f677ef381c8",
+          "det-d57b7728a5a561d6",
+          "det-b797a15eaef8ba4d"
+        ]
+      }
+    ]
+  }
+}

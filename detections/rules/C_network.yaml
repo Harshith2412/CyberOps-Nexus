@@ -1,0 +1,207 @@
+category: C
+title: Network security
+rules:
+- id: NX-C-021
+  name: Unusual outbound connection volume
+  description: 150+ outbound connections to the internet from one source within five minutes.
+  kind: threshold
+  severity: medium
+  confidence: 0.5
+  telemetry: [zeek_conn, firewall, suricata]
+  attack: []
+  operational_category: network-behaviour-volume
+  playbook: IR-08
+  where: [[event_category, eq, network], [destination_zone, eq, internet], [outcome, eq, success]]
+  group_by: [source_ip]
+  threshold: 150
+  window: 300
+  expected: Alert with connection count.
+  false_positives: Software update storms, backup uploads.
+  investigation: Break down by destination and process; compare with host role.
+  limitations: Volume by connection count, not bytes.
+  tests:
+    positive: [{_n: 150, _every: 1, event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.12, destination_ip: 198.51.100.200, destination_port: 443}]
+    negative: [{_n: 149, _every: 1, event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.12, destination_ip: 198.51.100.200, destination_port: 443}]
+
+- id: NX-C-022
+  name: Repeated denied connections
+  description: Twenty or more denied connections from one source within five minutes.
+  kind: threshold
+  severity: medium
+  confidence: 0.55
+  telemetry: [firewall, zeek_conn]
+  attack: []
+  operational_category: policy-violation
+  playbook: IR-08
+  where: [[event_category, eq, network], [outcome, eq, denied]]
+  group_by: [source_ip]
+  threshold: 20
+  window: 300
+  expected: Alert listing denied destinations.
+  false_positives: Misconfigured application retrying a blocked dependency.
+  investigation: Determine the process and destinations; look for scanning.
+  limitations: Firewall deny logging must be enabled.
+  tests:
+    positive: [{_n: 20, _every: 5, event_category: network, event_type: connection, action: deny, outcome: denied, source_ip: 10.10.0.15, destination_ip: 10.40.0.21, destination_port: 22}]
+    negative: [{_n: 19, _every: 5, event_category: network, event_type: connection, action: deny, outcome: denied, source_ip: 10.10.0.15, destination_ip: 10.40.0.21, destination_port: 22}]
+
+- id: NX-C-023
+  name: Suspicious lateral connectivity pattern
+  description: One corp host connects to admin ports on five or more distinct internal hosts within ten minutes.
+  kind: threshold
+  severity: high
+  confidence: 0.65
+  telemetry: [zeek_conn, firewall, sysmon]
+  attack: [T1021]
+  playbook: IR-08
+  where: [[event_category, eq, network], [network_zone, eq, corp], [destination_zone, in, [corp, server]], [destination_port, in, [22, 135, 445, 3389, 5985, 5986]]]
+  group_by: [source_ip]
+  distinct: destination_ip
+  threshold: 5
+  window: 600
+  expected: Alert with the list of targets.
+  false_positives: IT asset-management scanners on corp subnets.
+  investigation: Identify the process and credentials used; check for successes.
+  limitations: Lateral movement over non-admin ports is not covered.
+  tests:
+    positive: [{event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.16, destination_ip: 10.20.0.11, destination_port: 445}, {event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.16, destination_ip: 10.20.0.12, destination_port: 445}, {event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.16, destination_ip: 10.20.0.13, destination_port: 3389}, {event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.16, destination_ip: 10.20.0.14, destination_port: 5985}, {event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.16, destination_ip: 10.20.0.15, destination_port: 22}]
+    negative: [{_n: 6, event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.16, destination_ip: 10.20.0.11, destination_port: 445}]
+
+- id: NX-C-024
+  name: Unexpected internal network scanning indicators
+  description: Fifteen or more distinct destination ports probed on one host from one source within two minutes.
+  kind: threshold
+  severity: high
+  confidence: 0.7
+  telemetry: [zeek_conn, firewall, suricata]
+  attack: [T1046]
+  playbook: IR-08
+  where: [[event_category, eq, network], [destination_zone, nin, [internet]]]
+  group_by: [source_ip, destination_ip]
+  distinct: destination_port
+  threshold: 15
+  window: 120
+  expected: Alert with the port list.
+  false_positives: Authorized vulnerability scanning (allowlist scanner IPs via suppression).
+  investigation: Confirm whether the source is an approved scanner.
+  limitations: Slow scans spread over more than two minutes evade this rule.
+  tests:
+    positive: [{_n: 15, _every: 1, _vary: {destination_port: 1000}, event_category: network, event_type: connection, action: connect, outcome: denied, source_ip: 10.10.0.17, destination_ip: 10.20.0.13}]
+    negative: [{_n: 15, _every: 10, _vary: {destination_port: 1000}, event_category: network, event_type: connection, action: connect, outcome: denied, source_ip: 10.10.0.17, destination_ip: 10.20.0.13}]
+
+- id: NX-C-025
+  name: Connections to unapproved network destinations
+  description: DNS resolution of a domain outside the approved domain list.
+  kind: single
+  severity: low
+  confidence: 0.35
+  telemetry: [zeek_dns, suricata]
+  attack: [T1071.004]
+  playbook: IR-10
+  where: [[event_category, eq, dns], [destination_domain, not_suffix_ref, approved_domains]]
+  group_by: [source_ip]
+  expected: Low-severity alert feeding correlation.
+  false_positives: Any new SaaS adoption; expected to be the noisiest rule.
+  investigation: Categorise the domain; check reputation and first-seen.
+  limitations: Allowlist maintenance burden; DoH bypasses DNS visibility.
+  tests:
+    positive: [{event_category: dns, event_type: query, action: query, outcome: success, source_ip: 10.10.0.18, destination_domain: files.unknown-share.example}]
+    negative: [{event_category: dns, event_type: query, action: query, outcome: success, source_ip: 10.10.0.18, destination_domain: login.microsoft.com}]
+
+- id: NX-C-026
+  name: Unexpected administrative protocol usage
+  description: Successful SSH/RDP/WinRM to server, DMZ or management zones from outside the management zone.
+  kind: single
+  severity: medium
+  confidence: 0.55
+  telemetry: [zeek_conn, firewall]
+  attack: [T1021]
+  playbook: IR-08
+  where: [[event_category, eq, network], [outcome, eq, success], [destination_port, in_ref, admin_ports], [destination_zone, in, [server, dmz, mgmt]], [network_zone, nin_ref, admin_source_zones]]
+  group_by: [source_ip, destination_ip]
+  expected: Alert per source/destination pair.
+  false_positives: Engineers SSH'ing directly to build servers.
+  investigation: Validate with the admin team; review session recording on jump host.
+  limitations: Encrypted tunnels over 443 are not identified.
+  tests:
+    positive: [{event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.19, destination_ip: 10.20.0.13, destination_port: 3389}]
+    negative: [{event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.40.0.21, destination_ip: 10.20.0.13, destination_port: 3389}]
+
+- id: NX-C-027
+  name: Abnormal DNS query volume
+  description: 300+ DNS queries from one source within five minutes.
+  kind: threshold
+  severity: medium
+  confidence: 0.5
+  telemetry: [zeek_dns, suricata]
+  attack: [T1071.004]
+  playbook: IR-10
+  where: [[event_category, eq, dns]]
+  group_by: [source_ip]
+  threshold: 300
+  window: 300
+  expected: Alert with query count and top domains.
+  false_positives: Resolvers/proxies (exclude via suppression), crawlers.
+  investigation: Look for high-entropy subdomains indicating tunnelling.
+  limitations: Count-based; low-and-slow tunnelling is missed.
+  tests:
+    positive: [{_n: 300, _every: 0.5, event_category: dns, event_type: query, action: query, outcome: success, source_ip: 10.10.0.20, destination_domain: a.nwm.local}]
+    negative: [{_n: 299, _every: 0.5, event_category: dns, event_type: query, action: query, outcome: success, source_ip: 10.10.0.20, destination_domain: a.nwm.local}]
+
+- id: NX-C-028
+  name: Connection to a threat-intelligence indicator
+  description: Network connection to an IP, or DNS lookup of a domain, matching an active indicator with confidence >= 50.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [zeek_conn, zeek_dns, firewall, threat_intel]
+  attack: [T1071]
+  playbook: IR-09
+  where: [[event_category, in, [network, dns]], ["*", any, [[destination_ip, ioc, {type: ip, min_confidence: 50}], [destination_domain, ioc, {type: domain, min_confidence: 50}]]]]
+  group_by: [source_ip]
+  expected: Alert with matched indicator; enrichment records confidence and freshness.
+  false_positives: Stale or shared-hosting indicators (expired IOCs are ignored).
+  investigation: Confirm indicator provenance; check process making the connection.
+  limitations: Quality depends entirely on intel feeds; synthetic indicators in the lab.
+  tests:
+    positive: [{event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.21, destination_ip: 198.51.100.66, destination_port: 443}]
+    negative: [{event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.21, destination_ip: 198.51.100.77, destination_port: 443}, {event_category: network, event_type: connection, action: connect, outcome: success, source_ip: 10.10.0.21, destination_ip: 198.51.100.88, destination_port: 443}]
+
+- id: NX-C-029
+  name: Unauthorized cross-zone network communication
+  description: Traffic between two zones that is not in the approved zone-flow matrix.
+  kind: single
+  severity: medium
+  confidence: 0.6
+  telemetry: [firewall, zeek_conn]
+  attack: []
+  operational_category: segmentation-policy
+  playbook: IR-08
+  where: [[event_category, eq, network], [network_zone, exists], [destination_zone, exists], [[network_zone, destination_zone], nin_ref, approved_flows]]
+  group_by: [source_ip, destination_zone]
+  expected: Alert with zone pair, whether allowed or denied.
+  false_positives: New application flows not yet added to the matrix.
+  investigation: Check firewall rule hit and application owner.
+  limitations: Zone resolution relies on IP plan in inventory.
+  tests:
+    positive: [{event_category: network, event_type: connection, action: deny, outcome: denied, source_ip: 10.30.0.19, destination_ip: 10.10.0.22, destination_port: 445}]
+    negative: [{event_category: network, event_type: connection, action: allow, outcome: success, source_ip: 10.30.0.19, destination_ip: 10.20.0.13, destination_port: 5432}]
+
+- id: NX-C-030
+  name: Unexpected VPN access behavior
+  description: Successful VPN connection from a geography outside the approved list.
+  kind: single
+  severity: medium
+  confidence: 0.55
+  telemetry: [vpn]
+  attack: [T1133]
+  playbook: IR-01
+  where: [[event_category, eq, authentication], [event_type, eq, vpn_connect], [outcome, eq, success], [attributes.geo, nin_ref, approved_vpn_geos]]
+  group_by: [user_id]
+  expected: Alert with geo and client IP.
+  false_positives: Approved travel.
+  investigation: Check travel calendar; confirm MFA approval came from user's device.
+  limitations: GeoIP accuracy.
+  tests:
+    positive: [{event_category: authentication, event_type: vpn_connect, action: vpn_connect, outcome: success, user_id: jamal.reed, source_ip: 192.0.2.140, authentication_method: vpn, attributes: {geo: RO}}]
+    negative: [{event_category: authentication, event_type: vpn_connect, action: vpn_connect, outcome: success, user_id: jamal.reed, source_ip: 192.0.2.141, authentication_method: vpn, attributes: {geo: US}}]

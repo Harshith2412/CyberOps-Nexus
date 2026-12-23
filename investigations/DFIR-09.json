@@ -1,0 +1,81 @@
+{
+  "investigation_id": "DFIR-09",
+  "title": "Suspicious application access activity",
+  "scenario": "SCN-35",
+  "incident_id": "INC-E25E0C350E",
+  "verification_class": "SIMULATED",
+  "events": 4,
+  "alerts": [
+    "alr-78e9b59e2b380141"
+  ],
+  "rules_fired": [
+    "NX-G-063"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EVD-35193767b6974abd",
+      "sha256": "a628f91c5c44e9f1d65ed32425376e707ff5c26f350a161b97679f032538d7fe",
+      "type": "alert_bundle"
+    }
+  ],
+  "integrity_verified": true,
+  "timeline_entries": 6,
+  "response_jobs": [],
+  "incident_state": "new_alert",
+  "recovery_verification": null,
+  "timeline": [
+    {
+      "time": "2026-11-03T12:05:00.000Z",
+      "kind": "event",
+      "source": "app",
+      "summary": "application api_request user_id=dev.patel hostname=support-desk source_ip=10.60.0.31 api_route=/api/v1/tenants/t-002/tickets outcome=denied",
+      "ingestion_time": "2026-11-03T12:04:21.362Z",
+      "ref": "ev-aaa23af7d000a183",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:05:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-G-063 Repeated cross-tenant access-denial events (high)",
+      "detected_at": "2026-11-03T12:07:00.000Z",
+      "ref": "alr-78e9b59e2b380141",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:05:40.000Z",
+      "kind": "event",
+      "source": "app",
+      "summary": "application api_request user_id=dev.patel hostname=support-desk source_ip=10.60.0.31 api_route=/api/v1/tenants/t-003/tickets outcome=denied",
+      "ingestion_time": "2026-11-03T12:05:38.501Z",
+      "ref": "ev-90355cba7297fe65",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:06:20.000Z",
+      "kind": "event",
+      "source": "app",
+      "summary": "application api_request user_id=dev.patel hostname=support-desk source_ip=10.60.0.31 api_route=/api/v1/tenants/t-004/tickets outcome=denied",
+      "ingestion_time": "2026-11-03T12:06:12.983Z",
+      "ref": "ev-5bf63e076995c40d",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T12:07:00.000Z",
+      "kind": "event",
+      "source": "app",
+      "summary": "application api_request user_id=dev.patel hostname=support-desk source_ip=10.60.0.31 api_route=/api/v1/tenants/t-005/tickets outcome=denied",
+      "ingestion_time": "2026-11-03T12:06:53.378Z",
+      "ref": "ev-dbe247ea1ed53c5b",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T18:07:13.491Z",
+      "kind": "evidence",
+      "source": "nexus_evidence",
+      "summary": "alert_bundle sha256=a628f91c5c44e9f1...",
+      "ref": "EVD-35193767b6974abd",
+      "verification_class": "SIMULATED"
+    }
+  ]
+}

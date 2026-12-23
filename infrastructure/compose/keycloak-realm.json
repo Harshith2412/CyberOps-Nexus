@@ -1,0 +1,5 @@
+{"realm": "nexus", "enabled": true,
+ "roles": {"realm": [{"name": "analyst"}, {"name": "investigator"}, {"name": "operator"}, {"name": "approver"},
+                     {"name": "admin"}, {"name": "auditor"}, {"name": "ingest"}]},
+ "clients": [{"clientId": "nexus-api", "publicClient": false, "standardFlowEnabled": false, "serviceAccountsEnabled": true}],
+ "_note": "NOT_RUN. Nexus live profiles currently fail closed; OIDC token validation is a documented gap."}

@@ -1,0 +1,56 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "terms": {
+              "event_category": [
+                "network",
+                "dns"
+              ]
+            }
+          }
+        ],
+        "must_not": []
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "terms": {
+          "field": "source_ip",
+          "min_doc_count": 1,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [
+    [
+      "*",
+      "any",
+      [
+        [
+          "destination_ip",
+          "ioc",
+          {
+            "type": "ip",
+            "min_confidence": 0
+          }
+        ],
+        [
+          "destination_domain",
+          "ioc",
+          {
+            "type": "domain",
+            "min_confidence": 0
+          }
+        ]
+      ]
+    ]
+  ],
+  "fully_translatable": false,
+  "verification_class": "NOT_RUN"
+}

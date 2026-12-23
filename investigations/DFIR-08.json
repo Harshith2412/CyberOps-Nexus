@@ -1,0 +1,65 @@
+{
+  "investigation_id": "DFIR-08",
+  "title": "Suspicious container workload observation",
+  "scenario": "SCN-31",
+  "incident_id": "INC-4E0C29DC82",
+  "verification_class": "SIMULATED",
+  "events": 1,
+  "alerts": [
+    "alr-f21f602bcb6da3ef",
+    "alr-ca40338c581b0760"
+  ],
+  "rules_fired": [
+    "NX-B-012",
+    "NX-F-055"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EVD-f5914457943940b3",
+      "sha256": "224e590bbc387210c42e4bbb207f7bdbba7d8b5a9c018e2d788862d0dde0e30b",
+      "type": "alert_bundle"
+    }
+  ],
+  "integrity_verified": true,
+  "timeline_entries": 4,
+  "response_jobs": [],
+  "incident_state": "new_alert",
+  "recovery_verification": null,
+  "timeline": [
+    {
+      "time": "2026-11-03T11:37:00.000Z",
+      "kind": "event",
+      "source": "tetragon",
+      "summary": "container process_exec hostname=payments-api process_name=sh workload_id=payments-api outcome=success",
+      "ingestion_time": "2026-11-03T11:36:54.260Z",
+      "ref": "ev-1b79ea4e35b59017",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T11:37:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-B-012 Unexpected parent-child process relationship (high)",
+      "detected_at": "2026-11-03T11:37:00.000Z",
+      "ref": "alr-f21f602bcb6da3ef",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T11:37:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-F-055 Container process activity outside baseline (high)",
+      "detected_at": "2026-11-03T11:37:00.000Z",
+      "ref": "alr-ca40338c581b0760",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T18:07:13.491Z",
+      "kind": "evidence",
+      "source": "nexus_evidence",
+      "summary": "alert_bundle sha256=224e590bbc387210...",
+      "ref": "EVD-f5914457943940b3",
+      "verification_class": "SIMULATED"
+    }
+  ]
+}

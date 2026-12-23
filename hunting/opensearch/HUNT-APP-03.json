@@ -1,0 +1,51 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "term": {
+              "event_category": "application"
+            }
+          },
+          {
+            "regexp": {
+              "api_route": "^/api/v1/(payroll|hr/records|ledger/accounts)"
+            }
+          }
+        ],
+        "must_not": []
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "multi_terms": {
+          "terms": [
+            {
+              "field": "user_id"
+            },
+            {
+              "field": "api_route"
+            }
+          ],
+          "min_doc_count": 1,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [
+    [
+      "identity.department",
+      "nin",
+      [
+        "Human Resources",
+        "Finance"
+      ]
+    ]
+  ],
+  "fully_translatable": false,
+  "verification_class": "NOT_RUN"
+}

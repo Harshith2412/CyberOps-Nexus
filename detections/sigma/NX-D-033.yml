@@ -1,0 +1,25 @@
+title: Expansion of cloud permissions outside baseline
+id: 174157cd-8620-5366-9835-07961b68a4ab
+status: experimental
+description: Attachment of an administrator-equivalent managed policy to any principal.
+references:
+- nexus:NX-D-033
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1098.003
+logsource:
+  product: nexus_ncse
+  category: cloud
+detection:
+  selection:
+    cloud_action:
+    - AttachUserPolicy
+    - AttachRolePolicy
+    - AttachGroupPolicy
+    outcome: success
+    attributes.request|re: AdministratorAccess|IAMFullAccess|PowerUserAccess
+  condition: selection
+falsepositives:
+- Sandbox accounts (scope by account if needed).
+level: critical

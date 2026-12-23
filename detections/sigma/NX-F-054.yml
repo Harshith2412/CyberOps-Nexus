@@ -1,0 +1,25 @@
+title: Unexpected interactive workload access
+id: fe6e099b-aeb5-57de-af32-68076065abad
+status: experimental
+description: kubectl exec/attach into a workload.
+references:
+- nexus:NX-F-054
+author: CyberOps Nexus
+date: '2026-11-01'
+tags:
+- attack.t1609
+logsource:
+  product: nexus_ncse
+  category: kubernetes
+detection:
+  selection:
+    action: create
+    attributes.subresource:
+    - exec
+    - attach
+  filter:
+    kubernetes_namespace: dev
+  condition: selection and not filter
+falsepositives:
+- Debugging during incidents.
+level: medium

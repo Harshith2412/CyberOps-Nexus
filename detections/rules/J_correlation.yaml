@@ -1,0 +1,220 @@
+category: J
+title: Multi-source correlation (evaluated over detection events re-injected by the engine)
+rules:
+- id: NX-J-091
+  name: Authentication anomaly followed by privilege modification
+  description: Same identity triggers an authentication-anomaly detection, then a privilege-change detection, within two hours.
+  kind: sequence
+  severity: critical
+  confidence: 0.85
+  telemetry: [detections]
+  attack: [T1078, T1098]
+  playbook: IR-02
+  steps:
+  - [[event_category, eq, detection], [rule_id, in, [NX-A-001, NX-A-003, NX-A-004, NX-A-007, NX-A-008, NX-A-009, NX-C-030, NX-D-034]]]
+  - [[event_category, eq, detection], [rule_id, in, [NX-A-005, NX-A-006, NX-B-019, NX-D-032, NX-D-033, NX-G-066, NX-F-057]]]
+  group_by: [user_id]
+  window: 7200
+  expected: Critical correlated alert; drives incident creation.
+  false_positives: Admin performing a legitimate grant shortly after logging in from a new device.
+  investigation: Follow IR-02; verify both underlying alerts.
+  limitations: Requires both detections to carry the same user_id.
+  tests:
+    positive: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-A-003, user_id: bruno.silva, attributes: {rule_category: A}}, {_at: 1800, event_category: detection, event_type: alert, action: alert, rule_id: NX-A-005, user_id: bruno.silva, attributes: {rule_category: A}}]
+    negative: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-A-003, user_id: bruno.silva, attributes: {rule_category: A}}, {_at: 9000, event_category: detection, event_type: alert, action: alert, rule_id: NX-A-005, user_id: bruno.silva, attributes: {rule_category: A}}]
+
+- id: NX-J-092
+  name: Authentication anomaly followed by unusual endpoint activity
+  description: Authentication-anomaly detection then endpoint-execution detection for the same identity within two hours.
+  kind: sequence
+  severity: high
+  confidence: 0.8
+  telemetry: [detections]
+  attack: [T1078, T1059]
+  playbook: IR-02
+  steps:
+  - [[event_category, eq, detection], [rule_id, in, [NX-A-001, NX-A-003, NX-A-007, NX-A-008, NX-A-009, NX-C-030]]]
+  - [[event_category, eq, detection], [rule_id, in, [NX-B-011, NX-B-012, NX-B-013, NX-B-014, NX-B-015, NX-B-016]]]
+  group_by: [user_id]
+  window: 7200
+  expected: High correlated alert.
+  false_positives: User installing tools after working from home.
+  investigation: Follow IR-04 on the endpoint.
+  limitations: Endpoint detections need user attribution.
+  tests:
+    positive: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-A-008, user_id: alice.ng, attributes: {rule_category: A}}, {_at: 600, event_category: detection, event_type: alert, action: alert, rule_id: NX-B-013, user_id: alice.ng, attributes: {rule_category: B}}]
+    negative: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-B-013, user_id: alice.ng, attributes: {rule_category: B}}, {_at: 600, event_category: detection, event_type: alert, action: alert, rule_id: NX-A-008, user_id: alice.ng, attributes: {rule_category: A}}]
+
+- id: NX-J-093
+  name: Identity anomaly followed by unexpected cloud API actions
+  description: Identity-anomaly detection followed by a cloud IAM/infrastructure detection for the same principal within two hours.
+  kind: sequence
+  severity: critical
+  confidence: 0.8
+  telemetry: [detections]
+  attack: [T1078.004]
+  playbook: IR-12
+  steps:
+  - [[event_category, eq, detection], [rule_id, in, [NX-A-003, NX-A-007, NX-A-008, NX-A-009, NX-D-034, NX-D-035]]]
+  - [[event_category, eq, detection], [rule_id, in, [NX-D-031, NX-D-032, NX-D-033, NX-D-037, NX-D-039, NX-D-040, NX-E-041, NX-E-042, NX-E-044, NX-E-045, NX-E-048]]]
+  group_by: [user_id]
+  window: 7200
+  expected: Critical correlated alert.
+  false_positives: Admin working remotely on cloud changes.
+  investigation: Follow IR-12.
+  limitations: Federated identities must map to the same user_id.
+  tests:
+    positive: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-D-034, user_id: nadia.aziz, attributes: {rule_category: D}}, {_at: 900, event_category: detection, event_type: alert, action: alert, rule_id: NX-D-033, user_id: nadia.aziz, attributes: {rule_category: D}}]
+    negative: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-D-034, user_id: nadia.aziz, attributes: {rule_category: D}}, {_at: 900, event_category: detection, event_type: alert, action: alert, rule_id: NX-D-033, user_id: omar.farah, attributes: {rule_category: D}}]
+
+- id: NX-J-094
+  name: Network anomaly combined with suspicious endpoint events
+  description: Detections from both network (C) and endpoint (B) categories on the same host within one hour.
+  kind: threshold
+  severity: high
+  confidence: 0.75
+  telemetry: [detections]
+  attack: [T1021, T1059]
+  playbook: IR-08
+  where: [[event_category, eq, detection], [attributes.rule_category, in, [B, C]]]
+  group_by: [hostname]
+  distinct: attributes.rule_category
+  threshold: 2
+  window: 3600
+  expected: High correlated alert.
+  false_positives: Software deployment tools (process + many connections).
+  investigation: Follow IR-08 and IR-04 together.
+  limitations: Network detections need host attribution via inventory IP.
+  tests:
+    positive: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-C-023, hostname: WS-OPE-04, attributes: {rule_category: C}}, {_at: 300, event_category: detection, event_type: alert, action: alert, rule_id: NX-B-012, hostname: WS-OPE-04, attributes: {rule_category: B}}]
+    negative: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-C-023, hostname: WS-OPE-04, attributes: {rule_category: C}}, {_at: 300, event_category: detection, event_type: alert, action: alert, rule_id: NX-C-022, hostname: WS-OPE-04, attributes: {rule_category: C}}]
+
+- id: NX-J-095
+  name: Known vulnerability combined with related suspicious observations
+  description: Suspicious endpoint/network/container/application detection on an asset with an open finding CVSS >= 7.0.
+  kind: single
+  severity: high
+  confidence: 0.7
+  telemetry: [detections, vulnerability_scans]
+  attack: [T1190]
+  playbook: IR-19
+  where: [[event_category, eq, detection], [attributes.rule_category, in, [B, C, F, G]], [asset_id, vuln_gte, 7.0]]
+  group_by: [asset_id]
+  expected: Alert linking finding and detection; does not assert exploitation.
+  false_positives: Unrelated noise on a vulnerable host.
+  investigation: Follow IR-19; check whether the observation relates to the vulnerable component.
+  limitations: Asset-level, not component-level, relationship.
+  tests:
+    positive: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-B-020, hostname: srv-app-01, attributes: {rule_category: B}}]
+    negative: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-B-020, hostname: srv-app-02, attributes: {rule_category: B}}]
+
+- id: NX-J-096
+  name: Threat-intelligence match combined with endpoint evidence
+  description: TI-indicator detection and an endpoint detection on the same host within one hour.
+  kind: threshold
+  severity: critical
+  confidence: 0.85
+  telemetry: [detections, threat_intel]
+  attack: [T1071]
+  playbook: IR-09
+  where: [[event_category, eq, detection], [rule_id, in, [NX-C-028, NX-B-011, NX-B-012, NX-B-013, NX-B-015, NX-B-016]]]
+  group_by: [hostname]
+  distinct: attributes.rule_category
+  threshold: 2
+  window: 3600
+  expected: Critical correlated alert.
+  false_positives: Low-quality indicator plus unrelated process alert.
+  investigation: Follow IR-09.
+  limitations: Network-only corroboration is not counted by this rule.
+  tests:
+    positive: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-C-028, hostname: WS-ENG-08, attributes: {rule_category: C}}, {_at: 120, event_category: detection, event_type: alert, action: alert, rule_id: NX-B-011, hostname: WS-ENG-08, attributes: {rule_category: B}}]
+    negative: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-C-028, hostname: WS-ENG-08, attributes: {rule_category: C}}, {_at: 120, event_category: detection, event_type: alert, action: alert, rule_id: NX-C-028, hostname: WS-ENG-08, attributes: {rule_category: C}}]
+
+- id: NX-J-097
+  name: Unapproved infrastructure change followed by external exposure
+  description: Infrastructure-change detection followed by a public-exposure detection from the same actor within two hours.
+  kind: sequence
+  severity: critical
+  confidence: 0.8
+  telemetry: [detections]
+  attack: [T1562.007, T1530]
+  playbook: IR-13
+  steps:
+  - [[event_category, eq, detection], [rule_id, in, [NX-E-042, NX-E-045, NX-D-032, NX-F-051, NX-E-046]]]
+  - [[event_category, eq, detection], [rule_id, in, [NX-E-041, NX-E-043]]]
+  group_by: [user_id]
+  window: 7200
+  expected: Critical correlated alert.
+  false_positives: Deliberate but unticketed vendor access set-ups.
+  investigation: Follow IR-13.
+  limitations: Actor attribution must match.
+  tests:
+    positive: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-E-042, user_id: sven.lund, attributes: {rule_category: E}}, {_at: 400, event_category: detection, event_type: alert, action: alert, rule_id: NX-E-041, user_id: sven.lund, attributes: {rule_category: E}}]
+    negative: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-E-041, user_id: sven.lund, attributes: {rule_category: E}}]
+
+- id: NX-J-098
+  name: Suspicious application activity combined with identity anomalies
+  description: Application (G) and identity (A) detections for the same user within one hour.
+  kind: threshold
+  severity: high
+  confidence: 0.75
+  telemetry: [detections]
+  attack: [T1078]
+  playbook: IR-17
+  where: [[event_category, eq, detection], [attributes.rule_category, in, [A, G]]]
+  group_by: [user_id]
+  distinct: attributes.rule_category
+  threshold: 2
+  window: 3600
+  expected: High correlated alert.
+  false_positives: Locked-out user hammering the app.
+  investigation: Follow IR-17 and IR-01.
+  limitations: App events need user attribution.
+  tests:
+    positive: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-A-008, user_id: vera.kral, attributes: {rule_category: A}}, {_at: 600, event_category: detection, event_type: alert, action: alert, rule_id: NX-G-065, user_id: vera.kral, attributes: {rule_category: G}}]
+    negative: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-A-008, user_id: vera.kral, attributes: {rule_category: A}}, {_at: 4000, event_category: detection, event_type: alert, action: alert, rule_id: NX-G-065, user_id: vera.kral, attributes: {rule_category: G}}]
+
+- id: NX-J-099
+  name: Runtime security alert combined with unauthorized workload configuration
+  description: Workload-configuration detection followed by a runtime detection on the same workload within one hour.
+  kind: sequence
+  severity: critical
+  confidence: 0.85
+  telemetry: [detections]
+  attack: [T1610, T1611]
+  playbook: IR-16
+  steps:
+  - [[event_category, eq, detection], [rule_id, in, [NX-F-051, NX-F-052, NX-F-053]]]
+  - [[event_category, eq, detection], [rule_id, in, [NX-F-054, NX-F-055, NX-F-056, NX-F-059]]]
+  group_by: [workload_id]
+  window: 3600
+  expected: Critical correlated alert.
+  false_positives: Debug images used during incidents.
+  investigation: Follow IR-16; consider SOAR-18 isolation.
+  limitations: Workload naming must be consistent across audit and runtime telemetry.
+  tests:
+    positive: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-F-051, workload_id: debug-pod, attributes: {rule_category: F}}, {_at: 300, event_category: detection, event_type: alert, action: alert, rule_id: NX-F-055, workload_id: debug-pod, attributes: {rule_category: F}}]
+    negative: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-F-051, workload_id: debug-pod, attributes: {rule_category: F}}, {_at: 300, event_category: detection, event_type: alert, action: alert, rule_id: NX-F-055, workload_id: other-pod, attributes: {rule_category: F}}]
+
+- id: NX-J-100
+  name: Multiple independent security alerts involving the same critical asset
+  description: Three or more distinct detection rules fire on the same critical asset within one hour.
+  kind: threshold
+  severity: critical
+  confidence: 0.8
+  telemetry: [detections, inventory]
+  attack: []
+  operational_category: alert-clustering
+  playbook: IR-02
+  where: [[event_category, eq, detection], [asset_criticality, eq, critical]]
+  group_by: [asset_id]
+  distinct: rule_id
+  threshold: 3
+  window: 3600
+  expected: Critical correlated alert.
+  false_positives: Noisy rules on critical infrastructure.
+  investigation: Review all contributing alerts as one incident.
+  limitations: Distinct rules, not distinct root causes.
+  tests:
+    positive: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-B-017, hostname: srv-db-01, attributes: {rule_category: B}}, {event_category: detection, event_type: alert, action: alert, rule_id: NX-B-020, hostname: srv-db-01, attributes: {rule_category: B}}, {event_category: detection, event_type: alert, action: alert, rule_id: NX-C-026, hostname: srv-db-01, attributes: {rule_category: C}}]
+    negative: [{event_category: detection, event_type: alert, action: alert, rule_id: NX-B-017, hostname: srv-app-02, attributes: {rule_category: B}}, {event_category: detection, event_type: alert, action: alert, rule_id: NX-B-020, hostname: srv-app-02, attributes: {rule_category: B}}, {event_category: detection, event_type: alert, action: alert, rule_id: NX-C-026, hostname: srv-app-02, attributes: {rule_category: C}}]

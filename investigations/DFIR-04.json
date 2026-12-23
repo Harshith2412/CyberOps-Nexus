@@ -1,0 +1,54 @@
+{
+  "investigation_id": "DFIR-04",
+  "title": "Designated file integrity incident",
+  "scenario": "SCN-11",
+  "incident_id": "CASE-DFIR-04",
+  "verification_class": "SIMULATED",
+  "events": 1,
+  "alerts": [
+    "alr-c270c72842dd1d0c"
+  ],
+  "rules_fired": [
+    "NX-B-020"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EVD-4eeed2dc0d334f8f",
+      "sha256": "2b3cc0bc86cd5918dac1cd3f64e17f5749a142da130755ded92bf75d66616af7",
+      "type": "log_extract"
+    }
+  ],
+  "integrity_verified": true,
+  "timeline_entries": 3,
+  "response_jobs": [],
+  "incident_state": "no incident (below incident threshold)",
+  "recovery_verification": null,
+  "timeline": [
+    {
+      "time": "2026-11-03T09:17:00.000Z",
+      "kind": "event",
+      "source": "wazuh",
+      "summary": "file integrity_mismatch hostname=srv-file-01 file_path=/opt/nexus-test/designated.conf outcome=success",
+      "ingestion_time": "2026-11-03T09:16:52.946Z",
+      "ref": "ev-20d95b280e50d308",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T09:17:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-B-020 Endpoint file-integrity deviation (medium)",
+      "detected_at": "2026-11-03T09:17:00.000Z",
+      "ref": "alr-c270c72842dd1d0c",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T18:07:13.491Z",
+      "kind": "evidence",
+      "source": "nexus_evidence",
+      "summary": "log_extract sha256=2b3cc0bc86cd5918...",
+      "ref": "EVD-4eeed2dc0d334f8f",
+      "verification_class": "SIMULATED"
+    }
+  ]
+}

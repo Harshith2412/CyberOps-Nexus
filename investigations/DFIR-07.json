@@ -1,0 +1,54 @@
+{
+  "investigation_id": "DFIR-07",
+  "title": "Unauthorized cloud configuration modification",
+  "scenario": "SCN-25",
+  "incident_id": "INC-D759E13C05",
+  "verification_class": "SIMULATED",
+  "events": 1,
+  "alerts": [
+    "alr-8450353f86955a39"
+  ],
+  "rules_fired": [
+    "NX-E-041"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EVD-c29c659fb7474f3c",
+      "sha256": "fefd20215141c677624a21a943c48384ff512a3e786daba3789e2460cbfeb17d",
+      "type": "alert_bundle"
+    }
+  ],
+  "integrity_verified": true,
+  "timeline_entries": 3,
+  "response_jobs": [],
+  "incident_state": "new_alert",
+  "recovery_verification": null,
+  "timeline": [
+    {
+      "time": "2026-11-03T10:55:00.000Z",
+      "kind": "event",
+      "source": "cloudtrail",
+      "summary": "cloud api_call user_id=elif.kaya hostname=s3://nwm-finance-reports source_ip=10.60.0.32 cloud_action=PutBucketAcl outcome=success",
+      "ingestion_time": "2026-11-03T10:54:57.731Z",
+      "ref": "ev-6a1fa255dcb66757",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T10:55:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-E-041 Unexpected public storage configuration (critical)",
+      "detected_at": "2026-11-03T10:55:00.000Z",
+      "ref": "alr-8450353f86955a39",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T18:07:13.491Z",
+      "kind": "evidence",
+      "source": "nexus_evidence",
+      "summary": "alert_bundle sha256=fefd20215141c677...",
+      "ref": "EVD-c29c659fb7474f3c",
+      "verification_class": "SIMULATED"
+    }
+  ]
+}

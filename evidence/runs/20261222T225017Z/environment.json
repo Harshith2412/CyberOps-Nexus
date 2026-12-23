@@ -1,0 +1,9 @@
+{
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-6.18.44-fc-v4990-x86_64-with-glibc2.39",
+  "cpu_count": 1,
+  "container_runtime": null,
+  "go": null,
+  "rustc": null,
+  "pwsh": null
+}

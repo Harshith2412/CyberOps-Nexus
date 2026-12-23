@@ -1,0 +1,3 @@
+# NEXUS-FIXTURE (not executable; text only)
+# Invoke-WebRequest https://fixture-download.example/a -OutFile a
+# Start-Process a

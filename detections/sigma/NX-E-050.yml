@@ -1,0 +1,20 @@
+title: Cloud infrastructure configuration drift
+id: 40523fec-2be4-58e1-9d9d-beb13bd2bff2
+status: experimental
+description: Posture check reports a cloud resource drifted from its declared baseline.
+references:
+- nexus:NX-E-050
+author: CyberOps Nexus
+date: '2026-11-01'
+tags: []
+logsource:
+  product: nexus_ncse
+  category: configuration
+detection:
+  selection:
+    event_type: config_drift
+    attributes.resource_type: cloud
+  condition: selection
+falsepositives:
+- Out-of-band but approved console changes awaiting IaC update.
+level: medium

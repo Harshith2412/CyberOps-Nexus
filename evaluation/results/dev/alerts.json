@@ -1,0 +1,5460 @@
+[
+  {
+    "alert_id": "alr-b4d697bbe5139a5a",
+    "rule_id": "NX-A-007",
+    "rule_name": "Authentication outside the account's access baseline hours",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "low",
+    "confidence": 0.4,
+    "group_key": "sven.lund",
+    "entities": {
+      "user_id": [
+        "sven.lund"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "10.10.0.20"
+      ],
+      "session_id": [
+        "0x1fc9c"
+      ]
+    },
+    "event_ids": [
+      "ev-7ecb2a5b91fce3eb",
+      "ev-1b588c871088aa6f"
+    ],
+    "source_event_ids": [
+      "ev-1b588c871088aa6f",
+      "ev-7ecb2a5b91fce3eb"
+    ],
+    "first_time": "2026-11-03T02:00:00.000Z",
+    "last_time": "2026-11-03T02:01:00.000Z",
+    "detected_at_watermark": "2026-11-03T02:00:00.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-ba1cbe2f092e1e48",
+    "rule_id": "NX-A-007",
+    "rule_name": "Authentication outside the account's access baseline hours",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "low",
+    "confidence": 0.4,
+    "group_key": "tara.bose",
+    "entities": {
+      "user_id": [
+        "tara.bose"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "10.60.0.21"
+      ],
+      "session_id": [
+        "0x1fca0"
+      ]
+    },
+    "event_ids": [
+      "ev-474cc824c0ef089f"
+    ],
+    "source_event_ids": [
+      "ev-474cc824c0ef089f"
+    ],
+    "first_time": "2026-11-03T02:02:00.000Z",
+    "last_time": "2026-11-03T02:02:00.000Z",
+    "detected_at_watermark": "2026-11-03T02:02:00.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-a1c7fb9a147dbb1d",
+    "rule_id": "NX-A-001",
+    "rule_name": "Repeated failed authentication for a single account",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "chen.wei",
+    "entities": {
+      "user_id": [
+        "chen.wei"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "10.10.0.12"
+      ],
+      "session_id": [
+        "0x1fa8c",
+        "0x1fa8e",
+        "0x1fa90",
+        "0x1fa92",
+        "0x1fa94"
+      ]
+    },
+    "event_ids": [
+      "ev-0c58a9c48871e9f6",
+      "ev-b38cc797f7f9dd16",
+      "ev-393f42dd2a022bd8",
+      "ev-a6cedd1437eefd1b",
+      "ev-ab79e17efcb5d7ea",
+      "ev-732bbfae335ab0cf"
+    ],
+    "source_event_ids": [
+      "ev-0c58a9c48871e9f6",
+      "ev-393f42dd2a022bd8",
+      "ev-732bbfae335ab0cf",
+      "ev-a6cedd1437eefd1b",
+      "ev-ab79e17efcb5d7ea",
+      "ev-b38cc797f7f9dd16"
+    ],
+    "first_time": "2026-11-03T08:07:00.000Z",
+    "last_time": "2026-11-03T08:08:40.000Z",
+    "detected_at_watermark": "2026-11-03T08:08:20.000Z",
+    "attack": [
+      "T1110.001"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 5
+    }
+  },
+  {
+    "alert_id": "alr-10e0335758826fd8",
+    "rule_id": "NX-A-002",
+    "rule_name": "Authentication failures across multiple accounts",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "high",
+    "confidence": 0.7,
+    "group_key": "203.0.113.21",
+    "entities": {
+      "user_id": [
+        "alice.ng",
+        "bruno.silva",
+        "chen.wei",
+        "dana.ortiz",
+        "emeka.obi",
+        "fatima.khan"
+      ],
+      "hostname": [
+        "srv-web-01"
+      ],
+      "asset_id": [
+        "AST-817279"
+      ],
+      "source_ip": [
+        "203.0.113.21"
+      ]
+    },
+    "event_ids": [
+      "ev-0774d664fecbc51e",
+      "ev-212a066af3b163e4",
+      "ev-b034bdef8444ce10",
+      "ev-367c3f3c1121051c",
+      "ev-971d78f5af2a54bd",
+      "ev-5e193a34b5feb26a",
+      "ev-5e0cbb44fc798bc7"
+    ],
+    "source_event_ids": [
+      "ev-0774d664fecbc51e",
+      "ev-212a066af3b163e4",
+      "ev-367c3f3c1121051c",
+      "ev-5e0cbb44fc798bc7",
+      "ev-5e193a34b5feb26a",
+      "ev-971d78f5af2a54bd",
+      "ev-b034bdef8444ce10"
+    ],
+    "first_time": "2026-11-03T08:14:00.000Z",
+    "last_time": "2026-11-03T08:15:30.000Z",
+    "detected_at_watermark": "2026-11-03T08:15:15.000Z",
+    "attack": [
+      "T1110.003"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 6
+    }
+  },
+  {
+    "alert_id": "alr-8078f80ad5556c04",
+    "rule_id": "NX-A-001",
+    "rule_name": "Repeated failed authentication for a single account",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "bruno.silva",
+    "entities": {
+      "user_id": [
+        "bruno.silva"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "198.51.100.120"
+      ],
+      "session_id": [
+        "0x1fa9f",
+        "0x1faa1",
+        "0x1faa3",
+        "0x1faa5",
+        "0x1faa7"
+      ]
+    },
+    "event_ids": [
+      "ev-fda1ecc267f6eae0",
+      "ev-e15e0ce56eb5b13f",
+      "ev-08c2ba67b16845a8",
+      "ev-052e53c0f4f62a25",
+      "ev-7e10ca3940c2ba37"
+    ],
+    "source_event_ids": [
+      "ev-052e53c0f4f62a25",
+      "ev-08c2ba67b16845a8",
+      "ev-7e10ca3940c2ba37",
+      "ev-e15e0ce56eb5b13f",
+      "ev-fda1ecc267f6eae0"
+    ],
+    "first_time": "2026-11-03T08:21:00.000Z",
+    "last_time": "2026-11-03T08:21:48.000Z",
+    "detected_at_watermark": "2026-11-03T08:21:48.000Z",
+    "attack": [
+      "T1110.001"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 5
+    }
+  },
+  {
+    "alert_id": "alr-ebd2ca4b744357c6",
+    "rule_id": "NX-A-003",
+    "rule_name": "Successful authentication following a failure burst",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "high",
+    "confidence": 0.75,
+    "group_key": "bruno.silva",
+    "entities": {
+      "user_id": [
+        "bruno.silva"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "198.51.100.120"
+      ],
+      "session_id": [
+        "0x1fa9f",
+        "0x1faa1",
+        "0x1faa3",
+        "0x1faa5",
+        "0x1faa7",
+        "0x1faa9"
+      ]
+    },
+    "event_ids": [
+      "ev-fda1ecc267f6eae0",
+      "ev-e15e0ce56eb5b13f",
+      "ev-08c2ba67b16845a8",
+      "ev-052e53c0f4f62a25",
+      "ev-7e10ca3940c2ba37",
+      "ev-67a7629443a21b6e"
+    ],
+    "source_event_ids": [
+      "ev-052e53c0f4f62a25",
+      "ev-08c2ba67b16845a8",
+      "ev-67a7629443a21b6e",
+      "ev-7e10ca3940c2ba37",
+      "ev-e15e0ce56eb5b13f",
+      "ev-fda1ecc267f6eae0"
+    ],
+    "first_time": "2026-11-03T08:21:00.000Z",
+    "last_time": "2026-11-03T08:24:20.000Z",
+    "detected_at_watermark": "2026-11-03T08:24:20.000Z",
+    "attack": [
+      "T1110"
+    ],
+    "playbook": "IR-02",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-4d95cde106b024f3",
+    "rule_id": "NX-A-008",
+    "rule_name": "Authentication from an unfamiliar source",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "bruno.silva",
+    "entities": {
+      "user_id": [
+        "bruno.silva"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "198.51.100.120"
+      ],
+      "session_id": [
+        "0x1faa9"
+      ]
+    },
+    "event_ids": [
+      "ev-67a7629443a21b6e"
+    ],
+    "source_event_ids": [
+      "ev-67a7629443a21b6e"
+    ],
+    "first_time": "2026-11-03T08:24:20.000Z",
+    "last_time": "2026-11-03T08:24:20.000Z",
+    "detected_at_watermark": "2026-11-03T08:24:20.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-b02614bfdcdb6533",
+    "rule_id": "NX-A-004",
+    "rule_name": "Access attempt by a disabled account",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "high",
+    "confidence": 0.85,
+    "group_key": "former.employee",
+    "entities": {
+      "user_id": [
+        "former.employee"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "10.10.0.30"
+      ],
+      "session_id": [
+        "0x1faab"
+      ]
+    },
+    "event_ids": [
+      "ev-711e73f738f55f86"
+    ],
+    "source_event_ids": [
+      "ev-711e73f738f55f86"
+    ],
+    "first_time": "2026-11-03T08:28:00.000Z",
+    "last_time": "2026-11-03T08:28:00.000Z",
+    "detected_at_watermark": "2026-11-03T08:28:00.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-17f6b03e5c1ee78c",
+    "rule_id": "NX-A-005",
+    "rule_name": "Unexpected privileged group membership",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "critical",
+    "confidence": 0.8,
+    "group_key": "dana.ortiz",
+    "entities": {
+      "user_id": [
+        "dana.ortiz"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ]
+    },
+    "event_ids": [
+      "ev-10e5b060f8406835"
+    ],
+    "source_event_ids": [
+      "ev-10e5b060f8406835"
+    ],
+    "first_time": "2026-11-03T08:35:00.000Z",
+    "last_time": "2026-11-03T08:35:00.000Z",
+    "detected_at_watermark": "2026-11-03T08:35:00.000Z",
+    "attack": [
+      "T1098"
+    ],
+    "playbook": "IR-03",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-ec8eb0a618bbfd52",
+    "rule_id": "NX-A-008",
+    "rule_name": "Authentication from an unfamiliar source",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "fatima.khan",
+    "entities": {
+      "user_id": [
+        "fatima.khan"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "192.0.2.55"
+      ],
+      "session_id": [
+        "0x1faae"
+      ]
+    },
+    "event_ids": [
+      "ev-95486405a504e3bb"
+    ],
+    "source_event_ids": [
+      "ev-95486405a504e3bb"
+    ],
+    "first_time": "2026-11-03T08:42:00.000Z",
+    "last_time": "2026-11-03T08:42:00.000Z",
+    "detected_at_watermark": "2026-11-03T08:42:00.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-9a97359309d91b17",
+    "rule_id": "NX-A-008",
+    "rule_name": "Authentication from an unfamiliar source",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "gita.rao",
+    "entities": {
+      "user_id": [
+        "gita.rao"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "198.51.100.140"
+      ],
+      "session_id": [
+        "0x1fab2"
+      ]
+    },
+    "event_ids": [
+      "ev-b9747f52cbc157ae",
+      "ev-d5a53ca6bd7c91ba"
+    ],
+    "source_event_ids": [
+      "ev-b9747f52cbc157ae",
+      "ev-d5a53ca6bd7c91ba"
+    ],
+    "first_time": "2026-11-03T08:49:40.000Z",
+    "last_time": "2026-11-03T08:50:20.000Z",
+    "detected_at_watermark": "2026-11-03T08:49:40.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-111288a296dd37c0",
+    "rule_id": "NX-A-009",
+    "rule_name": "Suspicious concurrent session behavior",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "gita.rao",
+    "entities": {
+      "user_id": [
+        "gita.rao"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "10.10.0.14",
+        "198.51.100.140",
+        "192.0.2.201"
+      ],
+      "session_id": [
+        "0x1fab0",
+        "0x1fab2",
+        "0x1fab4"
+      ]
+    },
+    "event_ids": [
+      "ev-02a908a34cd600e5",
+      "ev-b9747f52cbc157ae",
+      "ev-d5a53ca6bd7c91ba"
+    ],
+    "source_event_ids": [
+      "ev-02a908a34cd600e5",
+      "ev-b9747f52cbc157ae",
+      "ev-d5a53ca6bd7c91ba"
+    ],
+    "first_time": "2026-11-03T08:49:00.000Z",
+    "last_time": "2026-11-03T08:50:20.000Z",
+    "detected_at_watermark": "2026-11-03T08:50:20.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-02",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 3
+    }
+  },
+  {
+    "alert_id": "alr-7323cbe6a6193b38",
+    "rule_id": "NX-A-011",
+    "rule_name": "Expired privileged access grant still active",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "high",
+    "confidence": 0.85,
+    "group_key": "hiro.sato|Domain Admins",
+    "entities": {
+      "user_id": [
+        "hiro.sato"
+      ]
+    },
+    "event_ids": [
+      "ev-5a42bd77866dcb2e"
+    ],
+    "source_event_ids": [
+      "ev-5a42bd77866dcb2e"
+    ],
+    "first_time": "2026-11-03T08:56:00.000Z",
+    "last_time": "2026-11-03T08:56:00.000Z",
+    "detected_at_watermark": "2026-11-03T08:56:00.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-03",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-754cf0421a3087ad",
+    "rule_id": "NX-B-011",
+    "rule_name": "Unapproved process execution",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "WS-INF-05|nexus-benign-test.exe",
+    "entities": {
+      "user_id": [
+        "ines.costa"
+      ],
+      "hostname": [
+        "WS-INF-05"
+      ],
+      "asset_id": [
+        "AST-503327"
+      ],
+      "process_id": [
+        10719
+      ]
+    },
+    "event_ids": [
+      "ev-608f59b8aa0c0b0f"
+    ],
+    "source_event_ids": [
+      "ev-608f59b8aa0c0b0f"
+    ],
+    "first_time": "2026-11-03T09:03:00.000Z",
+    "last_time": "2026-11-03T09:03:00.000Z",
+    "detected_at_watermark": "2026-11-03T09:03:00.000Z",
+    "attack": [],
+    "playbook": "IR-04",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-3e51c8dab6de6255",
+    "rule_id": "NX-B-011",
+    "rule_name": "Unapproved process execution",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "WS-HUM-06|powershell.exe",
+    "entities": {
+      "user_id": [
+        "kofi.mensah"
+      ],
+      "hostname": [
+        "WS-HUM-06"
+      ],
+      "asset_id": [
+        "AST-530681"
+      ],
+      "process_id": [
+        10721
+      ]
+    },
+    "event_ids": [
+      "ev-0f99597b066c2251"
+    ],
+    "source_event_ids": [
+      "ev-0f99597b066c2251"
+    ],
+    "first_time": "2026-11-03T09:10:00.000Z",
+    "last_time": "2026-11-03T09:10:00.000Z",
+    "detected_at_watermark": "2026-11-03T09:10:00.000Z",
+    "attack": [],
+    "playbook": "IR-04",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-6053bd2e5cb79616",
+    "rule_id": "NX-B-012",
+    "rule_name": "Unexpected parent-child process relationship",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "high",
+    "confidence": 0.75,
+    "group_key": "WS-HUM-06",
+    "entities": {
+      "user_id": [
+        "kofi.mensah"
+      ],
+      "hostname": [
+        "WS-HUM-06"
+      ],
+      "asset_id": [
+        "AST-530681"
+      ],
+      "process_id": [
+        10721
+      ]
+    },
+    "event_ids": [
+      "ev-0f99597b066c2251"
+    ],
+    "source_event_ids": [
+      "ev-0f99597b066c2251"
+    ],
+    "first_time": "2026-11-03T09:10:00.000Z",
+    "last_time": "2026-11-03T09:10:00.000Z",
+    "detected_at_watermark": "2026-11-03T09:10:00.000Z",
+    "attack": [
+      "T1059"
+    ],
+    "playbook": "IR-04",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-c270c72842dd1d0c",
+    "rule_id": "NX-B-020",
+    "rule_name": "Endpoint file-integrity deviation",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "srv-file-01|/opt/nexus-test/designated.conf",
+    "entities": {
+      "hostname": [
+        "srv-file-01"
+      ],
+      "asset_id": [
+        "AST-734613"
+      ]
+    },
+    "event_ids": [
+      "ev-20d95b280e50d308"
+    ],
+    "source_event_ids": [
+      "ev-20d95b280e50d308"
+    ],
+    "first_time": "2026-11-03T09:17:00.000Z",
+    "last_time": "2026-11-03T09:17:00.000Z",
+    "detected_at_watermark": "2026-11-03T09:17:00.000Z",
+    "attack": [
+      "T1565.001"
+    ],
+    "playbook": "IR-07",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-8530a09ca5fe83ea",
+    "rule_id": "NX-B-015",
+    "rule_name": "Unapproved system service creation",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "high",
+    "confidence": 0.65,
+    "group_key": "srv-app-02",
+    "entities": {
+      "hostname": [
+        "srv-app-02"
+      ],
+      "asset_id": [
+        "AST-136777"
+      ]
+    },
+    "event_ids": [
+      "ev-7781f38f0636e187"
+    ],
+    "source_event_ids": [
+      "ev-7781f38f0636e187"
+    ],
+    "first_time": "2026-11-03T09:24:00.000Z",
+    "last_time": "2026-11-03T09:24:00.000Z",
+    "detected_at_watermark": "2026-11-03T09:24:00.000Z",
+    "attack": [
+      "T1543.003"
+    ],
+    "playbook": "IR-04",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-0396f07d4f8c4418",
+    "rule_id": "NX-B-014",
+    "rule_name": "Unexpected scheduled task modification",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "WS-CUS-07",
+    "entities": {
+      "user_id": [
+        "mateo.lopez"
+      ],
+      "hostname": [
+        "WS-CUS-07"
+      ],
+      "asset_id": [
+        "AST-251079"
+      ]
+    },
+    "event_ids": [
+      "ev-b08cb03861e1b65e"
+    ],
+    "source_event_ids": [
+      "ev-b08cb03861e1b65e"
+    ],
+    "first_time": "2026-11-03T09:31:00.000Z",
+    "last_time": "2026-11-03T09:31:00.000Z",
+    "detected_at_watermark": "2026-11-03T09:31:00.000Z",
+    "attack": [
+      "T1053.005"
+    ],
+    "playbook": "IR-04",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-53e51db31b7f5324",
+    "rule_id": "NX-B-017",
+    "rule_name": "Sensitive host configuration modification",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "high",
+    "confidence": 0.7,
+    "group_key": "WS-ENG-08",
+    "entities": {
+      "hostname": [
+        "WS-ENG-08"
+      ],
+      "asset_id": [
+        "AST-629137"
+      ]
+    },
+    "event_ids": [
+      "ev-349c2ea4b89fbecd"
+    ],
+    "source_event_ids": [
+      "ev-349c2ea4b89fbecd"
+    ],
+    "first_time": "2026-11-03T09:45:00.000Z",
+    "last_time": "2026-11-03T09:45:00.000Z",
+    "detected_at_watermark": "2026-11-03T09:45:00.000Z",
+    "attack": [
+      "T1112",
+      "T1556"
+    ],
+    "playbook": "IR-07",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-fb58931628a630d2",
+    "rule_id": "NX-I-082",
+    "rule_name": "Monitoring agent disabled or unavailable",
+    "rule_version": 1,
+    "category": "I",
+    "severity": "high",
+    "confidence": 0.65,
+    "group_key": "srv-backup-01",
+    "entities": {
+      "hostname": [
+        "srv-backup-01"
+      ]
+    },
+    "event_ids": [
+      "gap-3c67929ba9c18f95",
+      "ev-ee41dc279990c4cf"
+    ],
+    "source_event_ids": [
+      "ev-ee41dc279990c4cf",
+      "gap-3c67929ba9c18f95"
+    ],
+    "first_time": "2026-11-03T09:50:55.788Z",
+    "last_time": "2026-11-03T10:20:56.298Z",
+    "detected_at_watermark": "2026-11-03T09:50:55.788Z",
+    "attack": [],
+    "playbook": "IR-05",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "gap_seconds": 900
+    }
+  },
+  {
+    "alert_id": "alr-a97a929b8cebf5a3",
+    "rule_id": "NX-B-011",
+    "rule_name": "Unapproved process execution",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "WS-SEC-09|cmd.exe",
+    "entities": {
+      "user_id": [
+        "quinn.hart"
+      ],
+      "hostname": [
+        "WS-SEC-09"
+      ],
+      "asset_id": [
+        "AST-843001"
+      ],
+      "process_id": [
+        10728
+      ]
+    },
+    "event_ids": [
+      "ev-30f18afe4b3a8b12"
+    ],
+    "source_event_ids": [
+      "ev-30f18afe4b3a8b12"
+    ],
+    "first_time": "2026-11-03T09:52:00.000Z",
+    "last_time": "2026-11-03T09:52:00.000Z",
+    "detected_at_watermark": "2026-11-03T09:52:00.000Z",
+    "attack": [],
+    "playbook": "IR-04",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-8e1193bcb15aac5d",
+    "rule_id": "NX-B-012",
+    "rule_name": "Unexpected parent-child process relationship",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "high",
+    "confidence": 0.75,
+    "group_key": "WS-SEC-09",
+    "entities": {
+      "user_id": [
+        "quinn.hart"
+      ],
+      "hostname": [
+        "WS-SEC-09"
+      ],
+      "asset_id": [
+        "AST-843001"
+      ],
+      "process_id": [
+        10728
+      ]
+    },
+    "event_ids": [
+      "ev-30f18afe4b3a8b12"
+    ],
+    "source_event_ids": [
+      "ev-30f18afe4b3a8b12"
+    ],
+    "first_time": "2026-11-03T09:52:00.000Z",
+    "last_time": "2026-11-03T09:52:00.000Z",
+    "detected_at_watermark": "2026-11-03T09:52:00.000Z",
+    "attack": [
+      "T1059"
+    ],
+    "playbook": "IR-04",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-9544bdb2582613db",
+    "rule_id": "NX-C-022",
+    "rule_name": "Repeated denied connections",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "medium",
+    "confidence": 0.55,
+    "group_key": "10.10.0.20",
+    "entities": {
+      "hostname": [
+        "WS-FIN-10"
+      ],
+      "asset_id": [
+        "AST-378303"
+      ],
+      "source_ip": [
+        "10.10.0.20"
+      ],
+      "destination_ip": [
+        "10.40.0.21"
+      ]
+    },
+    "event_ids": [
+      "ev-8965ebf27fc7c86c",
+      "ev-bb0870b69764d5a8",
+      "ev-da113d557644624d",
+      "ev-4fcb57795ff552a1",
+      "ev-6ae82ea0ec2c1926",
+      "ev-719066c46c8c68ef",
+      "ev-de7ba83d755abb35",
+      "ev-82102ed2199ce997",
+      "ev-fea9c3f890dba5e8",
+      "ev-5c5d2e2ab937893d",
+      "ev-fdbae53ca5cacd5d",
+      "ev-b2e009f48de8c0a1",
+      "ev-5c8a6a1a8d601e4f",
+      "ev-3f7998fb22016a9b",
+      "ev-9f19c2cbad6e73e3",
+      "ev-67c0aea0bf63bc1a",
+      "ev-7d186e40e364e493",
+      "ev-1f335ba8a027badd",
+      "ev-34f6a886c50dc8c3",
+      "ev-5654340e85437941",
+      "ev-3985a52f272f6290",
+      "ev-b1636c017c7fac54",
+      "ev-f01691c24f7a2f2e",
+      "ev-3d5da01310c759b2",
+      "ev-489606b893fb0135"
+    ],
+    "source_event_ids": [
+      "ev-1f335ba8a027badd",
+      "ev-34f6a886c50dc8c3",
+      "ev-3985a52f272f6290",
+      "ev-3d5da01310c759b2",
+      "ev-3f7998fb22016a9b",
+      "ev-489606b893fb0135",
+      "ev-4fcb57795ff552a1",
+      "ev-5654340e85437941",
+      "ev-5c5d2e2ab937893d",
+      "ev-5c8a6a1a8d601e4f",
+      "ev-67c0aea0bf63bc1a",
+      "ev-6ae82ea0ec2c1926",
+      "ev-719066c46c8c68ef",
+      "ev-7d186e40e364e493",
+      "ev-82102ed2199ce997",
+      "ev-8965ebf27fc7c86c",
+      "ev-9f19c2cbad6e73e3",
+      "ev-b1636c017c7fac54",
+      "ev-b2e009f48de8c0a1",
+      "ev-bb0870b69764d5a8",
+      "ev-da113d557644624d",
+      "ev-de7ba83d755abb35",
+      "ev-f01691c24f7a2f2e",
+      "ev-fdbae53ca5cacd5d",
+      "ev-fea9c3f890dba5e8"
+    ],
+    "first_time": "2026-11-03T09:59:00.000Z",
+    "last_time": "2026-11-03T10:01:24.000Z",
+    "detected_at_watermark": "2026-11-03T10:00:54.000Z",
+    "attack": [],
+    "playbook": "IR-08",
+    "duplicate_count": 5,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 20
+    }
+  },
+  {
+    "alert_id": "alr-a0592a6a65c4f0d7",
+    "rule_id": "NX-C-029",
+    "rule_name": "Unauthorized cross-zone network communication",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "10.30.0.19|corp",
+    "entities": {
+      "hostname": [
+        "srv-web-01"
+      ],
+      "asset_id": [
+        "AST-817279"
+      ],
+      "source_ip": [
+        "10.30.0.19"
+      ],
+      "destination_ip": [
+        "10.10.0.22"
+      ]
+    },
+    "event_ids": [
+      "ev-e696e52cec338ae7"
+    ],
+    "source_event_ids": [
+      "ev-e696e52cec338ae7"
+    ],
+    "first_time": "2026-11-03T10:06:00.000Z",
+    "last_time": "2026-11-03T10:06:00.000Z",
+    "detected_at_watermark": "2026-11-03T10:06:00.000Z",
+    "attack": [],
+    "playbook": "IR-08",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-8b8a264ab3dc8310",
+    "rule_id": "NX-J-095",
+    "rule_name": "Known vulnerability combined with related suspicious observations",
+    "rule_version": 1,
+    "category": "J",
+    "severity": "high",
+    "confidence": 0.7,
+    "group_key": "AST-817279",
+    "entities": {
+      "hostname": [
+        "srv-web-01"
+      ],
+      "asset_id": [
+        "AST-817279"
+      ],
+      "source_ip": [
+        "10.30.0.19"
+      ]
+    },
+    "event_ids": [
+      "det-484f02d8f484e830"
+    ],
+    "source_event_ids": [
+      "ev-e696e52cec338ae7"
+    ],
+    "first_time": "2026-11-03T10:06:00.000Z",
+    "last_time": "2026-11-03T10:06:00.000Z",
+    "detected_at_watermark": "2026-11-03T10:06:00.000Z",
+    "attack": [
+      "T1190"
+    ],
+    "playbook": "IR-19",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-803d32acaf7f8705",
+    "rule_id": "NX-C-025",
+    "rule_name": "Connections to unapproved network destinations",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "low",
+    "confidence": 0.35,
+    "group_key": "10.10.0.21",
+    "entities": {
+      "hostname": [
+        "WS-OPE-11"
+      ],
+      "asset_id": [
+        "AST-421477"
+      ],
+      "source_ip": [
+        "10.10.0.21"
+      ],
+      "destination_ip": [
+        "10.20.0.101"
+      ],
+      "session_id": [
+        "D1fadc"
+      ]
+    },
+    "event_ids": [
+      "ev-a6669fca22386a42",
+      "ev-489468f90e1c3136",
+      "ev-b3c83400514101d5",
+      "ev-edc734889a5dd4d3",
+      "ev-07884e0e240a57e5",
+      "ev-7270b818b5ec1c97",
+      "ev-2b2ced70e1a096c1",
+      "ev-b71348b63f9f4391",
+      "ev-1dbe28f7609e8e06",
+      "ev-e9fcb3fe5e1c8b8e",
+      "ev-9f215389905d0a4e",
+      "ev-f24288aafcd3fd5a",
+      "ev-f0d7e4b097b844ac",
+      "ev-498fa3059f7191d1",
+      "ev-7b8b682087d3de0c",
+      "ev-fc87d168fcd80a74",
+      "ev-a151fd63a0a35744",
+      "ev-54d53f19af67e155",
+      "ev-661df03ddf7fa5c3",
+      "ev-45f96aa4c5b987c9",
+      "ev-b09d6897f90188f9",
+      "ev-eea1832942df4052",
+      "ev-611326b14f33facd",
+      "ev-1eada3d11b9765aa",
+      "ev-793ca78ffcbdf63b",
+      "ev-51ea7f5091490646",
+      "ev-d6554a8bcf37d735",
+      "ev-2ef1e060d4d02711",
+      "ev-b334d5e73f867ca3",
+      "ev-0733de8543f93945",
+      "ev-89f1cfe9e0db5365",
+      "ev-5feb4039e7ce3092",
+      "ev-05037dad13dca252",
+      "ev-8c8ad99d0e1fc4bd",
+      "ev-5f88f814b8e862d3",
+      "ev-78e216714194dfda",
+      "ev-72bfa62dd6d2dc80",
+      "ev-6d705690814b882a",
+      "ev-6d98e0e3f0fe0650",
+      "ev-be10e6091b9974ad",
+      "ev-1c849f76aa2402ef",
+      "ev-3dce9884ad86033a",
+      "ev-a90f02556ada29e8",
+      "ev-7b0fc2ef82a1c269",
+      "ev-d90cfae19799ebc8",
+      "ev-60c9d671b0a4b6bc",
+      "ev-a71980a539ccd43a",
+      "ev-5e75b3179493e883",
+      "ev-375b318ae14e7b7f",
+      "ev-0f57b234c290efbe",
+      "ev-961855c0ecb1e8eb",
+      "ev-4b176befffe73a8c",
+      "ev-4f3bd3fe5bd13765",
+      "ev-014cf8ca486d883b",
+      "ev-5962801e67559092",
+      "ev-4f8b26ff24dc90be",
+      "ev-28ec8d9498307478",
+      "ev-05fa87a086b48c3f",
+      "ev-435c31b476f8efd6",
+      "ev-9185424f917cf093",
+      "ev-28678942cac1b675",
+      "ev-f2a815ebfa305d02",
+      "ev-8f24d235dcd13ab1",
+      "ev-3a81f323fea18809",
+      "ev-d23226e35e5a6bde",
+      "ev-5daacb0658e9bcdd",
+      "ev-3af7bfb4454c6a29",
+      "ev-9d7e50f43103685f",
+      "ev-5a7ecb3bd3a2f015",
+      "ev-6676c8d1bc0b5088",
+      "ev-d4a545ecbc449fd4",
+      "ev-3fff948629dbad53",
+      "ev-5fbc75bebd14658f",
+      "ev-b789b9fbadeafafc",
+      "ev-f323ccb3053a5c13",
+      "ev-8c5e3312b155054d",
+      "ev-d7b27edd92521ccc",
+      "ev-752ed7ad5ea9c0f8",
+      "ev-44e88ae2d75e1f76",
+      "ev-1349e7bac894bbaf",
+      "ev-54a42db717cc7466",
+      "ev-405269c339522b61",
+      "ev-ce2a41dcac054b30",
+      "ev-df0e36a8583fe4bb",
+      "ev-54f69fb7651edabd",
+      "ev-30b8946c866e3b11",
+      "ev-56c63907cd4722f0",
+      "ev-4d1c08f422daa486",
+      "ev-a5b1ea4457084f6c",
+      "ev-5862727b7c87c89b",
+      "ev-a53cb0796d9dd40e",
+      "ev-7b39df8742c3ebae",
+      "ev-6ce858deb6b1ad00",
+      "ev-851843c1a7686041",
+      "ev-e0f65dcc1b8db9f4",
+      "ev-34d7134eb982aa2e",
+      "ev-2abc43da3424246b",
+      "ev-ba0ce53f6155b2a6",
+      "ev-54a2962c86e4af04",
+      "ev-b682c829efb31ee0",
+      "ev-172e5cd11937db30",
+      "ev-cda6029c60103400",
+      "ev-5721d874979f7a92",
+      "ev-58fffcf320861292",
+      "ev-19a4521511c136e1",
+      "ev-46dbd632be6ac1b8",
+      "ev-fe1026698254c4dc",
+      "ev-907bb2ab67b6bf54",
+      "ev-9c383419b38992ef",
+      "ev-f7d98c06aa069348",
+      "ev-e89f72bda15c9af2",
+      "ev-8fff714264f30a84",
+      "ev-2f0d46aaddac240a",
+      "ev-5b47aa55daa1c907",
+      "ev-ea8d675431329530",
+      "ev-c1e153c42df30f0a",
+      "ev-caf70dab355eae3b",
+      "ev-c9a29136a5bc4a36",
+      "ev-0f66bd03250c0e71",
+      "ev-ff26fc9160273e20",
+      "ev-c3173435968d05c3",
+      "ev-de24ab97a1ac20b1",
+      "ev-a961cedce0d2ee28",
+      "ev-d5b349e6f35f177c",
+      "ev-300c91bc9c958c27",
+      "ev-0b9e096fafa2e2c5",
+      "ev-c1476fa0db774589",
+      "ev-d2fa56de3ee45c1e",
+      "ev-b491deeadd3e1855",
+      "ev-96f6dfdbf4b85911",
+      "ev-2eca92983e6ea909",
+      "ev-b58bd9a01eabf161",
+      "ev-a00bfa9b2de9e92a",
+      "ev-9c22f5fec2065ced",
+      "ev-eac325dea45d14e7",
+      "ev-292abe3748cfec74",
+      "ev-9ac8fb83c5847437",
+      "ev-61e74d198c4c26ff",
+      "ev-9e68caf31b568e10",
+      "ev-b642d83fe95b7e8d",
+      "ev-dbb5f18bfd586356",
+      "ev-591fe2d975fe9008",
+      "ev-0daccdb5d28c3258",
+      "ev-898e262242ca8484",
+      "ev-f466b0fa243a1889",
+      "ev-45c9b4580b6ebc5b",
+      "ev-afc1f4829b339775",
+      "ev-34c96008cb64be15",
+      "ev-571498e561411feb",
+      "ev-370df603a4912008",
+      "ev-4d93dd4f524f934f",
+      "ev-4821c732c569606f",
+      "ev-d07b60fc03f6ceb6",
+      "ev-8f5689302ec4b902",
+      "ev-3c452f0835d57389",
+      "ev-2593315552906689",
+      "ev-a3d60157d1885c95",
+      "ev-81a76c1346ea9058",
+      "ev-0dd3083fc8c5122b",
+      "ev-996d5bac945d99dc",
+      "ev-7e8a1b3affde28b7",
+      "ev-9a0b53fc0c6a068c",
+      "ev-7ffb84d337cfe84f",
+      "ev-f4084f281a26c6fc",
+      "ev-0c2525af41e87b83",
+      "ev-676a3d19b032d4dd",
+      "ev-d8de96cfd1fbb13a",
+      "ev-861886ba25434574",
+      "ev-5fac3002abe8124f",
+      "ev-c75b0b98c1e61d08",
+      "ev-1551abe944dc93bc",
+      "ev-72379968b869a89c",
+      "ev-833869aebc8bb6a0",
+      "ev-e7af208bfa4d5559",
+      "ev-eac144b8b644a2b7",
+      "ev-455d55088527f91b",
+      "ev-2bafa67f2b7f9346",
+      "ev-3b45e03122d18fa0",
+      "ev-7523b896c9b01949",
+      "ev-fc010559801c9164",
+      "ev-df631eff085c2894",
+      "ev-64b30476064431b3",
+      "ev-850968b0000efd16",
+      "ev-09d1c2d7280993ca",
+      "ev-93d38b959776889c",
+      "ev-7d4023d9968b8a0f",
+      "ev-40598dd0239fbd1b",
+      "ev-f10faa9b3f9e3cbe",
+      "ev-888ccc49c176fe9e",
+      "ev-edfae1becd2c3a1e",
+      "ev-12362331193c8ed6",
+      "ev-75f518e3935b62c3",
+      "ev-cd1c2b96b383a32d",
+      "ev-f9ff2e27aaa7e471",
+      "ev-781570d7cb7bbcb0",
+      "ev-147dc62b5440d38f",
+      "ev-ed7389b6207814d4",
+      "ev-0c9793eb1aabb0b4",
+      "ev-5c71face8431c596",
+      "ev-6f327103591eb738",
+      "ev-a634af09ccb24552",
+      "ev-8cd9b766608f15b9",
+      "ev-59599b8e5f074a68",
+      "ev-97b974c1e5cd3bcf",
+      "ev-dae85b2d759369f0",
+      "ev-ca78c3c33b123074",
+      "ev-a20c3678817fff2a",
+      "ev-18c42e7e159983b6",
+      "ev-8ade30ada94aea31",
+      "ev-9e20bc4db88bc892",
+      "ev-1cc2561d87e3940c",
+      "ev-e69f72455de082d5",
+      "ev-248be53e32034cc4",
+      "ev-8954cf48acef74ad",
+      "ev-a7a2d68763182f65",
+      "ev-514cfd219550de71",
+      "ev-32c248ebb6bb0162",
+      "ev-02e020294c011386",
+      "ev-100f0be5755a8216",
+      "ev-8cd5ce031f860937",
+      "ev-2e9335405d4c090a",
+      "ev-56667771f0947d6a",
+      "ev-eda4b672d970b62d",
+      "ev-8bd0cb2c6f525fee",
+      "ev-24b1facb0d67b6fa",
+      "ev-34ec59648f74c1c3",
+      "ev-503f3a3232d5641c",
+      "ev-2118fadb7dc132b0",
+      "ev-6d112ece4fb70983",
+      "ev-625cc3e16f65873e",
+      "ev-60532226576c2f00",
+      "ev-f725909eb856325c",
+      "ev-6c74753986ace45c",
+      "ev-fb068af888c810ba",
+      "ev-efabdf2928da8bd8",
+      "ev-a4df012db12c653a",
+      "ev-c77f9b9c5f9e6893",
+      "ev-47498c550dbca79c",
+      "ev-3db9972c574a2036",
+      "ev-216066aa35e5cdd0",
+      "ev-3e5b3ce589ba3749",
+      "ev-880af11626252623",
+      "ev-48c5a2fbe3bd8ee4",
+      "ev-f5ebf1a569984a43",
+      "ev-7367c576416e5168",
+      "ev-26cd531d6dcdc205",
+      "ev-cdfb62e5b152f457",
+      "ev-80f19660b9ecc585",
+      "ev-0f4a6285a2f42634",
+      "ev-86e38b8239df069e",
+      "ev-426639a4a14cf248",
+      "ev-01b6f787fcb92417",
+      "ev-a5121298df802f25",
+      "ev-931331aee4013ddf",
+      "ev-a92418de009e6e3c",
+      "ev-6dd06fdcc8630ca5",
+      "ev-7db850bb9e2eb204",
+      "ev-b35028866d07a6bd",
+      "ev-88940d647f29f0f2",
+      "ev-16d80abcbe17232a",
+      "ev-c43279081d2a0d2d",
+      "ev-e204ecd85cfc9a14",
+      "ev-882adcc31065dbbf",
+      "ev-3cd16ddd1676c3d7",
+      "ev-aca3a42598d2468c",
+      "ev-56c0ef729e6b3346",
+      "ev-c3fc1cc6a979cef6",
+      "ev-2e1167023e2cfcbd",
+      "ev-90c73250b351e6ba",
+      "ev-21c6fedc1df96739",
+      "ev-74d101dc102311e5",
+      "ev-636a211a8c199ff4",
+      "ev-81015b22bc32110a",
+      "ev-d10c831ce4089bc7",
+      "ev-c3682228d0ae6580",
+      "ev-75e28878ae02b177",
+      "ev-100a69b621738d87",
+      "ev-fe2f6aee7acae9c2",
+      "ev-9e5be0e6497a07a3",
+      "ev-f89fc586fe3fa341",
+      "ev-209cb3b3a521d54c",
+      "ev-627bb13404310ead",
+      "ev-784b77cedf9c0d9c",
+      "ev-655d9ee530b79fda",
+      "ev-ad4de6dc1126a2f5",
+      "ev-ecce4b5a79e9024d",
+      "ev-16b16633503bf2db",
+      "ev-cbbaa05a901e9e67",
+      "ev-698f20d9afa5fa5b",
+      "ev-5a50609abb1dff0f",
+      "ev-a2824cf0b31bb528",
+      "ev-00d8a1223cf1dc0d",
+      "ev-456a4087eea62b85",
+      "ev-890778b3f5d68c4a",
+      "ev-77ee6c1f5be0e841",
+      "ev-74b0f334c8b9ae6c",
+      "ev-a13ac4335907fa44",
+      "ev-671d59b81d1fd23d",
+      "ev-a6df9ae01e0eb4a3",
+      "ev-dd2921983e56e5c0",
+      "ev-95a2f67b7b63c6ad",
+      "ev-0ec6f72efc4933d1",
+      "ev-394322c88b85c5fc",
+      "ev-62e4bf260002465e",
+      "ev-d88d416ebe84830f",
+      "ev-a217500aaa7a32db",
+      "ev-845674379d42bdf1",
+      "ev-ed7260433671ded4",
+      "ev-ed1a01ac2cb993c0",
+      "ev-d899b883eba38019",
+      "ev-53853cb69a7474a6",
+      "ev-ca666b6977bb21cd",
+      "ev-34f5e030362a8cc8",
+      "ev-befb9c73c64dcd7b",
+      "ev-84d098e310392877",
+      "ev-4c74f1167d32eed0",
+      "ev-d02e7f28ccff2a64",
+      "ev-7e0468b815d8c6d3",
+      "ev-deff20413af24b4a",
+      "ev-503cf66e1f31fca8",
+      "ev-fe6f0b5c49b179ab",
+      "ev-efb8dcea857a3324",
+      "ev-b4bc8516128ca34a",
+      "ev-c58b6d4326178c17",
+      "ev-cc776a262db14130",
+      "ev-6c4897ee6e63d4e5",
+      "ev-87103372941bb56a",
+      "ev-2ced09f29c0a2645",
+      "ev-e6179e18714864ba",
+      "ev-3c7f6f836c8bb0d9",
+      "ev-7495b24c2a792d99",
+      "ev-6f4445ade725a82e",
+      "ev-4143fbcd6338d94e",
+      "ev-8c8f8cde6c41fe6b",
+      "ev-7c10a1e74049f6b4",
+      "ev-7dbea5fc84274e27",
+      "ev-08dd7e7db29eba26",
+      "ev-31f42350234e3e55",
+      "ev-13c1bb6c08c3f15a",
+      "ev-1413b6c462d11d7f",
+      "ev-cf1046dc821198f7",
+      "ev-aac07989e77563c2",
+      "ev-a516bc764a10c664",
+      "ev-d133168bde3e82e0",
+      "ev-c29458569a462cd0",
+      "ev-71934dab41f4368e",
+      "ev-c021227920b80f69",
+      "ev-8efda9b7669fa54b",
+      "ev-36ce1734d87815f4",
+      "ev-e8a66b2019acbd48"
+    ],
+    "source_event_ids": [
+      "ev-00d8a1223cf1dc0d",
+      "ev-014cf8ca486d883b",
+      "ev-01b6f787fcb92417",
+      "ev-02e020294c011386",
+      "ev-05037dad13dca252",
+      "ev-05fa87a086b48c3f",
+      "ev-0733de8543f93945",
+      "ev-07884e0e240a57e5",
+      "ev-08dd7e7db29eba26",
+      "ev-09d1c2d7280993ca",
+      "ev-0b9e096fafa2e2c5",
+      "ev-0c2525af41e87b83",
+      "ev-0c9793eb1aabb0b4",
+      "ev-0daccdb5d28c3258",
+      "ev-0dd3083fc8c5122b",
+      "ev-0ec6f72efc4933d1",
+      "ev-0f4a6285a2f42634",
+      "ev-0f57b234c290efbe",
+      "ev-0f66bd03250c0e71",
+      "ev-100a69b621738d87",
+      "ev-100f0be5755a8216",
+      "ev-12362331193c8ed6",
+      "ev-1349e7bac894bbaf",
+      "ev-13c1bb6c08c3f15a",
+      "ev-1413b6c462d11d7f",
+      "ev-147dc62b5440d38f",
+      "ev-1551abe944dc93bc",
+      "ev-16b16633503bf2db",
+      "ev-16d80abcbe17232a",
+      "ev-172e5cd11937db30",
+      "ev-18c42e7e159983b6",
+      "ev-19a4521511c136e1",
+      "ev-1c849f76aa2402ef",
+      "ev-1cc2561d87e3940c",
+      "ev-1dbe28f7609e8e06",
+      "ev-1eada3d11b9765aa",
+      "ev-209cb3b3a521d54c",
+      "ev-2118fadb7dc132b0",
+      "ev-216066aa35e5cdd0",
+      "ev-21c6fedc1df96739",
+      "ev-248be53e32034cc4",
+      "ev-24b1facb0d67b6fa",
+      "ev-2593315552906689",
+      "ev-26cd531d6dcdc205",
+      "ev-28678942cac1b675",
+      "ev-28ec8d9498307478",
+      "ev-292abe3748cfec74",
+      "ev-2abc43da3424246b",
+      "ev-2b2ced70e1a096c1",
+      "ev-2bafa67f2b7f9346",
+      "ev-2ced09f29c0a2645",
+      "ev-2e1167023e2cfcbd",
+      "ev-2e9335405d4c090a",
+      "ev-2eca92983e6ea909",
+      "ev-2ef1e060d4d02711",
+      "ev-2f0d46aaddac240a",
+      "ev-300c91bc9c958c27",
+      "ev-30b8946c866e3b11",
+      "ev-31f42350234e3e55",
+      "ev-32c248ebb6bb0162",
+      "ev-34c96008cb64be15",
+      "ev-34d7134eb982aa2e",
+      "ev-34ec59648f74c1c3",
+      "ev-34f5e030362a8cc8",
+      "ev-36ce1734d87815f4",
+      "ev-370df603a4912008",
+      "ev-375b318ae14e7b7f",
+      "ev-394322c88b85c5fc",
+      "ev-3a81f323fea18809",
+      "ev-3af7bfb4454c6a29",
+      "ev-3b45e03122d18fa0",
+      "ev-3c452f0835d57389",
+      "ev-3c7f6f836c8bb0d9",
+      "ev-3cd16ddd1676c3d7",
+      "ev-3db9972c574a2036",
+      "ev-3dce9884ad86033a",
+      "ev-3e5b3ce589ba3749",
+      "ev-3fff948629dbad53",
+      "ev-405269c339522b61",
+      "ev-40598dd0239fbd1b",
+      "ev-4143fbcd6338d94e",
+      "ev-426639a4a14cf248",
+      "ev-435c31b476f8efd6",
+      "ev-44e88ae2d75e1f76",
+      "ev-455d55088527f91b",
+      "ev-456a4087eea62b85",
+      "ev-45c9b4580b6ebc5b",
+      "ev-45f96aa4c5b987c9",
+      "ev-46dbd632be6ac1b8",
+      "ev-47498c550dbca79c",
+      "ev-4821c732c569606f",
+      "ev-489468f90e1c3136",
+      "ev-48c5a2fbe3bd8ee4",
+      "ev-498fa3059f7191d1",
+      "ev-4b176befffe73a8c",
+      "ev-4c74f1167d32eed0",
+      "ev-4d1c08f422daa486",
+      "ev-4d93dd4f524f934f",
+      "ev-4f3bd3fe5bd13765",
+      "ev-4f8b26ff24dc90be",
+      "ev-503cf66e1f31fca8",
+      "ev-503f3a3232d5641c",
+      "ev-514cfd219550de71",
+      "ev-51ea7f5091490646",
+      "ev-53853cb69a7474a6",
+      "ev-54a2962c86e4af04",
+      "ev-54a42db717cc7466",
+      "ev-54d53f19af67e155",
+      "ev-54f69fb7651edabd",
+      "ev-56667771f0947d6a",
+      "ev-56c0ef729e6b3346",
+      "ev-56c63907cd4722f0",
+      "ev-571498e561411feb",
+      "ev-5721d874979f7a92",
+      "ev-5862727b7c87c89b",
+      "ev-58fffcf320861292",
+      "ev-591fe2d975fe9008",
+      "ev-59599b8e5f074a68",
+      "ev-5962801e67559092",
+      "ev-5a50609abb1dff0f",
+      "ev-5a7ecb3bd3a2f015",
+      "ev-5b47aa55daa1c907",
+      "ev-5c71face8431c596",
+      "ev-5daacb0658e9bcdd",
+      "ev-5e75b3179493e883",
+      "ev-5f88f814b8e862d3",
+      "ev-5fac3002abe8124f",
+      "ev-5fbc75bebd14658f",
+      "ev-5feb4039e7ce3092",
+      "ev-60532226576c2f00",
+      "ev-60c9d671b0a4b6bc",
+      "ev-611326b14f33facd",
+      "ev-61e74d198c4c26ff",
+      "ev-625cc3e16f65873e",
+      "ev-627bb13404310ead",
+      "ev-62e4bf260002465e",
+      "ev-636a211a8c199ff4",
+      "ev-64b30476064431b3",
+      "ev-655d9ee530b79fda",
+      "ev-661df03ddf7fa5c3",
+      "ev-6676c8d1bc0b5088",
+      "ev-671d59b81d1fd23d",
+      "ev-676a3d19b032d4dd",
+      "ev-698f20d9afa5fa5b",
+      "ev-6c4897ee6e63d4e5",
+      "ev-6c74753986ace45c",
+      "ev-6ce858deb6b1ad00",
+      "ev-6d112ece4fb70983",
+      "ev-6d705690814b882a",
+      "ev-6d98e0e3f0fe0650",
+      "ev-6dd06fdcc8630ca5",
+      "ev-6f327103591eb738",
+      "ev-6f4445ade725a82e",
+      "ev-71934dab41f4368e",
+      "ev-72379968b869a89c",
+      "ev-7270b818b5ec1c97",
+      "ev-72bfa62dd6d2dc80",
+      "ev-7367c576416e5168",
+      "ev-7495b24c2a792d99",
+      "ev-74b0f334c8b9ae6c",
+      "ev-74d101dc102311e5",
+      "ev-7523b896c9b01949",
+      "ev-752ed7ad5ea9c0f8",
+      "ev-75e28878ae02b177",
+      "ev-75f518e3935b62c3",
+      "ev-77ee6c1f5be0e841",
+      "ev-781570d7cb7bbcb0",
+      "ev-784b77cedf9c0d9c",
+      "ev-78e216714194dfda",
+      "ev-793ca78ffcbdf63b",
+      "ev-7b0fc2ef82a1c269",
+      "ev-7b39df8742c3ebae",
+      "ev-7b8b682087d3de0c",
+      "ev-7c10a1e74049f6b4",
+      "ev-7d4023d9968b8a0f",
+      "ev-7db850bb9e2eb204",
+      "ev-7dbea5fc84274e27",
+      "ev-7e0468b815d8c6d3",
+      "ev-7e8a1b3affde28b7",
+      "ev-7ffb84d337cfe84f",
+      "ev-80f19660b9ecc585",
+      "ev-81015b22bc32110a",
+      "ev-81a76c1346ea9058",
+      "ev-833869aebc8bb6a0",
+      "ev-845674379d42bdf1",
+      "ev-84d098e310392877",
+      "ev-850968b0000efd16",
+      "ev-851843c1a7686041",
+      "ev-861886ba25434574",
+      "ev-86e38b8239df069e",
+      "ev-87103372941bb56a",
+      "ev-880af11626252623",
+      "ev-882adcc31065dbbf",
+      "ev-888ccc49c176fe9e",
+      "ev-88940d647f29f0f2",
+      "ev-890778b3f5d68c4a",
+      "ev-8954cf48acef74ad",
+      "ev-898e262242ca8484",
+      "ev-89f1cfe9e0db5365",
+      "ev-8ade30ada94aea31",
+      "ev-8bd0cb2c6f525fee",
+      "ev-8c5e3312b155054d",
+      "ev-8c8ad99d0e1fc4bd",
+      "ev-8c8f8cde6c41fe6b",
+      "ev-8cd5ce031f860937",
+      "ev-8cd9b766608f15b9",
+      "ev-8efda9b7669fa54b",
+      "ev-8f24d235dcd13ab1",
+      "ev-8f5689302ec4b902",
+      "ev-8fff714264f30a84",
+      "ev-907bb2ab67b6bf54",
+      "ev-90c73250b351e6ba",
+      "ev-9185424f917cf093",
+      "ev-931331aee4013ddf",
+      "ev-93d38b959776889c",
+      "ev-95a2f67b7b63c6ad",
+      "ev-961855c0ecb1e8eb",
+      "ev-96f6dfdbf4b85911",
+      "ev-97b974c1e5cd3bcf",
+      "ev-996d5bac945d99dc",
+      "ev-9a0b53fc0c6a068c",
+      "ev-9ac8fb83c5847437",
+      "ev-9c22f5fec2065ced",
+      "ev-9c383419b38992ef",
+      "ev-9d7e50f43103685f",
+      "ev-9e20bc4db88bc892",
+      "ev-9e5be0e6497a07a3",
+      "ev-9e68caf31b568e10",
+      "ev-9f215389905d0a4e",
+      "ev-a00bfa9b2de9e92a",
+      "ev-a13ac4335907fa44",
+      "ev-a151fd63a0a35744",
+      "ev-a20c3678817fff2a",
+      "ev-a217500aaa7a32db",
+      "ev-a2824cf0b31bb528",
+      "ev-a3d60157d1885c95",
+      "ev-a4df012db12c653a",
+      "ev-a5121298df802f25",
+      "ev-a516bc764a10c664",
+      "ev-a53cb0796d9dd40e",
+      "ev-a5b1ea4457084f6c",
+      "ev-a634af09ccb24552",
+      "ev-a6669fca22386a42",
+      "ev-a6df9ae01e0eb4a3",
+      "ev-a71980a539ccd43a",
+      "ev-a7a2d68763182f65",
+      "ev-a90f02556ada29e8",
+      "ev-a92418de009e6e3c",
+      "ev-a961cedce0d2ee28",
+      "ev-aac07989e77563c2",
+      "ev-aca3a42598d2468c",
+      "ev-ad4de6dc1126a2f5",
+      "ev-afc1f4829b339775",
+      "ev-b09d6897f90188f9",
+      "ev-b334d5e73f867ca3",
+      "ev-b35028866d07a6bd",
+      "ev-b3c83400514101d5",
+      "ev-b491deeadd3e1855",
+      "ev-b4bc8516128ca34a",
+      "ev-b58bd9a01eabf161",
+      "ev-b642d83fe95b7e8d",
+      "ev-b682c829efb31ee0",
+      "ev-b71348b63f9f4391",
+      "ev-b789b9fbadeafafc",
+      "ev-ba0ce53f6155b2a6",
+      "ev-be10e6091b9974ad",
+      "ev-befb9c73c64dcd7b",
+      "ev-c021227920b80f69",
+      "ev-c1476fa0db774589",
+      "ev-c1e153c42df30f0a",
+      "ev-c29458569a462cd0",
+      "ev-c3173435968d05c3",
+      "ev-c3682228d0ae6580",
+      "ev-c3fc1cc6a979cef6",
+      "ev-c43279081d2a0d2d",
+      "ev-c58b6d4326178c17",
+      "ev-c75b0b98c1e61d08",
+      "ev-c77f9b9c5f9e6893",
+      "ev-c9a29136a5bc4a36",
+      "ev-ca666b6977bb21cd",
+      "ev-ca78c3c33b123074",
+      "ev-caf70dab355eae3b",
+      "ev-cbbaa05a901e9e67",
+      "ev-cc776a262db14130",
+      "ev-cd1c2b96b383a32d",
+      "ev-cda6029c60103400",
+      "ev-cdfb62e5b152f457",
+      "ev-ce2a41dcac054b30",
+      "ev-cf1046dc821198f7",
+      "ev-d02e7f28ccff2a64",
+      "ev-d07b60fc03f6ceb6",
+      "ev-d10c831ce4089bc7",
+      "ev-d133168bde3e82e0",
+      "ev-d23226e35e5a6bde",
+      "ev-d2fa56de3ee45c1e",
+      "ev-d4a545ecbc449fd4",
+      "ev-d5b349e6f35f177c",
+      "ev-d6554a8bcf37d735",
+      "ev-d7b27edd92521ccc",
+      "ev-d88d416ebe84830f",
+      "ev-d899b883eba38019",
+      "ev-d8de96cfd1fbb13a",
+      "ev-d90cfae19799ebc8",
+      "ev-dae85b2d759369f0",
+      "ev-dbb5f18bfd586356",
+      "ev-dd2921983e56e5c0",
+      "ev-de24ab97a1ac20b1",
+      "ev-deff20413af24b4a",
+      "ev-df0e36a8583fe4bb",
+      "ev-df631eff085c2894",
+      "ev-e0f65dcc1b8db9f4",
+      "ev-e204ecd85cfc9a14",
+      "ev-e6179e18714864ba",
+      "ev-e69f72455de082d5",
+      "ev-e7af208bfa4d5559",
+      "ev-e89f72bda15c9af2",
+      "ev-e8a66b2019acbd48",
+      "ev-e9fcb3fe5e1c8b8e",
+      "ev-ea8d675431329530",
+      "ev-eac144b8b644a2b7",
+      "ev-eac325dea45d14e7",
+      "ev-ecce4b5a79e9024d",
+      "ev-ed1a01ac2cb993c0",
+      "ev-ed7260433671ded4",
+      "ev-ed7389b6207814d4",
+      "ev-eda4b672d970b62d",
+      "ev-edc734889a5dd4d3",
+      "ev-edfae1becd2c3a1e",
+      "ev-eea1832942df4052",
+      "ev-efabdf2928da8bd8",
+      "ev-efb8dcea857a3324",
+      "ev-f0d7e4b097b844ac",
+      "ev-f10faa9b3f9e3cbe",
+      "ev-f24288aafcd3fd5a",
+      "ev-f2a815ebfa305d02",
+      "ev-f323ccb3053a5c13",
+      "ev-f4084f281a26c6fc",
+      "ev-f466b0fa243a1889",
+      "ev-f5ebf1a569984a43",
+      "ev-f725909eb856325c",
+      "ev-f7d98c06aa069348",
+      "ev-f89fc586fe3fa341",
+      "ev-f9ff2e27aaa7e471",
+      "ev-fb068af888c810ba",
+      "ev-fc010559801c9164",
+      "ev-fc87d168fcd80a74",
+      "ev-fe1026698254c4dc",
+      "ev-fe2f6aee7acae9c2",
+      "ev-fe6f0b5c49b179ab",
+      "ev-ff26fc9160273e20"
+    ],
+    "first_time": "2026-11-03T10:13:00.000Z",
+    "last_time": "2026-11-03T10:17:04.300Z",
+    "detected_at_watermark": "2026-11-03T10:13:00.000Z",
+    "attack": [
+      "T1071.004"
+    ],
+    "playbook": "IR-10",
+    "duplicate_count": 349,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-06ba18dce11c4541",
+    "rule_id": "NX-C-027",
+    "rule_name": "Abnormal DNS query volume",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "10.10.0.21",
+    "entities": {
+      "hostname": [
+        "WS-OPE-11"
+      ],
+      "asset_id": [
+        "AST-421477"
+      ],
+      "source_ip": [
+        "10.10.0.21"
+      ],
+      "destination_ip": [
+        "10.20.0.101"
+      ],
+      "session_id": [
+        "D1fadc",
+        "D1fadd",
+        "D1fade",
+        "D1fadf",
+        "D1fae0",
+        "D1fae1",
+        "D1fae2",
+        "D1fae3",
+        "D1fae4",
+        "D1fae5",
+        "D1fae6",
+        "D1fae7",
+        "D1fae8",
+        "D1fae9",
+        "D1faea",
+        "D1faeb",
+        "D1faec",
+        "D1faed",
+        "D1faee",
+        "D1faef",
+        "D1faf0",
+        "D1faf1",
+        "D1faf2",
+        "D1faf3",
+        "D1faf4",
+        "D1faf5",
+        "D1faf6",
+        "D1faf7",
+        "D1faf8",
+        "D1faf9",
+        "D1fafa",
+        "D1fafb",
+        "D1fafc",
+        "D1fafd",
+        "D1fafe",
+        "D1faff",
+        "D1fb00",
+        "D1fb01",
+        "D1fb02",
+        "D1fb03",
+        "D1fb04",
+        "D1fb05",
+        "D1fb06",
+        "D1fb07",
+        "D1fb08",
+        "D1fb09",
+        "D1fb0a",
+        "D1fb0b",
+        "D1fb0c",
+        "D1fb0d",
+        "D1fb0e",
+        "D1fb0f",
+        "D1fb10",
+        "D1fb11",
+        "D1fb12",
+        "D1fb13",
+        "D1fb14",
+        "D1fb15",
+        "D1fb16",
+        "D1fb17",
+        "D1fb18",
+        "D1fb19",
+        "D1fb1a",
+        "D1fb1b",
+        "D1fb1c",
+        "D1fb1d",
+        "D1fb1e",
+        "D1fb1f",
+        "D1fb20",
+        "D1fb21",
+        "D1fb22",
+        "D1fb23",
+        "D1fb24",
+        "D1fb25",
+        "D1fb26",
+        "D1fb27",
+        "D1fb28",
+        "D1fb29",
+        "D1fb2a",
+        "D1fb2b",
+        "D1fb2c",
+        "D1fb2d",
+        "D1fb2e",
+        "D1fb2f",
+        "D1fb30",
+        "D1fb31",
+        "D1fb32",
+        "D1fb33",
+        "D1fb34",
+        "D1fb35",
+        "D1fb36",
+        "D1fb37",
+        "D1fb38",
+        "D1fb39",
+        "D1fb3a",
+        "D1fb3b",
+        "D1fb3c",
+        "D1fb3d",
+        "D1fb3e",
+        "D1fb3f",
+        "D1fb40",
+        "D1fb41",
+        "D1fb42",
+        "D1fb43",
+        "D1fb44",
+        "D1fb45",
+        "D1fb46",
+        "D1fb47",
+        "D1fb48",
+        "D1fb49",
+        "D1fb4a",
+        "D1fb4b",
+        "D1fb4c",
+        "D1fb4d",
+        "D1fb4e",
+        "D1fb4f",
+        "D1fb50",
+        "D1fb51",
+        "D1fb52",
+        "D1fb53",
+        "D1fb54",
+        "D1fb55",
+        "D1fb56",
+        "D1fb57",
+        "D1fb58",
+        "D1fb59",
+        "D1fb5a",
+        "D1fb5b",
+        "D1fb5c",
+        "D1fb5d",
+        "D1fb5e",
+        "D1fb5f",
+        "D1fb60",
+        "D1fb61",
+        "D1fb62",
+        "D1fb63",
+        "D1fb64",
+        "D1fb65",
+        "D1fb66",
+        "D1fb67",
+        "D1fb68",
+        "D1fb69",
+        "D1fb6a",
+        "D1fb6b",
+        "D1fb6c",
+        "D1fb6d",
+        "D1fb6e",
+        "D1fb6f",
+        "D1fb70",
+        "D1fb71",
+        "D1fb72",
+        "D1fb73",
+        "D1fb74",
+        "D1fb75",
+        "D1fb76",
+        "D1fb77",
+        "D1fb78",
+        "D1fb79",
+        "D1fb7a",
+        "D1fb7b",
+        "D1fb7c",
+        "D1fb7d",
+        "D1fb7e",
+        "D1fb7f",
+        "D1fb80",
+        "D1fb81",
+        "D1fb82",
+        "D1fb83",
+        "D1fb84",
+        "D1fb85",
+        "D1fb86",
+        "D1fb87",
+        "D1fb88",
+        "D1fb89",
+        "D1fb8a",
+        "D1fb8b",
+        "D1fb8c",
+        "D1fb8d",
+        "D1fb8e",
+        "D1fb8f",
+        "D1fb90",
+        "D1fb91",
+        "D1fb92",
+        "D1fb93",
+        "D1fb94",
+        "D1fb95",
+        "D1fb96",
+        "D1fb97",
+        "D1fb98",
+        "D1fb99",
+        "D1fb9a",
+        "D1fb9b",
+        "D1fb9c",
+        "D1fb9d",
+        "D1fb9e",
+        "D1fb9f",
+        "D1fba0",
+        "D1fba1",
+        "D1fba2",
+        "D1fba3",
+        "D1fba4",
+        "D1fba5",
+        "D1fba6",
+        "D1fba7",
+        "D1fba8",
+        "D1fba9",
+        "D1fbaa",
+        "D1fbab",
+        "D1fbac",
+        "D1fbad",
+        "D1fbae",
+        "D1fbaf",
+        "D1fbb0",
+        "D1fbb1",
+        "D1fbb2",
+        "D1fbb3",
+        "D1fbb4",
+        "D1fbb5",
+        "D1fbb6",
+        "D1fbb7",
+        "D1fbb8",
+        "D1fbb9",
+        "D1fbba",
+        "D1fbbb",
+        "D1fbbc",
+        "D1fbbd",
+        "D1fbbe",
+        "D1fbbf",
+        "D1fbc0",
+        "D1fbc1",
+        "D1fbc2",
+        "D1fbc3",
+        "D1fbc4",
+        "D1fbc5",
+        "D1fbc6",
+        "D1fbc7",
+        "D1fbc8",
+        "D1fbc9",
+        "D1fbca",
+        "D1fbcb",
+        "D1fbcc",
+        "D1fbcd",
+        "D1fbce",
+        "D1fbcf",
+        "D1fbd0",
+        "D1fbd1",
+        "D1fbd2",
+        "D1fbd3",
+        "D1fbd4",
+        "D1fbd5",
+        "D1fbd6",
+        "D1fbd7",
+        "D1fbd8",
+        "D1fbd9",
+        "D1fbda",
+        "D1fbdb",
+        "D1fbdc",
+        "D1fbdd",
+        "D1fbde",
+        "D1fbdf",
+        "D1fbe0",
+        "D1fbe1",
+        "D1fbe2",
+        "D1fbe3",
+        "D1fbe4",
+        "D1fbe5",
+        "D1fbe6",
+        "D1fbe7",
+        "D1fbe8",
+        "D1fbe9",
+        "D1fbea",
+        "D1fbeb",
+        "D1fbec",
+        "D1fbed",
+        "D1fbee",
+        "D1fbef",
+        "D1fbf0",
+        "D1fbf1",
+        "D1fbf2",
+        "D1fbf3",
+        "D1fbf4",
+        "D1fbf5",
+        "D1fbf6",
+        "D1fbf7",
+        "D1fbf8",
+        "D1fbf9",
+        "D1fbfa",
+        "D1fbfb",
+        "D1fbfc",
+        "D1fbfd",
+        "D1fbfe",
+        "D1fbff",
+        "D1fc00",
+        "D1fc01",
+        "D1fc02",
+        "D1fc03",
+        "D1fc04",
+        "D1fc05",
+        "D1fc06",
+        "D1fc07"
+      ]
+    },
+    "event_ids": [
+      "ev-a6669fca22386a42",
+      "ev-489468f90e1c3136",
+      "ev-b3c83400514101d5",
+      "ev-edc734889a5dd4d3",
+      "ev-07884e0e240a57e5",
+      "ev-7270b818b5ec1c97",
+      "ev-2b2ced70e1a096c1",
+      "ev-b71348b63f9f4391",
+      "ev-1dbe28f7609e8e06",
+      "ev-e9fcb3fe5e1c8b8e",
+      "ev-9f215389905d0a4e",
+      "ev-f24288aafcd3fd5a",
+      "ev-f0d7e4b097b844ac",
+      "ev-498fa3059f7191d1",
+      "ev-7b8b682087d3de0c",
+      "ev-fc87d168fcd80a74",
+      "ev-a151fd63a0a35744",
+      "ev-54d53f19af67e155",
+      "ev-661df03ddf7fa5c3",
+      "ev-45f96aa4c5b987c9",
+      "ev-b09d6897f90188f9",
+      "ev-eea1832942df4052",
+      "ev-611326b14f33facd",
+      "ev-1eada3d11b9765aa",
+      "ev-793ca78ffcbdf63b",
+      "ev-51ea7f5091490646",
+      "ev-d6554a8bcf37d735",
+      "ev-2ef1e060d4d02711",
+      "ev-b334d5e73f867ca3",
+      "ev-0733de8543f93945",
+      "ev-89f1cfe9e0db5365",
+      "ev-5feb4039e7ce3092",
+      "ev-05037dad13dca252",
+      "ev-8c8ad99d0e1fc4bd",
+      "ev-5f88f814b8e862d3",
+      "ev-78e216714194dfda",
+      "ev-72bfa62dd6d2dc80",
+      "ev-6d705690814b882a",
+      "ev-6d98e0e3f0fe0650",
+      "ev-be10e6091b9974ad",
+      "ev-1c849f76aa2402ef",
+      "ev-3dce9884ad86033a",
+      "ev-a90f02556ada29e8",
+      "ev-7b0fc2ef82a1c269",
+      "ev-d90cfae19799ebc8",
+      "ev-60c9d671b0a4b6bc",
+      "ev-a71980a539ccd43a",
+      "ev-5e75b3179493e883",
+      "ev-375b318ae14e7b7f",
+      "ev-0f57b234c290efbe",
+      "ev-961855c0ecb1e8eb",
+      "ev-4b176befffe73a8c",
+      "ev-4f3bd3fe5bd13765",
+      "ev-014cf8ca486d883b",
+      "ev-5962801e67559092",
+      "ev-4f8b26ff24dc90be",
+      "ev-28ec8d9498307478",
+      "ev-05fa87a086b48c3f",
+      "ev-435c31b476f8efd6",
+      "ev-9185424f917cf093",
+      "ev-28678942cac1b675",
+      "ev-f2a815ebfa305d02",
+      "ev-8f24d235dcd13ab1",
+      "ev-3a81f323fea18809",
+      "ev-d23226e35e5a6bde",
+      "ev-5daacb0658e9bcdd",
+      "ev-3af7bfb4454c6a29",
+      "ev-9d7e50f43103685f",
+      "ev-5a7ecb3bd3a2f015",
+      "ev-6676c8d1bc0b5088",
+      "ev-d4a545ecbc449fd4",
+      "ev-3fff948629dbad53",
+      "ev-5fbc75bebd14658f",
+      "ev-b789b9fbadeafafc",
+      "ev-f323ccb3053a5c13",
+      "ev-8c5e3312b155054d",
+      "ev-d7b27edd92521ccc",
+      "ev-752ed7ad5ea9c0f8",
+      "ev-44e88ae2d75e1f76",
+      "ev-1349e7bac894bbaf",
+      "ev-54a42db717cc7466",
+      "ev-405269c339522b61",
+      "ev-ce2a41dcac054b30",
+      "ev-df0e36a8583fe4bb",
+      "ev-54f69fb7651edabd",
+      "ev-30b8946c866e3b11",
+      "ev-56c63907cd4722f0",
+      "ev-4d1c08f422daa486",
+      "ev-a5b1ea4457084f6c",
+      "ev-5862727b7c87c89b",
+      "ev-a53cb0796d9dd40e",
+      "ev-7b39df8742c3ebae",
+      "ev-6ce858deb6b1ad00",
+      "ev-851843c1a7686041",
+      "ev-e0f65dcc1b8db9f4",
+      "ev-34d7134eb982aa2e",
+      "ev-2abc43da3424246b",
+      "ev-ba0ce53f6155b2a6",
+      "ev-54a2962c86e4af04",
+      "ev-b682c829efb31ee0",
+      "ev-172e5cd11937db30",
+      "ev-cda6029c60103400",
+      "ev-5721d874979f7a92",
+      "ev-58fffcf320861292",
+      "ev-19a4521511c136e1",
+      "ev-46dbd632be6ac1b8",
+      "ev-fe1026698254c4dc",
+      "ev-907bb2ab67b6bf54",
+      "ev-9c383419b38992ef",
+      "ev-f7d98c06aa069348",
+      "ev-e89f72bda15c9af2",
+      "ev-8fff714264f30a84",
+      "ev-2f0d46aaddac240a",
+      "ev-5b47aa55daa1c907",
+      "ev-ea8d675431329530",
+      "ev-c1e153c42df30f0a",
+      "ev-caf70dab355eae3b",
+      "ev-c9a29136a5bc4a36",
+      "ev-0f66bd03250c0e71",
+      "ev-ff26fc9160273e20",
+      "ev-c3173435968d05c3",
+      "ev-de24ab97a1ac20b1",
+      "ev-a961cedce0d2ee28",
+      "ev-d5b349e6f35f177c",
+      "ev-300c91bc9c958c27",
+      "ev-0b9e096fafa2e2c5",
+      "ev-c1476fa0db774589",
+      "ev-d2fa56de3ee45c1e",
+      "ev-b491deeadd3e1855",
+      "ev-96f6dfdbf4b85911",
+      "ev-2eca92983e6ea909",
+      "ev-b58bd9a01eabf161",
+      "ev-a00bfa9b2de9e92a",
+      "ev-9c22f5fec2065ced",
+      "ev-eac325dea45d14e7",
+      "ev-292abe3748cfec74",
+      "ev-9ac8fb83c5847437",
+      "ev-61e74d198c4c26ff",
+      "ev-9e68caf31b568e10",
+      "ev-b642d83fe95b7e8d",
+      "ev-dbb5f18bfd586356",
+      "ev-591fe2d975fe9008",
+      "ev-0daccdb5d28c3258",
+      "ev-898e262242ca8484",
+      "ev-f466b0fa243a1889",
+      "ev-45c9b4580b6ebc5b",
+      "ev-afc1f4829b339775",
+      "ev-34c96008cb64be15",
+      "ev-571498e561411feb",
+      "ev-370df603a4912008",
+      "ev-4d93dd4f524f934f",
+      "ev-4821c732c569606f",
+      "ev-d07b60fc03f6ceb6",
+      "ev-8f5689302ec4b902",
+      "ev-3c452f0835d57389",
+      "ev-2593315552906689",
+      "ev-a3d60157d1885c95",
+      "ev-81a76c1346ea9058",
+      "ev-0dd3083fc8c5122b",
+      "ev-996d5bac945d99dc",
+      "ev-7e8a1b3affde28b7",
+      "ev-9a0b53fc0c6a068c",
+      "ev-7ffb84d337cfe84f",
+      "ev-f4084f281a26c6fc",
+      "ev-0c2525af41e87b83",
+      "ev-676a3d19b032d4dd",
+      "ev-d8de96cfd1fbb13a",
+      "ev-861886ba25434574",
+      "ev-5fac3002abe8124f",
+      "ev-c75b0b98c1e61d08",
+      "ev-1551abe944dc93bc",
+      "ev-72379968b869a89c",
+      "ev-833869aebc8bb6a0",
+      "ev-e7af208bfa4d5559",
+      "ev-eac144b8b644a2b7",
+      "ev-455d55088527f91b",
+      "ev-2bafa67f2b7f9346",
+      "ev-3b45e03122d18fa0",
+      "ev-7523b896c9b01949",
+      "ev-fc010559801c9164",
+      "ev-df631eff085c2894",
+      "ev-64b30476064431b3",
+      "ev-850968b0000efd16",
+      "ev-09d1c2d7280993ca",
+      "ev-93d38b959776889c",
+      "ev-7d4023d9968b8a0f",
+      "ev-40598dd0239fbd1b",
+      "ev-f10faa9b3f9e3cbe",
+      "ev-888ccc49c176fe9e",
+      "ev-edfae1becd2c3a1e",
+      "ev-12362331193c8ed6",
+      "ev-75f518e3935b62c3",
+      "ev-cd1c2b96b383a32d",
+      "ev-f9ff2e27aaa7e471",
+      "ev-781570d7cb7bbcb0",
+      "ev-147dc62b5440d38f",
+      "ev-ed7389b6207814d4",
+      "ev-0c9793eb1aabb0b4",
+      "ev-5c71face8431c596",
+      "ev-6f327103591eb738",
+      "ev-a634af09ccb24552",
+      "ev-8cd9b766608f15b9",
+      "ev-59599b8e5f074a68",
+      "ev-97b974c1e5cd3bcf",
+      "ev-dae85b2d759369f0",
+      "ev-ca78c3c33b123074",
+      "ev-a20c3678817fff2a",
+      "ev-18c42e7e159983b6",
+      "ev-8ade30ada94aea31",
+      "ev-9e20bc4db88bc892",
+      "ev-1cc2561d87e3940c",
+      "ev-e69f72455de082d5",
+      "ev-248be53e32034cc4",
+      "ev-8954cf48acef74ad",
+      "ev-a7a2d68763182f65",
+      "ev-514cfd219550de71",
+      "ev-32c248ebb6bb0162",
+      "ev-02e020294c011386",
+      "ev-100f0be5755a8216",
+      "ev-8cd5ce031f860937",
+      "ev-2e9335405d4c090a",
+      "ev-56667771f0947d6a",
+      "ev-eda4b672d970b62d",
+      "ev-8bd0cb2c6f525fee",
+      "ev-24b1facb0d67b6fa",
+      "ev-34ec59648f74c1c3",
+      "ev-503f3a3232d5641c",
+      "ev-2118fadb7dc132b0",
+      "ev-6d112ece4fb70983",
+      "ev-625cc3e16f65873e",
+      "ev-60532226576c2f00",
+      "ev-f725909eb856325c",
+      "ev-6c74753986ace45c",
+      "ev-fb068af888c810ba",
+      "ev-efabdf2928da8bd8",
+      "ev-a4df012db12c653a",
+      "ev-c77f9b9c5f9e6893",
+      "ev-47498c550dbca79c",
+      "ev-3db9972c574a2036",
+      "ev-216066aa35e5cdd0",
+      "ev-3e5b3ce589ba3749",
+      "ev-880af11626252623",
+      "ev-48c5a2fbe3bd8ee4",
+      "ev-f5ebf1a569984a43",
+      "ev-7367c576416e5168",
+      "ev-26cd531d6dcdc205",
+      "ev-cdfb62e5b152f457",
+      "ev-80f19660b9ecc585",
+      "ev-0f4a6285a2f42634",
+      "ev-86e38b8239df069e",
+      "ev-426639a4a14cf248",
+      "ev-01b6f787fcb92417",
+      "ev-a5121298df802f25",
+      "ev-931331aee4013ddf",
+      "ev-a92418de009e6e3c",
+      "ev-6dd06fdcc8630ca5",
+      "ev-7db850bb9e2eb204",
+      "ev-b35028866d07a6bd",
+      "ev-88940d647f29f0f2",
+      "ev-16d80abcbe17232a",
+      "ev-c43279081d2a0d2d",
+      "ev-e204ecd85cfc9a14",
+      "ev-882adcc31065dbbf",
+      "ev-3cd16ddd1676c3d7",
+      "ev-aca3a42598d2468c",
+      "ev-56c0ef729e6b3346",
+      "ev-c3fc1cc6a979cef6",
+      "ev-2e1167023e2cfcbd",
+      "ev-90c73250b351e6ba",
+      "ev-21c6fedc1df96739",
+      "ev-74d101dc102311e5",
+      "ev-636a211a8c199ff4",
+      "ev-81015b22bc32110a",
+      "ev-d10c831ce4089bc7",
+      "ev-c3682228d0ae6580",
+      "ev-75e28878ae02b177",
+      "ev-100a69b621738d87",
+      "ev-fe2f6aee7acae9c2",
+      "ev-9e5be0e6497a07a3",
+      "ev-f89fc586fe3fa341",
+      "ev-209cb3b3a521d54c",
+      "ev-627bb13404310ead",
+      "ev-784b77cedf9c0d9c",
+      "ev-655d9ee530b79fda",
+      "ev-ad4de6dc1126a2f5",
+      "ev-ecce4b5a79e9024d",
+      "ev-16b16633503bf2db",
+      "ev-cbbaa05a901e9e67",
+      "ev-698f20d9afa5fa5b",
+      "ev-5a50609abb1dff0f",
+      "ev-a2824cf0b31bb528",
+      "ev-00d8a1223cf1dc0d",
+      "ev-456a4087eea62b85",
+      "ev-890778b3f5d68c4a",
+      "ev-77ee6c1f5be0e841",
+      "ev-74b0f334c8b9ae6c",
+      "ev-a13ac4335907fa44",
+      "ev-671d59b81d1fd23d",
+      "ev-a6df9ae01e0eb4a3",
+      "ev-dd2921983e56e5c0",
+      "ev-95a2f67b7b63c6ad",
+      "ev-0ec6f72efc4933d1",
+      "ev-394322c88b85c5fc",
+      "ev-62e4bf260002465e",
+      "ev-d88d416ebe84830f",
+      "ev-a217500aaa7a32db",
+      "ev-845674379d42bdf1",
+      "ev-ed7260433671ded4",
+      "ev-ed1a01ac2cb993c0",
+      "ev-d899b883eba38019",
+      "ev-53853cb69a7474a6",
+      "ev-ca666b6977bb21cd",
+      "ev-34f5e030362a8cc8",
+      "ev-befb9c73c64dcd7b",
+      "ev-84d098e310392877",
+      "ev-4c74f1167d32eed0",
+      "ev-d02e7f28ccff2a64",
+      "ev-7e0468b815d8c6d3",
+      "ev-deff20413af24b4a",
+      "ev-503cf66e1f31fca8",
+      "ev-fe6f0b5c49b179ab",
+      "ev-efb8dcea857a3324",
+      "ev-b4bc8516128ca34a",
+      "ev-c58b6d4326178c17",
+      "ev-cc776a262db14130",
+      "ev-6c4897ee6e63d4e5",
+      "ev-87103372941bb56a",
+      "ev-2ced09f29c0a2645",
+      "ev-e6179e18714864ba",
+      "ev-3c7f6f836c8bb0d9",
+      "ev-7495b24c2a792d99",
+      "ev-6f4445ade725a82e",
+      "ev-4143fbcd6338d94e",
+      "ev-8c8f8cde6c41fe6b",
+      "ev-7c10a1e74049f6b4",
+      "ev-7dbea5fc84274e27",
+      "ev-08dd7e7db29eba26",
+      "ev-31f42350234e3e55",
+      "ev-13c1bb6c08c3f15a",
+      "ev-1413b6c462d11d7f",
+      "ev-cf1046dc821198f7",
+      "ev-aac07989e77563c2",
+      "ev-a516bc764a10c664",
+      "ev-d133168bde3e82e0",
+      "ev-c29458569a462cd0",
+      "ev-71934dab41f4368e",
+      "ev-c021227920b80f69",
+      "ev-8efda9b7669fa54b",
+      "ev-36ce1734d87815f4",
+      "ev-e8a66b2019acbd48"
+    ],
+    "source_event_ids": [
+      "ev-00d8a1223cf1dc0d",
+      "ev-014cf8ca486d883b",
+      "ev-01b6f787fcb92417",
+      "ev-02e020294c011386",
+      "ev-05037dad13dca252",
+      "ev-05fa87a086b48c3f",
+      "ev-0733de8543f93945",
+      "ev-07884e0e240a57e5",
+      "ev-08dd7e7db29eba26",
+      "ev-09d1c2d7280993ca",
+      "ev-0b9e096fafa2e2c5",
+      "ev-0c2525af41e87b83",
+      "ev-0c9793eb1aabb0b4",
+      "ev-0daccdb5d28c3258",
+      "ev-0dd3083fc8c5122b",
+      "ev-0ec6f72efc4933d1",
+      "ev-0f4a6285a2f42634",
+      "ev-0f57b234c290efbe",
+      "ev-0f66bd03250c0e71",
+      "ev-100a69b621738d87",
+      "ev-100f0be5755a8216",
+      "ev-12362331193c8ed6",
+      "ev-1349e7bac894bbaf",
+      "ev-13c1bb6c08c3f15a",
+      "ev-1413b6c462d11d7f",
+      "ev-147dc62b5440d38f",
+      "ev-1551abe944dc93bc",
+      "ev-16b16633503bf2db",
+      "ev-16d80abcbe17232a",
+      "ev-172e5cd11937db30",
+      "ev-18c42e7e159983b6",
+      "ev-19a4521511c136e1",
+      "ev-1c849f76aa2402ef",
+      "ev-1cc2561d87e3940c",
+      "ev-1dbe28f7609e8e06",
+      "ev-1eada3d11b9765aa",
+      "ev-209cb3b3a521d54c",
+      "ev-2118fadb7dc132b0",
+      "ev-216066aa35e5cdd0",
+      "ev-21c6fedc1df96739",
+      "ev-248be53e32034cc4",
+      "ev-24b1facb0d67b6fa",
+      "ev-2593315552906689",
+      "ev-26cd531d6dcdc205",
+      "ev-28678942cac1b675",
+      "ev-28ec8d9498307478",
+      "ev-292abe3748cfec74",
+      "ev-2abc43da3424246b",
+      "ev-2b2ced70e1a096c1",
+      "ev-2bafa67f2b7f9346",
+      "ev-2ced09f29c0a2645",
+      "ev-2e1167023e2cfcbd",
+      "ev-2e9335405d4c090a",
+      "ev-2eca92983e6ea909",
+      "ev-2ef1e060d4d02711",
+      "ev-2f0d46aaddac240a",
+      "ev-300c91bc9c958c27",
+      "ev-30b8946c866e3b11",
+      "ev-31f42350234e3e55",
+      "ev-32c248ebb6bb0162",
+      "ev-34c96008cb64be15",
+      "ev-34d7134eb982aa2e",
+      "ev-34ec59648f74c1c3",
+      "ev-34f5e030362a8cc8",
+      "ev-36ce1734d87815f4",
+      "ev-370df603a4912008",
+      "ev-375b318ae14e7b7f",
+      "ev-394322c88b85c5fc",
+      "ev-3a81f323fea18809",
+      "ev-3af7bfb4454c6a29",
+      "ev-3b45e03122d18fa0",
+      "ev-3c452f0835d57389",
+      "ev-3c7f6f836c8bb0d9",
+      "ev-3cd16ddd1676c3d7",
+      "ev-3db9972c574a2036",
+      "ev-3dce9884ad86033a",
+      "ev-3e5b3ce589ba3749",
+      "ev-3fff948629dbad53",
+      "ev-405269c339522b61",
+      "ev-40598dd0239fbd1b",
+      "ev-4143fbcd6338d94e",
+      "ev-426639a4a14cf248",
+      "ev-435c31b476f8efd6",
+      "ev-44e88ae2d75e1f76",
+      "ev-455d55088527f91b",
+      "ev-456a4087eea62b85",
+      "ev-45c9b4580b6ebc5b",
+      "ev-45f96aa4c5b987c9",
+      "ev-46dbd632be6ac1b8",
+      "ev-47498c550dbca79c",
+      "ev-4821c732c569606f",
+      "ev-489468f90e1c3136",
+      "ev-48c5a2fbe3bd8ee4",
+      "ev-498fa3059f7191d1",
+      "ev-4b176befffe73a8c",
+      "ev-4c74f1167d32eed0",
+      "ev-4d1c08f422daa486",
+      "ev-4d93dd4f524f934f",
+      "ev-4f3bd3fe5bd13765",
+      "ev-4f8b26ff24dc90be",
+      "ev-503cf66e1f31fca8",
+      "ev-503f3a3232d5641c",
+      "ev-514cfd219550de71",
+      "ev-51ea7f5091490646",
+      "ev-53853cb69a7474a6",
+      "ev-54a2962c86e4af04",
+      "ev-54a42db717cc7466",
+      "ev-54d53f19af67e155",
+      "ev-54f69fb7651edabd",
+      "ev-56667771f0947d6a",
+      "ev-56c0ef729e6b3346",
+      "ev-56c63907cd4722f0",
+      "ev-571498e561411feb",
+      "ev-5721d874979f7a92",
+      "ev-5862727b7c87c89b",
+      "ev-58fffcf320861292",
+      "ev-591fe2d975fe9008",
+      "ev-59599b8e5f074a68",
+      "ev-5962801e67559092",
+      "ev-5a50609abb1dff0f",
+      "ev-5a7ecb3bd3a2f015",
+      "ev-5b47aa55daa1c907",
+      "ev-5c71face8431c596",
+      "ev-5daacb0658e9bcdd",
+      "ev-5e75b3179493e883",
+      "ev-5f88f814b8e862d3",
+      "ev-5fac3002abe8124f",
+      "ev-5fbc75bebd14658f",
+      "ev-5feb4039e7ce3092",
+      "ev-60532226576c2f00",
+      "ev-60c9d671b0a4b6bc",
+      "ev-611326b14f33facd",
+      "ev-61e74d198c4c26ff",
+      "ev-625cc3e16f65873e",
+      "ev-627bb13404310ead",
+      "ev-62e4bf260002465e",
+      "ev-636a211a8c199ff4",
+      "ev-64b30476064431b3",
+      "ev-655d9ee530b79fda",
+      "ev-661df03ddf7fa5c3",
+      "ev-6676c8d1bc0b5088",
+      "ev-671d59b81d1fd23d",
+      "ev-676a3d19b032d4dd",
+      "ev-698f20d9afa5fa5b",
+      "ev-6c4897ee6e63d4e5",
+      "ev-6c74753986ace45c",
+      "ev-6ce858deb6b1ad00",
+      "ev-6d112ece4fb70983",
+      "ev-6d705690814b882a",
+      "ev-6d98e0e3f0fe0650",
+      "ev-6dd06fdcc8630ca5",
+      "ev-6f327103591eb738",
+      "ev-6f4445ade725a82e",
+      "ev-71934dab41f4368e",
+      "ev-72379968b869a89c",
+      "ev-7270b818b5ec1c97",
+      "ev-72bfa62dd6d2dc80",
+      "ev-7367c576416e5168",
+      "ev-7495b24c2a792d99",
+      "ev-74b0f334c8b9ae6c",
+      "ev-74d101dc102311e5",
+      "ev-7523b896c9b01949",
+      "ev-752ed7ad5ea9c0f8",
+      "ev-75e28878ae02b177",
+      "ev-75f518e3935b62c3",
+      "ev-77ee6c1f5be0e841",
+      "ev-781570d7cb7bbcb0",
+      "ev-784b77cedf9c0d9c",
+      "ev-78e216714194dfda",
+      "ev-793ca78ffcbdf63b",
+      "ev-7b0fc2ef82a1c269",
+      "ev-7b39df8742c3ebae",
+      "ev-7b8b682087d3de0c",
+      "ev-7c10a1e74049f6b4",
+      "ev-7d4023d9968b8a0f",
+      "ev-7db850bb9e2eb204",
+      "ev-7dbea5fc84274e27",
+      "ev-7e0468b815d8c6d3",
+      "ev-7e8a1b3affde28b7",
+      "ev-7ffb84d337cfe84f",
+      "ev-80f19660b9ecc585",
+      "ev-81015b22bc32110a",
+      "ev-81a76c1346ea9058",
+      "ev-833869aebc8bb6a0",
+      "ev-845674379d42bdf1",
+      "ev-84d098e310392877",
+      "ev-850968b0000efd16",
+      "ev-851843c1a7686041",
+      "ev-861886ba25434574",
+      "ev-86e38b8239df069e",
+      "ev-87103372941bb56a",
+      "ev-880af11626252623",
+      "ev-882adcc31065dbbf",
+      "ev-888ccc49c176fe9e",
+      "ev-88940d647f29f0f2",
+      "ev-890778b3f5d68c4a",
+      "ev-8954cf48acef74ad",
+      "ev-898e262242ca8484",
+      "ev-89f1cfe9e0db5365",
+      "ev-8ade30ada94aea31",
+      "ev-8bd0cb2c6f525fee",
+      "ev-8c5e3312b155054d",
+      "ev-8c8ad99d0e1fc4bd",
+      "ev-8c8f8cde6c41fe6b",
+      "ev-8cd5ce031f860937",
+      "ev-8cd9b766608f15b9",
+      "ev-8efda9b7669fa54b",
+      "ev-8f24d235dcd13ab1",
+      "ev-8f5689302ec4b902",
+      "ev-8fff714264f30a84",
+      "ev-907bb2ab67b6bf54",
+      "ev-90c73250b351e6ba",
+      "ev-9185424f917cf093",
+      "ev-931331aee4013ddf",
+      "ev-93d38b959776889c",
+      "ev-95a2f67b7b63c6ad",
+      "ev-961855c0ecb1e8eb",
+      "ev-96f6dfdbf4b85911",
+      "ev-97b974c1e5cd3bcf",
+      "ev-996d5bac945d99dc",
+      "ev-9a0b53fc0c6a068c",
+      "ev-9ac8fb83c5847437",
+      "ev-9c22f5fec2065ced",
+      "ev-9c383419b38992ef",
+      "ev-9d7e50f43103685f",
+      "ev-9e20bc4db88bc892",
+      "ev-9e5be0e6497a07a3",
+      "ev-9e68caf31b568e10",
+      "ev-9f215389905d0a4e",
+      "ev-a00bfa9b2de9e92a",
+      "ev-a13ac4335907fa44",
+      "ev-a151fd63a0a35744",
+      "ev-a20c3678817fff2a",
+      "ev-a217500aaa7a32db",
+      "ev-a2824cf0b31bb528",
+      "ev-a3d60157d1885c95",
+      "ev-a4df012db12c653a",
+      "ev-a5121298df802f25",
+      "ev-a516bc764a10c664",
+      "ev-a53cb0796d9dd40e",
+      "ev-a5b1ea4457084f6c",
+      "ev-a634af09ccb24552",
+      "ev-a6669fca22386a42",
+      "ev-a6df9ae01e0eb4a3",
+      "ev-a71980a539ccd43a",
+      "ev-a7a2d68763182f65",
+      "ev-a90f02556ada29e8",
+      "ev-a92418de009e6e3c",
+      "ev-a961cedce0d2ee28",
+      "ev-aac07989e77563c2",
+      "ev-aca3a42598d2468c",
+      "ev-ad4de6dc1126a2f5",
+      "ev-afc1f4829b339775",
+      "ev-b09d6897f90188f9",
+      "ev-b334d5e73f867ca3",
+      "ev-b35028866d07a6bd",
+      "ev-b3c83400514101d5",
+      "ev-b491deeadd3e1855",
+      "ev-b4bc8516128ca34a",
+      "ev-b58bd9a01eabf161",
+      "ev-b642d83fe95b7e8d",
+      "ev-b682c829efb31ee0",
+      "ev-b71348b63f9f4391",
+      "ev-b789b9fbadeafafc",
+      "ev-ba0ce53f6155b2a6",
+      "ev-be10e6091b9974ad",
+      "ev-befb9c73c64dcd7b",
+      "ev-c021227920b80f69",
+      "ev-c1476fa0db774589",
+      "ev-c1e153c42df30f0a",
+      "ev-c29458569a462cd0",
+      "ev-c3173435968d05c3",
+      "ev-c3682228d0ae6580",
+      "ev-c3fc1cc6a979cef6",
+      "ev-c43279081d2a0d2d",
+      "ev-c58b6d4326178c17",
+      "ev-c75b0b98c1e61d08",
+      "ev-c77f9b9c5f9e6893",
+      "ev-c9a29136a5bc4a36",
+      "ev-ca666b6977bb21cd",
+      "ev-ca78c3c33b123074",
+      "ev-caf70dab355eae3b",
+      "ev-cbbaa05a901e9e67",
+      "ev-cc776a262db14130",
+      "ev-cd1c2b96b383a32d",
+      "ev-cda6029c60103400",
+      "ev-cdfb62e5b152f457",
+      "ev-ce2a41dcac054b30",
+      "ev-cf1046dc821198f7",
+      "ev-d02e7f28ccff2a64",
+      "ev-d07b60fc03f6ceb6",
+      "ev-d10c831ce4089bc7",
+      "ev-d133168bde3e82e0",
+      "ev-d23226e35e5a6bde",
+      "ev-d2fa56de3ee45c1e",
+      "ev-d4a545ecbc449fd4",
+      "ev-d5b349e6f35f177c",
+      "ev-d6554a8bcf37d735",
+      "ev-d7b27edd92521ccc",
+      "ev-d88d416ebe84830f",
+      "ev-d899b883eba38019",
+      "ev-d8de96cfd1fbb13a",
+      "ev-d90cfae19799ebc8",
+      "ev-dae85b2d759369f0",
+      "ev-dbb5f18bfd586356",
+      "ev-dd2921983e56e5c0",
+      "ev-de24ab97a1ac20b1",
+      "ev-deff20413af24b4a",
+      "ev-df0e36a8583fe4bb",
+      "ev-df631eff085c2894",
+      "ev-e0f65dcc1b8db9f4",
+      "ev-e204ecd85cfc9a14",
+      "ev-e6179e18714864ba",
+      "ev-e69f72455de082d5",
+      "ev-e7af208bfa4d5559",
+      "ev-e89f72bda15c9af2",
+      "ev-e8a66b2019acbd48",
+      "ev-e9fcb3fe5e1c8b8e",
+      "ev-ea8d675431329530",
+      "ev-eac144b8b644a2b7",
+      "ev-eac325dea45d14e7",
+      "ev-ecce4b5a79e9024d",
+      "ev-ed1a01ac2cb993c0",
+      "ev-ed7260433671ded4",
+      "ev-ed7389b6207814d4",
+      "ev-eda4b672d970b62d",
+      "ev-edc734889a5dd4d3",
+      "ev-edfae1becd2c3a1e",
+      "ev-eea1832942df4052",
+      "ev-efabdf2928da8bd8",
+      "ev-efb8dcea857a3324",
+      "ev-f0d7e4b097b844ac",
+      "ev-f10faa9b3f9e3cbe",
+      "ev-f24288aafcd3fd5a",
+      "ev-f2a815ebfa305d02",
+      "ev-f323ccb3053a5c13",
+      "ev-f4084f281a26c6fc",
+      "ev-f466b0fa243a1889",
+      "ev-f5ebf1a569984a43",
+      "ev-f725909eb856325c",
+      "ev-f7d98c06aa069348",
+      "ev-f89fc586fe3fa341",
+      "ev-f9ff2e27aaa7e471",
+      "ev-fb068af888c810ba",
+      "ev-fc010559801c9164",
+      "ev-fc87d168fcd80a74",
+      "ev-fe1026698254c4dc",
+      "ev-fe2f6aee7acae9c2",
+      "ev-fe6f0b5c49b179ab",
+      "ev-ff26fc9160273e20"
+    ],
+    "first_time": "2026-11-03T10:13:00.000Z",
+    "last_time": "2026-11-03T10:17:04.300Z",
+    "detected_at_watermark": "2026-11-03T10:16:29.300Z",
+    "attack": [
+      "T1071.004"
+    ],
+    "playbook": "IR-10",
+    "duplicate_count": 50,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 300
+    }
+  },
+  {
+    "alert_id": "alr-f8026a3bed9a46dd",
+    "rule_id": "NX-C-028",
+    "rule_name": "Connection to a threat-intelligence indicator",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "high",
+    "confidence": 0.7,
+    "group_key": "10.10.0.22",
+    "entities": {
+      "hostname": [
+        "WS-INF-12"
+      ],
+      "asset_id": [
+        "AST-408035"
+      ],
+      "source_ip": [
+        "10.10.0.22"
+      ],
+      "destination_ip": [
+        "198.51.100.66"
+      ],
+      "session_id": [
+        "C1fc3a"
+      ]
+    },
+    "event_ids": [
+      "ev-8b1f4a163803fdd4"
+    ],
+    "source_event_ids": [
+      "ev-8b1f4a163803fdd4"
+    ],
+    "first_time": "2026-11-03T10:20:00.000Z",
+    "last_time": "2026-11-03T10:20:00.000Z",
+    "detected_at_watermark": "2026-11-03T10:20:00.000Z",
+    "attack": [
+      "T1071"
+    ],
+    "playbook": "IR-09",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-3363dc492728d28b",
+    "rule_id": "NX-C-026",
+    "rule_name": "Unexpected administrative protocol usage",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "medium",
+    "confidence": 0.55,
+    "group_key": "10.10.0.11|10.20.0.11",
+    "entities": {
+      "hostname": [
+        "WS-ENG-01"
+      ],
+      "asset_id": [
+        "AST-630566"
+      ],
+      "source_ip": [
+        "10.10.0.11"
+      ],
+      "destination_ip": [
+        "10.20.0.11"
+      ],
+      "session_id": [
+        "C1fc3b"
+      ]
+    },
+    "event_ids": [
+      "ev-37b273a395eae0ae"
+    ],
+    "source_event_ids": [
+      "ev-37b273a395eae0ae"
+    ],
+    "first_time": "2026-11-03T10:27:00.000Z",
+    "last_time": "2026-11-03T10:27:00.000Z",
+    "detected_at_watermark": "2026-11-03T10:27:00.000Z",
+    "attack": [
+      "T1021"
+    ],
+    "playbook": "IR-08",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-af7db8eb1beaa8ca",
+    "rule_id": "NX-C-026",
+    "rule_name": "Unexpected administrative protocol usage",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "medium",
+    "confidence": 0.55,
+    "group_key": "10.10.0.11|10.20.0.13",
+    "entities": {
+      "hostname": [
+        "WS-ENG-01"
+      ],
+      "asset_id": [
+        "AST-630566"
+      ],
+      "source_ip": [
+        "10.10.0.11"
+      ],
+      "destination_ip": [
+        "10.20.0.13"
+      ],
+      "session_id": [
+        "C1fc3d"
+      ]
+    },
+    "event_ids": [
+      "ev-888146a4e4c84d4a"
+    ],
+    "source_event_ids": [
+      "ev-888146a4e4c84d4a"
+    ],
+    "first_time": "2026-11-03T10:28:00.000Z",
+    "last_time": "2026-11-03T10:28:00.000Z",
+    "detected_at_watermark": "2026-11-03T10:28:00.000Z",
+    "attack": [
+      "T1021"
+    ],
+    "playbook": "IR-08",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-205583f642121f51",
+    "rule_id": "NX-C-023",
+    "rule_name": "Suspicious lateral connectivity pattern",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "high",
+    "confidence": 0.65,
+    "group_key": "10.10.0.11",
+    "entities": {
+      "hostname": [
+        "WS-ENG-01"
+      ],
+      "asset_id": [
+        "AST-630566"
+      ],
+      "source_ip": [
+        "10.10.0.11"
+      ],
+      "destination_ip": [
+        "10.20.0.11",
+        "10.20.0.12",
+        "10.20.0.13",
+        "10.20.0.14",
+        "10.20.0.15"
+      ],
+      "session_id": [
+        "C1fc3b",
+        "C1fc3c",
+        "C1fc3d",
+        "C1fc3e",
+        "C1fc3f"
+      ]
+    },
+    "event_ids": [
+      "ev-37b273a395eae0ae",
+      "ev-407b57c6df2a6cf1",
+      "ev-888146a4e4c84d4a",
+      "ev-5ba0afd2fafdfde2",
+      "ev-4f0654b57b8bea70",
+      "ev-9d5a44e752785672"
+    ],
+    "source_event_ids": [
+      "ev-37b273a395eae0ae",
+      "ev-407b57c6df2a6cf1",
+      "ev-4f0654b57b8bea70",
+      "ev-5ba0afd2fafdfde2",
+      "ev-888146a4e4c84d4a",
+      "ev-9d5a44e752785672"
+    ],
+    "first_time": "2026-11-03T10:27:00.000Z",
+    "last_time": "2026-11-03T10:29:30.000Z",
+    "detected_at_watermark": "2026-11-03T10:29:00.000Z",
+    "attack": [
+      "T1021"
+    ],
+    "playbook": "IR-08",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 5
+    }
+  },
+  {
+    "alert_id": "alr-56c872fe89e72f4d",
+    "rule_id": "NX-C-026",
+    "rule_name": "Unexpected administrative protocol usage",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "medium",
+    "confidence": 0.55,
+    "group_key": "10.10.0.11|10.20.0.15",
+    "entities": {
+      "hostname": [
+        "WS-ENG-01"
+      ],
+      "asset_id": [
+        "AST-630566"
+      ],
+      "source_ip": [
+        "10.10.0.11"
+      ],
+      "destination_ip": [
+        "10.20.0.15"
+      ],
+      "session_id": [
+        "C1fc3f"
+      ]
+    },
+    "event_ids": [
+      "ev-4f0654b57b8bea70"
+    ],
+    "source_event_ids": [
+      "ev-4f0654b57b8bea70"
+    ],
+    "first_time": "2026-11-03T10:29:00.000Z",
+    "last_time": "2026-11-03T10:29:00.000Z",
+    "detected_at_watermark": "2026-11-03T10:29:00.000Z",
+    "attack": [
+      "T1021"
+    ],
+    "playbook": "IR-08",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-5c56ba1d3c4c8ca9",
+    "rule_id": "NX-A-008",
+    "rule_name": "Authentication from an unfamiliar source",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "arjun.menon",
+    "entities": {
+      "user_id": [
+        "arjun.menon"
+      ],
+      "source_ip": [
+        "192.0.2.90"
+      ]
+    },
+    "event_ids": [
+      "ev-3c4ce36e82eb901d"
+    ],
+    "source_event_ids": [
+      "ev-3c4ce36e82eb901d"
+    ],
+    "first_time": "2026-11-03T10:34:00.000Z",
+    "last_time": "2026-11-03T10:34:00.000Z",
+    "detected_at_watermark": "2026-11-03T10:34:00.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-b95afa314b8c8969",
+    "rule_id": "NX-C-030",
+    "rule_name": "Unexpected VPN access behavior",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "medium",
+    "confidence": 0.55,
+    "group_key": "arjun.menon",
+    "entities": {
+      "user_id": [
+        "arjun.menon"
+      ],
+      "source_ip": [
+        "192.0.2.90"
+      ]
+    },
+    "event_ids": [
+      "ev-3c4ce36e82eb901d"
+    ],
+    "source_event_ids": [
+      "ev-3c4ce36e82eb901d"
+    ],
+    "first_time": "2026-11-03T10:34:00.000Z",
+    "last_time": "2026-11-03T10:34:00.000Z",
+    "detected_at_watermark": "2026-11-03T10:34:00.000Z",
+    "attack": [
+      "T1133"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-2588b3635a668480",
+    "rule_id": "NX-D-032",
+    "rule_name": "Unapproved role policy modification",
+    "rule_version": 1,
+    "category": "D",
+    "severity": "high",
+    "confidence": 0.7,
+    "group_key": "carl.jung|role/DeployRole",
+    "entities": {
+      "user_id": [
+        "carl.jung"
+      ],
+      "hostname": [
+        "role/DeployRole"
+      ],
+      "asset_id": [
+        "AST-283613"
+      ],
+      "source_ip": [
+        "10.60.0.30"
+      ],
+      "resource_id": [
+        "role/DeployRole"
+      ],
+      "cloud_account": [
+        "111122223333"
+      ]
+    },
+    "event_ids": [
+      "ev-a87ac1cd85821c05"
+    ],
+    "source_event_ids": [
+      "ev-a87ac1cd85821c05"
+    ],
+    "first_time": "2026-11-03T10:41:00.000Z",
+    "last_time": "2026-11-03T10:41:00.000Z",
+    "detected_at_watermark": "2026-11-03T10:41:00.000Z",
+    "attack": [
+      "T1098"
+    ],
+    "playbook": "IR-11",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-5a2c5ae9b532c57a",
+    "rule_id": "NX-D-035",
+    "rule_name": "Unexpected use of a dormant access key",
+    "rule_version": 1,
+    "category": "D",
+    "severity": "high",
+    "confidence": 0.8,
+    "group_key": "billing-bot",
+    "entities": {
+      "user_id": [
+        "billing-bot"
+      ],
+      "source_ip": [
+        "203.0.113.77"
+      ],
+      "cloud_account": [
+        "111122223333"
+      ]
+    },
+    "event_ids": [
+      "ev-57e76e2bebe51d37"
+    ],
+    "source_event_ids": [
+      "ev-57e76e2bebe51d37"
+    ],
+    "first_time": "2026-11-03T10:48:00.000Z",
+    "last_time": "2026-11-03T10:48:00.000Z",
+    "detected_at_watermark": "2026-11-03T10:48:00.000Z",
+    "attack": [
+      "T1078.004"
+    ],
+    "playbook": "IR-12",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-8450353f86955a39",
+    "rule_id": "NX-E-041",
+    "rule_name": "Unexpected public storage configuration",
+    "rule_version": 1,
+    "category": "E",
+    "severity": "critical",
+    "confidence": 0.8,
+    "group_key": "s3://nwm-finance-reports",
+    "entities": {
+      "user_id": [
+        "elif.kaya"
+      ],
+      "hostname": [
+        "s3://nwm-finance-reports"
+      ],
+      "asset_id": [
+        "AST-967712"
+      ],
+      "source_ip": [
+        "10.60.0.32"
+      ],
+      "resource_id": [
+        "s3://nwm-finance-reports"
+      ],
+      "cloud_account": [
+        "111122223333"
+      ]
+    },
+    "event_ids": [
+      "ev-6a1fa255dcb66757"
+    ],
+    "source_event_ids": [
+      "ev-6a1fa255dcb66757"
+    ],
+    "first_time": "2026-11-03T10:55:00.000Z",
+    "last_time": "2026-11-03T10:55:00.000Z",
+    "detected_at_watermark": "2026-11-03T10:55:00.000Z",
+    "attack": [
+      "T1530"
+    ],
+    "playbook": "IR-13",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-6073c6a469ec586e",
+    "rule_id": "NX-E-044",
+    "rule_name": "Cloud audit logging interruption",
+    "rule_version": 1,
+    "category": "E",
+    "severity": "critical",
+    "confidence": 0.9,
+    "group_key": "trail/org-trail",
+    "entities": {
+      "user_id": [
+        "greta.holm"
+      ],
+      "hostname": [
+        "trail/org-trail"
+      ],
+      "asset_id": [
+        "AST-266579"
+      ],
+      "source_ip": [
+        "10.60.0.34"
+      ],
+      "resource_id": [
+        "trail/org-trail"
+      ],
+      "cloud_account": [
+        "111122223333"
+      ]
+    },
+    "event_ids": [
+      "ev-a7874c5d35bdd3ab"
+    ],
+    "source_event_ids": [
+      "ev-a7874c5d35bdd3ab"
+    ],
+    "first_time": "2026-11-03T11:02:00.000Z",
+    "last_time": "2026-11-03T11:02:00.000Z",
+    "detected_at_watermark": "2026-11-03T11:02:00.000Z",
+    "attack": [
+      "T1562.008"
+    ],
+    "playbook": "IR-14",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-3f28ea93fc4a6c19",
+    "rule_id": "NX-E-042",
+    "rule_name": "Unapproved cloud security group modification",
+    "rule_version": 1,
+    "category": "E",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "hana.mori|sg-0db",
+    "entities": {
+      "user_id": [
+        "hana.mori"
+      ],
+      "hostname": [
+        "sg-0db"
+      ],
+      "asset_id": [
+        "AST-583072"
+      ],
+      "source_ip": [
+        "10.60.0.35"
+      ],
+      "resource_id": [
+        "sg-0db"
+      ],
+      "cloud_account": [
+        "111122223333"
+      ]
+    },
+    "event_ids": [
+      "ev-8ef3f4e8fe112e4a"
+    ],
+    "source_event_ids": [
+      "ev-8ef3f4e8fe112e4a"
+    ],
+    "first_time": "2026-11-03T11:09:00.000Z",
+    "last_time": "2026-11-03T11:09:00.000Z",
+    "detected_at_watermark": "2026-11-03T11:09:00.000Z",
+    "attack": [
+      "T1562.007"
+    ],
+    "playbook": "IR-13",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-3d020e56306c10fb",
+    "rule_id": "NX-D-036",
+    "rule_name": "Repeated denied cloud API requests",
+    "rule_version": 1,
+    "category": "D",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "data-pipeline",
+    "entities": {
+      "user_id": [
+        "data-pipeline"
+      ],
+      "source_ip": [
+        "10.50.0.13"
+      ],
+      "cloud_account": [
+        "111122223333"
+      ]
+    },
+    "event_ids": [
+      "ev-32d781705dbad244",
+      "ev-8d7cf2fa934978f0",
+      "ev-7678b0398531165b",
+      "ev-33d163168babddca",
+      "ev-9d2263446b2b91f3",
+      "ev-d3d0e1d1a1b66514",
+      "ev-d82732850314712a",
+      "ev-8e180be329ab711d",
+      "ev-22b57e0490439afb",
+      "ev-c3ce1663db10a342",
+      "ev-7318de8f6fe299cb",
+      "ev-67b4067d7f7b5b8d"
+    ],
+    "source_event_ids": [
+      "ev-22b57e0490439afb",
+      "ev-32d781705dbad244",
+      "ev-33d163168babddca",
+      "ev-67b4067d7f7b5b8d",
+      "ev-7318de8f6fe299cb",
+      "ev-7678b0398531165b",
+      "ev-8d7cf2fa934978f0",
+      "ev-8e180be329ab711d",
+      "ev-9d2263446b2b91f3",
+      "ev-c3ce1663db10a342",
+      "ev-d3d0e1d1a1b66514",
+      "ev-d82732850314712a"
+    ],
+    "first_time": "2026-11-03T11:16:00.000Z",
+    "last_time": "2026-11-03T11:20:35.000Z",
+    "detected_at_watermark": "2026-11-03T11:19:45.000Z",
+    "attack": [
+      "T1526"
+    ],
+    "playbook": "IR-12",
+    "duplicate_count": 2,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 10
+    }
+  },
+  {
+    "alert_id": "alr-fac405bb69cf987b",
+    "rule_id": "NX-F-051",
+    "rule_name": "Unapproved container image deployment",
+    "rule_version": 1,
+    "category": "F",
+    "severity": "high",
+    "confidence": 0.75,
+    "group_key": "prod|nexus-test-unapproved",
+    "entities": {
+      "user_id": [
+        "bea.lam"
+      ],
+      "workload_id": [
+        "nexus-test-unapproved"
+      ],
+      "kubernetes_namespace": [
+        "prod"
+      ]
+    },
+    "event_ids": [
+      "ev-9ec8e10d26e2a745"
+    ],
+    "source_event_ids": [
+      "ev-9ec8e10d26e2a745"
+    ],
+    "first_time": "2026-11-03T11:23:00.000Z",
+    "last_time": "2026-11-03T11:23:00.000Z",
+    "detected_at_watermark": "2026-11-03T11:23:00.000Z",
+    "attack": [
+      "T1610"
+    ],
+    "playbook": "IR-15",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-6126aa304cbf7e63",
+    "rule_id": "NX-F-052",
+    "rule_name": "Unexpected privileged container configuration",
+    "rule_version": 1,
+    "category": "F",
+    "severity": "critical",
+    "confidence": 0.8,
+    "group_key": "prod|nexus-test-priv",
+    "entities": {
+      "user_id": [
+        "bea.lam"
+      ],
+      "workload_id": [
+        "nexus-test-priv"
+      ],
+      "kubernetes_namespace": [
+        "prod"
+      ]
+    },
+    "event_ids": [
+      "ev-1bfdf9baa6048486"
+    ],
+    "source_event_ids": [
+      "ev-1bfdf9baa6048486"
+    ],
+    "first_time": "2026-11-03T11:30:00.000Z",
+    "last_time": "2026-11-03T11:30:00.000Z",
+    "detected_at_watermark": "2026-11-03T11:30:00.000Z",
+    "attack": [
+      "T1611"
+    ],
+    "playbook": "IR-15",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-f21f602bcb6da3ef",
+    "rule_id": "NX-B-012",
+    "rule_name": "Unexpected parent-child process relationship",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "high",
+    "confidence": 0.75,
+    "group_key": "payments-api",
+    "entities": {
+      "hostname": [
+        "payments-api"
+      ],
+      "asset_id": [
+        "AST-640491"
+      ],
+      "workload_id": [
+        "payments-api"
+      ],
+      "kubernetes_namespace": [
+        "prod"
+      ]
+    },
+    "event_ids": [
+      "ev-1b79ea4e35b59017"
+    ],
+    "source_event_ids": [
+      "ev-1b79ea4e35b59017"
+    ],
+    "first_time": "2026-11-03T11:37:00.000Z",
+    "last_time": "2026-11-03T11:37:00.000Z",
+    "detected_at_watermark": "2026-11-03T11:37:00.000Z",
+    "attack": [
+      "T1059"
+    ],
+    "playbook": "IR-04",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-ca40338c581b0760",
+    "rule_id": "NX-F-055",
+    "rule_name": "Container process activity outside baseline",
+    "rule_version": 1,
+    "category": "F",
+    "severity": "high",
+    "confidence": 0.7,
+    "group_key": "payments-api|sh",
+    "entities": {
+      "hostname": [
+        "payments-api"
+      ],
+      "asset_id": [
+        "AST-640491"
+      ],
+      "workload_id": [
+        "payments-api"
+      ],
+      "kubernetes_namespace": [
+        "prod"
+      ]
+    },
+    "event_ids": [
+      "ev-1b79ea4e35b59017"
+    ],
+    "source_event_ids": [
+      "ev-1b79ea4e35b59017"
+    ],
+    "first_time": "2026-11-03T11:37:00.000Z",
+    "last_time": "2026-11-03T11:37:00.000Z",
+    "detected_at_watermark": "2026-11-03T11:37:00.000Z",
+    "attack": [
+      "T1059"
+    ],
+    "playbook": "IR-16",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-8d72a7adc937f269",
+    "rule_id": "NX-F-058",
+    "rule_name": "Unauthorized Kubernetes secret-access event",
+    "rule_version": 1,
+    "category": "F",
+    "severity": "high",
+    "confidence": 0.7,
+    "group_key": "system:serviceaccount:prod:orders-worker|prod",
+    "entities": {
+      "user_id": [
+        "system:serviceaccount:prod:orders-worker"
+      ],
+      "kubernetes_namespace": [
+        "prod"
+      ]
+    },
+    "event_ids": [
+      "ev-1b876ddc6b298bbb"
+    ],
+    "source_event_ids": [
+      "ev-1b876ddc6b298bbb"
+    ],
+    "first_time": "2026-11-03T11:44:00.000Z",
+    "last_time": "2026-11-03T11:44:00.000Z",
+    "detected_at_watermark": "2026-11-03T11:44:00.000Z",
+    "attack": [
+      "T1552.007"
+    ],
+    "playbook": "IR-16",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-9fa9bfad56d59964",
+    "rule_id": "NX-C-026",
+    "rule_name": "Unexpected administrative protocol usage",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "medium",
+    "confidence": 0.55,
+    "group_key": "10.50.0.13|10.20.0.11",
+    "entities": {
+      "hostname": [
+        "orders-worker"
+      ],
+      "asset_id": [
+        "AST-328697"
+      ],
+      "source_ip": [
+        "10.50.0.13"
+      ],
+      "destination_ip": [
+        "10.20.0.11"
+      ],
+      "session_id": [
+        "C1fc58"
+      ]
+    },
+    "event_ids": [
+      "ev-7755103da7658b18"
+    ],
+    "source_event_ids": [
+      "ev-7755103da7658b18"
+    ],
+    "first_time": "2026-11-03T11:51:00.000Z",
+    "last_time": "2026-11-03T11:51:00.000Z",
+    "detected_at_watermark": "2026-11-03T11:51:00.000Z",
+    "attack": [
+      "T1021"
+    ],
+    "playbook": "IR-08",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-b53a17373efbf962",
+    "rule_id": "NX-F-059",
+    "rule_name": "Unexpected workload network communication",
+    "rule_version": 1,
+    "category": "F",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "orders-worker|22",
+    "entities": {
+      "hostname": [
+        "orders-worker"
+      ],
+      "asset_id": [
+        "AST-328697"
+      ],
+      "source_ip": [
+        "10.50.0.13"
+      ],
+      "destination_ip": [
+        "10.20.0.11"
+      ],
+      "session_id": [
+        "C1fc58"
+      ]
+    },
+    "event_ids": [
+      "ev-7755103da7658b18"
+    ],
+    "source_event_ids": [
+      "ev-7755103da7658b18"
+    ],
+    "first_time": "2026-11-03T11:51:00.000Z",
+    "last_time": "2026-11-03T11:51:00.000Z",
+    "detected_at_watermark": "2026-11-03T11:51:00.000Z",
+    "attack": [],
+    "playbook": "IR-16",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-7f7b092167925e6a",
+    "rule_id": "NX-G-061",
+    "rule_name": "Repeated unsuccessful API authentication",
+    "rule_version": 1,
+    "category": "G",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "198.51.100.31",
+    "entities": {
+      "user_id": [
+        "umar.ali",
+        "dana.ortiz",
+        "omar.farah",
+        "kofi.mensah",
+        "quinn.hart",
+        "tara.bose",
+        "vera.kral",
+        "dev.patel"
+      ],
+      "hostname": [
+        "hr-portal"
+      ],
+      "asset_id": [
+        "AST-822756"
+      ],
+      "source_ip": [
+        "198.51.100.31"
+      ],
+      "request_id": [
+        "req-1fc59",
+        "req-1fc5a",
+        "req-1fc5b",
+        "req-1fc5c",
+        "req-1fc5d",
+        "req-1fc5e",
+        "req-1fc5f",
+        "req-1fc60"
+      ],
+      "application_id": [
+        "hr-portal"
+      ]
+    },
+    "event_ids": [
+      "ev-dfb3f667d16df3a2",
+      "ev-33293d19b20ab0d4",
+      "ev-a68d3fdd59b1f376",
+      "ev-65f94a6143a4112b",
+      "ev-6deb05ce715aaf5a",
+      "ev-09fbba9c1941a875",
+      "ev-b84b8aa60722d748",
+      "ev-66de1400c4fe5d05",
+      "ev-92824f4fb2156f80",
+      "ev-68b8920d091ac9df"
+    ],
+    "source_event_ids": [
+      "ev-09fbba9c1941a875",
+      "ev-33293d19b20ab0d4",
+      "ev-65f94a6143a4112b",
+      "ev-66de1400c4fe5d05",
+      "ev-68b8920d091ac9df",
+      "ev-6deb05ce715aaf5a",
+      "ev-92824f4fb2156f80",
+      "ev-a68d3fdd59b1f376",
+      "ev-b84b8aa60722d748",
+      "ev-dfb3f667d16df3a2"
+    ],
+    "first_time": "2026-11-03T11:58:00.000Z",
+    "last_time": "2026-11-03T11:59:12.000Z",
+    "detected_at_watermark": "2026-11-03T11:58:56.000Z",
+    "attack": [
+      "T1110"
+    ],
+    "playbook": "IR-17",
+    "duplicate_count": 2,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 8
+    }
+  },
+  {
+    "alert_id": "alr-78e9b59e2b380141",
+    "rule_id": "NX-G-063",
+    "rule_name": "Repeated cross-tenant access-denial events",
+    "rule_version": 1,
+    "category": "G",
+    "severity": "high",
+    "confidence": 0.7,
+    "group_key": "dev.patel",
+    "entities": {
+      "user_id": [
+        "dev.patel"
+      ],
+      "hostname": [
+        "support-desk"
+      ],
+      "asset_id": [
+        "AST-868850"
+      ],
+      "source_ip": [
+        "10.60.0.31"
+      ],
+      "request_id": [
+        "req-1fc63",
+        "req-1fc64",
+        "req-1fc65"
+      ],
+      "application_id": [
+        "support-desk"
+      ]
+    },
+    "event_ids": [
+      "ev-aaa23af7d000a183",
+      "ev-90355cba7297fe65",
+      "ev-5bf63e076995c40d",
+      "ev-dbe247ea1ed53c5b"
+    ],
+    "source_event_ids": [
+      "ev-5bf63e076995c40d",
+      "ev-90355cba7297fe65",
+      "ev-aaa23af7d000a183",
+      "ev-dbe247ea1ed53c5b"
+    ],
+    "first_time": "2026-11-03T12:05:00.000Z",
+    "last_time": "2026-11-03T12:07:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:06:20.000Z",
+    "attack": [],
+    "playbook": "IR-17",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 3
+    }
+  },
+  {
+    "alert_id": "alr-fc4d64df131d9ba1",
+    "rule_id": "NX-H-072",
+    "rule_name": "Sensitive-data canary access",
+    "rule_version": 1,
+    "category": "H",
+    "severity": "critical",
+    "confidence": 0.95,
+    "group_key": "greta.holm",
+    "entities": {
+      "user_id": [
+        "greta.holm"
+      ]
+    },
+    "event_ids": [
+      "ev-b4e58744f601b1be"
+    ],
+    "source_event_ids": [
+      "ev-b4e58744f601b1be"
+    ],
+    "first_time": "2026-11-03T12:19:00.000Z",
+    "last_time": "2026-11-03T12:19:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:19:00.000Z",
+    "attack": [
+      "T1005"
+    ],
+    "playbook": "IR-18",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-9b78e89440a7be36",
+    "rule_id": "NX-H-074",
+    "rule_name": "Abnormal export request activity",
+    "rule_version": 1,
+    "category": "H",
+    "severity": "medium",
+    "confidence": 0.55,
+    "group_key": "farid.nasr",
+    "entities": {
+      "user_id": [
+        "farid.nasr"
+      ]
+    },
+    "event_ids": [
+      "ev-d2c4a1980701c154",
+      "ev-07e6725476b1f045",
+      "ev-3856b963d0fbae05",
+      "ev-4a8cd7298bb4b5f1",
+      "ev-9b1349b293ca7ed1",
+      "ev-075332b47f0c4660",
+      "ev-4137dc9056e84999",
+      "ev-be60ed6e6787c67d",
+      "ev-8a1fef93d5a3618f",
+      "ev-aa5b3d6dc84b708e",
+      "ev-9c8768fad25a7574",
+      "ev-c8a012bcfcbd9d62"
+    ],
+    "source_event_ids": [
+      "ev-075332b47f0c4660",
+      "ev-07e6725476b1f045",
+      "ev-3856b963d0fbae05",
+      "ev-4137dc9056e84999",
+      "ev-4a8cd7298bb4b5f1",
+      "ev-8a1fef93d5a3618f",
+      "ev-9b1349b293ca7ed1",
+      "ev-9c8768fad25a7574",
+      "ev-aa5b3d6dc84b708e",
+      "ev-be60ed6e6787c67d",
+      "ev-c8a012bcfcbd9d62",
+      "ev-d2c4a1980701c154"
+    ],
+    "first_time": "2026-11-03T12:12:00.000Z",
+    "last_time": "2026-11-03T12:28:30.000Z",
+    "detected_at_watermark": "2026-11-03T12:25:30.000Z",
+    "attack": [],
+    "playbook": "IR-18",
+    "duplicate_count": 2,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 10
+    }
+  },
+  {
+    "alert_id": "alr-c8026611eee5c0b5",
+    "rule_id": "NX-A-001",
+    "rule_name": "Repeated failed authentication for a single account",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "jamal.reed",
+    "entities": {
+      "user_id": [
+        "jamal.reed"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "203.0.113.130"
+      ],
+      "session_id": [
+        "0x1fc74",
+        "0x1fc76",
+        "0x1fc78",
+        "0x1fc7a",
+        "0x1fc7c"
+      ]
+    },
+    "event_ids": [
+      "ev-ef4c72d426e3d19a",
+      "ev-f411d7894620e9d5",
+      "ev-35986f8af407fca9",
+      "ev-c90c52c9c5d9eab5",
+      "ev-c136ab249431292f",
+      "ev-975449d1c77bacd1"
+    ],
+    "source_event_ids": [
+      "ev-35986f8af407fca9",
+      "ev-975449d1c77bacd1",
+      "ev-c136ab249431292f",
+      "ev-c90c52c9c5d9eab5",
+      "ev-ef4c72d426e3d19a",
+      "ev-f411d7894620e9d5"
+    ],
+    "first_time": "2026-11-03T12:26:00.000Z",
+    "last_time": "2026-11-03T12:26:50.000Z",
+    "detected_at_watermark": "2026-11-03T12:26:40.000Z",
+    "attack": [
+      "T1110.001"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 5
+    }
+  },
+  {
+    "alert_id": "alr-9be004d33a364517",
+    "rule_id": "NX-A-003",
+    "rule_name": "Successful authentication following a failure burst",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "high",
+    "confidence": 0.75,
+    "group_key": "jamal.reed",
+    "entities": {
+      "user_id": [
+        "jamal.reed"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "203.0.113.130"
+      ],
+      "session_id": [
+        "0x1fc76",
+        "0x1fc78",
+        "0x1fc7a",
+        "0x1fc7c",
+        "0x1fc7e",
+        "0x1fc80"
+      ]
+    },
+    "event_ids": [
+      "ev-f411d7894620e9d5",
+      "ev-35986f8af407fca9",
+      "ev-c90c52c9c5d9eab5",
+      "ev-c136ab249431292f",
+      "ev-975449d1c77bacd1",
+      "ev-46c85dcee0711723"
+    ],
+    "source_event_ids": [
+      "ev-35986f8af407fca9",
+      "ev-46c85dcee0711723",
+      "ev-975449d1c77bacd1",
+      "ev-c136ab249431292f",
+      "ev-c90c52c9c5d9eab5",
+      "ev-f411d7894620e9d5"
+    ],
+    "first_time": "2026-11-03T12:26:10.000Z",
+    "last_time": "2026-11-03T12:27:30.000Z",
+    "detected_at_watermark": "2026-11-03T12:27:30.000Z",
+    "attack": [
+      "T1110"
+    ],
+    "playbook": "IR-02",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-fb748ec3b829ed4f",
+    "rule_id": "NX-A-008",
+    "rule_name": "Authentication from an unfamiliar source",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "jamal.reed",
+    "entities": {
+      "user_id": [
+        "jamal.reed"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "203.0.113.130"
+      ],
+      "session_id": [
+        "0x1fc80"
+      ]
+    },
+    "event_ids": [
+      "ev-46c85dcee0711723"
+    ],
+    "source_event_ids": [
+      "ev-46c85dcee0711723"
+    ],
+    "first_time": "2026-11-03T12:27:30.000Z",
+    "last_time": "2026-11-03T12:27:30.000Z",
+    "detected_at_watermark": "2026-11-03T12:27:30.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-69079b655bf66777",
+    "rule_id": "NX-C-025",
+    "rule_name": "Connections to unapproved network destinations",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "low",
+    "confidence": 0.35,
+    "group_key": "10.10.0.14",
+    "entities": {
+      "hostname": [
+        "WS-OPE-04"
+      ],
+      "asset_id": [
+        "AST-567143"
+      ],
+      "source_ip": [
+        "10.10.0.14"
+      ],
+      "destination_ip": [
+        "10.20.0.101"
+      ],
+      "session_id": [
+        "D1fc85"
+      ]
+    },
+    "event_ids": [
+      "ev-4c072ec170ad76ed"
+    ],
+    "source_event_ids": [
+      "ev-4c072ec170ad76ed"
+    ],
+    "first_time": "2026-11-03T12:33:00.000Z",
+    "last_time": "2026-11-03T12:33:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:33:00.000Z",
+    "attack": [
+      "T1071.004"
+    ],
+    "playbook": "IR-10",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-3131d2bf23649d9e",
+    "rule_id": "NX-C-028",
+    "rule_name": "Connection to a threat-intelligence indicator",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "high",
+    "confidence": 0.7,
+    "group_key": "10.10.0.14",
+    "entities": {
+      "hostname": [
+        "WS-OPE-04"
+      ],
+      "asset_id": [
+        "AST-567143"
+      ],
+      "source_ip": [
+        "10.10.0.14"
+      ],
+      "destination_ip": [
+        "10.20.0.101"
+      ],
+      "session_id": [
+        "D1fc85"
+      ]
+    },
+    "event_ids": [
+      "ev-4c072ec170ad76ed"
+    ],
+    "source_event_ids": [
+      "ev-4c072ec170ad76ed"
+    ],
+    "first_time": "2026-11-03T12:33:00.000Z",
+    "last_time": "2026-11-03T12:33:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:33:00.000Z",
+    "attack": [
+      "T1071"
+    ],
+    "playbook": "IR-09",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-0b7ee490c5a5811a",
+    "rule_id": "NX-B-011",
+    "rule_name": "Unapproved process execution",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "WS-OPE-04|beacon-sim.exe",
+    "entities": {
+      "user_id": [
+        "gita.rao"
+      ],
+      "hostname": [
+        "WS-OPE-04"
+      ],
+      "asset_id": [
+        "AST-567143"
+      ],
+      "process_id": [
+        11182
+      ]
+    },
+    "event_ids": [
+      "ev-3db9f55e4a049d7b"
+    ],
+    "source_event_ids": [
+      "ev-3db9f55e4a049d7b"
+    ],
+    "first_time": "2026-11-03T12:34:00.000Z",
+    "last_time": "2026-11-03T12:34:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:34:00.000Z",
+    "attack": [],
+    "playbook": "IR-04",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-41cbd27015d05b45",
+    "rule_id": "NX-J-094",
+    "rule_name": "Network anomaly combined with suspicious endpoint events",
+    "rule_version": 1,
+    "category": "J",
+    "severity": "high",
+    "confidence": 0.75,
+    "group_key": "WS-OPE-04",
+    "entities": {
+      "hostname": [
+        "WS-OPE-04"
+      ],
+      "asset_id": [
+        "AST-567143"
+      ],
+      "source_ip": [
+        "10.10.0.14"
+      ],
+      "user_id": [
+        "gita.rao"
+      ]
+    },
+    "event_ids": [
+      "det-b7b3f79fd6b08f48",
+      "det-d1c2f3ced7f1d77a",
+      "det-9de7b8d93b5e5599"
+    ],
+    "source_event_ids": [
+      "ev-3db9f55e4a049d7b",
+      "ev-4c072ec170ad76ed"
+    ],
+    "first_time": "2026-11-03T12:33:00.000Z",
+    "last_time": "2026-11-03T12:34:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:34:00.000Z",
+    "attack": [
+      "T1021",
+      "T1059"
+    ],
+    "playbook": "IR-08",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 2
+    }
+  },
+  {
+    "alert_id": "alr-f78372dcd411482b",
+    "rule_id": "NX-J-096",
+    "rule_name": "Threat-intelligence match combined with endpoint evidence",
+    "rule_version": 1,
+    "category": "J",
+    "severity": "critical",
+    "confidence": 0.85,
+    "group_key": "WS-OPE-04",
+    "entities": {
+      "hostname": [
+        "WS-OPE-04"
+      ],
+      "asset_id": [
+        "AST-567143"
+      ],
+      "source_ip": [
+        "10.10.0.14"
+      ],
+      "user_id": [
+        "gita.rao"
+      ]
+    },
+    "event_ids": [
+      "det-d1c2f3ced7f1d77a",
+      "det-9de7b8d93b5e5599"
+    ],
+    "source_event_ids": [
+      "ev-3db9f55e4a049d7b",
+      "ev-4c072ec170ad76ed"
+    ],
+    "first_time": "2026-11-03T12:33:00.000Z",
+    "last_time": "2026-11-03T12:34:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:34:00.000Z",
+    "attack": [
+      "T1071"
+    ],
+    "playbook": "IR-09",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 2
+    }
+  },
+  {
+    "alert_id": "alr-3ba4fa771cf23ae7",
+    "rule_id": "NX-A-005",
+    "rule_name": "Unexpected privileged group membership",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "critical",
+    "confidence": 0.8,
+    "group_key": "jamal.reed",
+    "entities": {
+      "user_id": [
+        "jamal.reed"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ]
+    },
+    "event_ids": [
+      "ev-f670463551f500ef"
+    ],
+    "source_event_ids": [
+      "ev-f670463551f500ef"
+    ],
+    "first_time": "2026-11-03T12:36:00.000Z",
+    "last_time": "2026-11-03T12:36:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:36:00.000Z",
+    "attack": [
+      "T1098"
+    ],
+    "playbook": "IR-03",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-731e1c88473f6630",
+    "rule_id": "NX-J-091",
+    "rule_name": "Authentication anomaly followed by privilege modification",
+    "rule_version": 1,
+    "category": "J",
+    "severity": "critical",
+    "confidence": 0.85,
+    "group_key": "jamal.reed",
+    "entities": {
+      "user_id": [
+        "jamal.reed"
+      ],
+      "source_ip": [
+        "203.0.113.130"
+      ]
+    },
+    "event_ids": [
+      "det-4bac9ac3d18feb6e",
+      "det-f524da44dac08c2f"
+    ],
+    "source_event_ids": [
+      "ev-35986f8af407fca9",
+      "ev-46c85dcee0711723",
+      "ev-975449d1c77bacd1",
+      "ev-c136ab249431292f",
+      "ev-c90c52c9c5d9eab5",
+      "ev-f411d7894620e9d5",
+      "ev-f670463551f500ef"
+    ],
+    "first_time": "2026-11-03T12:27:30.000Z",
+    "last_time": "2026-11-03T12:36:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:36:00.000Z",
+    "attack": [
+      "T1078",
+      "T1098"
+    ],
+    "playbook": "IR-02",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-61c72c5774428b30",
+    "rule_id": "NX-B-020",
+    "rule_name": "Endpoint file-integrity deviation",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "srv-web-01|/var/www/html/index.php",
+    "entities": {
+      "hostname": [
+        "srv-web-01"
+      ],
+      "asset_id": [
+        "AST-817279"
+      ]
+    },
+    "event_ids": [
+      "ev-56433ee422594bae"
+    ],
+    "source_event_ids": [
+      "ev-56433ee422594bae"
+    ],
+    "first_time": "2026-11-03T12:40:00.000Z",
+    "last_time": "2026-11-03T12:40:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:40:00.000Z",
+    "attack": [
+      "T1565.001"
+    ],
+    "playbook": "IR-07",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-2630909299e4de37",
+    "rule_id": "NX-J-095",
+    "rule_name": "Known vulnerability combined with related suspicious observations",
+    "rule_version": 1,
+    "category": "J",
+    "severity": "high",
+    "confidence": 0.7,
+    "group_key": "AST-817279",
+    "entities": {
+      "hostname": [
+        "srv-web-01"
+      ],
+      "asset_id": [
+        "AST-817279"
+      ]
+    },
+    "event_ids": [
+      "det-2f360eab3209c0f2",
+      "det-dd80a92b341b198d"
+    ],
+    "source_event_ids": [
+      "ev-56433ee422594bae",
+      "ev-f2f6c4085dd4fb75"
+    ],
+    "first_time": "2026-11-03T12:40:00.000Z",
+    "last_time": "2026-11-03T12:42:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:40:00.000Z",
+    "attack": [
+      "T1190"
+    ],
+    "playbook": "IR-19",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-39bb1656f701a269",
+    "rule_id": "NX-G-070",
+    "rule_name": "Sensitive resource access outside application baseline",
+    "rule_version": 1,
+    "category": "G",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "jamal.reed",
+    "entities": {
+      "user_id": [
+        "jamal.reed"
+      ],
+      "hostname": [
+        "hr-portal"
+      ],
+      "asset_id": [
+        "AST-822756"
+      ],
+      "source_ip": [
+        "203.0.113.130"
+      ],
+      "request_id": [
+        "req-1fc83"
+      ],
+      "application_id": [
+        "hr-portal"
+      ]
+    },
+    "event_ids": [
+      "ev-516748c635918c96"
+    ],
+    "source_event_ids": [
+      "ev-516748c635918c96"
+    ],
+    "first_time": "2026-11-03T12:41:00.000Z",
+    "last_time": "2026-11-03T12:41:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:41:00.000Z",
+    "attack": [
+      "T1213"
+    ],
+    "playbook": "IR-18",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-d6b195b5bc6dfa80",
+    "rule_id": "NX-J-098",
+    "rule_name": "Suspicious application activity combined with identity anomalies",
+    "rule_version": 1,
+    "category": "J",
+    "severity": "high",
+    "confidence": 0.75,
+    "group_key": "jamal.reed",
+    "entities": {
+      "user_id": [
+        "jamal.reed"
+      ],
+      "source_ip": [
+        "203.0.113.130"
+      ],
+      "hostname": [
+        "hr-portal"
+      ],
+      "asset_id": [
+        "AST-822756"
+      ]
+    },
+    "event_ids": [
+      "det-14c32839eb6db12d",
+      "det-2a9453f76e0d7bc7",
+      "det-4bac9ac3d18feb6e",
+      "det-f524da44dac08c2f",
+      "det-b6e16e8e0d46e783"
+    ],
+    "source_event_ids": [
+      "ev-35986f8af407fca9",
+      "ev-46c85dcee0711723",
+      "ev-516748c635918c96",
+      "ev-975449d1c77bacd1",
+      "ev-c136ab249431292f",
+      "ev-c90c52c9c5d9eab5",
+      "ev-ef4c72d426e3d19a",
+      "ev-f411d7894620e9d5",
+      "ev-f670463551f500ef"
+    ],
+    "first_time": "2026-11-03T12:26:40.000Z",
+    "last_time": "2026-11-03T12:41:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:41:00.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-17",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 2
+    }
+  },
+  {
+    "alert_id": "alr-ee9407a73b058dba",
+    "rule_id": "NX-H-073",
+    "rule_name": "Unauthorized protected document access",
+    "rule_version": 1,
+    "category": "H",
+    "severity": "high",
+    "confidence": 0.65,
+    "group_key": "jamal.reed",
+    "entities": {
+      "user_id": [
+        "jamal.reed"
+      ]
+    },
+    "event_ids": [
+      "ev-c4acb5562515335b"
+    ],
+    "source_event_ids": [
+      "ev-c4acb5562515335b"
+    ],
+    "first_time": "2026-11-03T12:42:00.000Z",
+    "last_time": "2026-11-03T12:42:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:42:00.000Z",
+    "attack": [
+      "T1213"
+    ],
+    "playbook": "IR-18",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-e8d3c73ea1d88bfb",
+    "rule_id": "NX-B-011",
+    "rule_name": "Unapproved process execution",
+    "rule_version": 1,
+    "category": "B",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "srv-web-01|id",
+    "entities": {
+      "user_id": [
+        "www-data"
+      ],
+      "hostname": [
+        "srv-web-01"
+      ],
+      "asset_id": [
+        "AST-817279"
+      ]
+    },
+    "event_ids": [
+      "ev-f2f6c4085dd4fb75"
+    ],
+    "source_event_ids": [
+      "ev-f2f6c4085dd4fb75"
+    ],
+    "first_time": "2026-11-03T12:42:00.000Z",
+    "last_time": "2026-11-03T12:42:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:42:00.000Z",
+    "attack": [],
+    "playbook": "IR-04",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-4b78d98a6d74deb7",
+    "rule_id": "NX-C-028",
+    "rule_name": "Connection to a threat-intelligence indicator",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "high",
+    "confidence": 0.7,
+    "group_key": "10.10.0.13",
+    "entities": {
+      "hostname": [
+        "WS-FIN-03"
+      ],
+      "asset_id": [
+        "AST-787875"
+      ],
+      "source_ip": [
+        "10.10.0.13"
+      ],
+      "destination_ip": [
+        "198.51.100.66"
+      ],
+      "session_id": [
+        "C1fc8b"
+      ]
+    },
+    "event_ids": [
+      "ev-a6d8e2c4ec05511f"
+    ],
+    "source_event_ids": [
+      "ev-a6d8e2c4ec05511f"
+    ],
+    "first_time": "2026-11-03T12:47:00.000Z",
+    "last_time": "2026-11-03T12:47:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:47:00.000Z",
+    "attack": [
+      "T1071"
+    ],
+    "playbook": "IR-09",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-003e23ca5fe2e986",
+    "rule_id": "NX-D-035",
+    "rule_name": "Unexpected use of a dormant access key",
+    "rule_version": 1,
+    "category": "D",
+    "severity": "high",
+    "confidence": 0.8,
+    "group_key": "billing-bot",
+    "entities": {
+      "user_id": [
+        "billing-bot"
+      ],
+      "source_ip": [
+        "203.0.113.78"
+      ],
+      "cloud_account": [
+        "111122223333"
+      ]
+    },
+    "event_ids": [
+      "ev-6657a8329b6c9f23"
+    ],
+    "source_event_ids": [
+      "ev-6657a8329b6c9f23"
+    ],
+    "first_time": "2026-11-03T12:54:00.000Z",
+    "last_time": "2026-11-03T12:54:00.000Z",
+    "detected_at_watermark": "2026-11-03T12:54:00.000Z",
+    "attack": [
+      "T1078.004"
+    ],
+    "playbook": "IR-12",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-e7e9aa821e417db1",
+    "rule_id": "NX-A-008",
+    "rule_name": "Authentication from an unfamiliar source",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "hiro.sato",
+    "entities": {
+      "user_id": [
+        "hiro.sato"
+      ],
+      "source_ip": [
+        "192.0.2.100"
+      ]
+    },
+    "event_ids": [
+      "ev-7b5a8d8f2b7a9759",
+      "ev-d1564d4358b990b9"
+    ],
+    "source_event_ids": [
+      "ev-7b5a8d8f2b7a9759",
+      "ev-d1564d4358b990b9"
+    ],
+    "first_time": "2026-11-03T13:30:00.000Z",
+    "last_time": "2026-11-03T13:30:30.000Z",
+    "detected_at_watermark": "2026-11-03T13:30:00.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-8803edca6c1bd715",
+    "rule_id": "NX-A-008",
+    "rule_name": "Authentication from an unfamiliar source",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "chen.wei",
+    "entities": {
+      "user_id": [
+        "chen.wei"
+      ],
+      "source_ip": [
+        "192.0.2.101"
+      ]
+    },
+    "event_ids": [
+      "ev-158681af67022f12",
+      "ev-68afdb07eb3ea513"
+    ],
+    "source_event_ids": [
+      "ev-158681af67022f12",
+      "ev-68afdb07eb3ea513"
+    ],
+    "first_time": "2026-11-03T13:32:17.000Z",
+    "last_time": "2026-11-03T13:32:47.000Z",
+    "detected_at_watermark": "2026-11-03T13:32:17.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-6420f71b61b830e9",
+    "rule_id": "NX-A-008",
+    "rule_name": "Authentication from an unfamiliar source",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "bruno.silva",
+    "entities": {
+      "user_id": [
+        "bruno.silva"
+      ],
+      "source_ip": [
+        "192.0.2.102"
+      ]
+    },
+    "event_ids": [
+      "ev-4519e84e4c4a5fed",
+      "ev-b752433058b79864"
+    ],
+    "source_event_ids": [
+      "ev-4519e84e4c4a5fed",
+      "ev-b752433058b79864"
+    ],
+    "first_time": "2026-11-03T13:34:34.000Z",
+    "last_time": "2026-11-03T13:35:04.000Z",
+    "detected_at_watermark": "2026-11-03T13:34:34.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-14a1818853dc57f1",
+    "rule_id": "NX-A-008",
+    "rule_name": "Authentication from an unfamiliar source",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.5,
+    "group_key": "ximena.vega",
+    "entities": {
+      "user_id": [
+        "ximena.vega"
+      ],
+      "source_ip": [
+        "192.0.2.103"
+      ]
+    },
+    "event_ids": [
+      "ev-de51485e99fea20d",
+      "ev-2590c82d27ec5008",
+      "ev-a9820a56d55655b1",
+      "ev-c316701e67a10566"
+    ],
+    "source_event_ids": [
+      "ev-2590c82d27ec5008",
+      "ev-a9820a56d55655b1",
+      "ev-c316701e67a10566",
+      "ev-de51485e99fea20d"
+    ],
+    "first_time": "2026-11-03T13:36:51.000Z",
+    "last_time": "2026-11-03T13:39:38.000Z",
+    "detected_at_watermark": "2026-11-03T13:36:51.000Z",
+    "attack": [
+      "T1078"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 3,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-367e36aa9f2b483a",
+    "rule_id": "NX-A-001",
+    "rule_name": "Repeated failed authentication for a single account",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "medium",
+    "confidence": 0.6,
+    "group_key": "lena.berg",
+    "entities": {
+      "user_id": [
+        "lena.berg"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "10.60.0.13"
+      ],
+      "session_id": [
+        "0x1fcb0",
+        "0x1fcb2",
+        "0x1fcb4",
+        "0x1fcc0",
+        "0x1fcc2"
+      ]
+    },
+    "event_ids": [
+      "ev-6995fc01aed0eec6",
+      "ev-9e5ee45e149c07c9",
+      "ev-a04c9ef35ab7edca",
+      "ev-e32ef3935a99378c",
+      "ev-c3cd246dc4c5c628",
+      "ev-21a89c7d57f352de"
+    ],
+    "source_event_ids": [
+      "ev-21a89c7d57f352de",
+      "ev-6995fc01aed0eec6",
+      "ev-9e5ee45e149c07c9",
+      "ev-a04c9ef35ab7edca",
+      "ev-c3cd246dc4c5c628",
+      "ev-e32ef3935a99378c"
+    ],
+    "first_time": "2026-11-03T14:15:40.000Z",
+    "last_time": "2026-11-03T14:20:54.000Z",
+    "detected_at_watermark": "2026-11-03T14:20:34.000Z",
+    "attack": [
+      "T1110.001"
+    ],
+    "playbook": "IR-01",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 5
+    }
+  },
+  {
+    "alert_id": "alr-6d5f0b488fd8c6a6",
+    "rule_id": "NX-A-003",
+    "rule_name": "Successful authentication following a failure burst",
+    "rule_version": 1,
+    "category": "A",
+    "severity": "high",
+    "confidence": 0.75,
+    "group_key": "lena.berg",
+    "entities": {
+      "user_id": [
+        "lena.berg"
+      ],
+      "hostname": [
+        "DC-01"
+      ],
+      "asset_id": [
+        "AST-462092"
+      ],
+      "source_ip": [
+        "10.60.0.13"
+      ],
+      "session_id": [
+        "0x1fcb2",
+        "0x1fcb4",
+        "0x1fcc0",
+        "0x1fcc2",
+        "0x1fcc4",
+        "0x1fcc6"
+      ]
+    },
+    "event_ids": [
+      "ev-9e5ee45e149c07c9",
+      "ev-a04c9ef35ab7edca",
+      "ev-e32ef3935a99378c",
+      "ev-c3cd246dc4c5c628",
+      "ev-21a89c7d57f352de",
+      "ev-ffa58e33ba3d8a97"
+    ],
+    "source_event_ids": [
+      "ev-21a89c7d57f352de",
+      "ev-9e5ee45e149c07c9",
+      "ev-a04c9ef35ab7edca",
+      "ev-c3cd246dc4c5c628",
+      "ev-e32ef3935a99378c",
+      "ev-ffa58e33ba3d8a97"
+    ],
+    "first_time": "2026-11-03T14:16:00.000Z",
+    "last_time": "2026-11-03T14:21:34.000Z",
+    "detected_at_watermark": "2026-11-03T14:21:34.000Z",
+    "attack": [
+      "T1110"
+    ],
+    "playbook": "IR-02",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-f682bd88859f05f5",
+    "rule_id": "NX-C-025",
+    "rule_name": "Connections to unapproved network destinations",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "low",
+    "confidence": 0.35,
+    "group_key": "10.10.0.17",
+    "entities": {
+      "hostname": [
+        "WS-CUS-07"
+      ],
+      "asset_id": [
+        "AST-251079"
+      ],
+      "source_ip": [
+        "10.10.0.17"
+      ],
+      "destination_ip": [
+        "10.20.0.101"
+      ],
+      "session_id": [
+        "D1fcd8"
+      ]
+    },
+    "event_ids": [
+      "ev-0db017a529e6d788"
+    ],
+    "source_event_ids": [
+      "ev-0db017a529e6d788"
+    ],
+    "first_time": "2026-11-03T14:27:05.000Z",
+    "last_time": "2026-11-03T14:27:05.000Z",
+    "detected_at_watermark": "2026-11-03T14:27:05.000Z",
+    "attack": [
+      "T1071.004"
+    ],
+    "playbook": "IR-10",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-a27e2ee74ad32410",
+    "rule_id": "NX-C-025",
+    "rule_name": "Connections to unapproved network destinations",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "low",
+    "confidence": 0.35,
+    "group_key": "10.10.0.16",
+    "entities": {
+      "hostname": [
+        "WS-HUM-06"
+      ],
+      "asset_id": [
+        "AST-530681"
+      ],
+      "source_ip": [
+        "10.10.0.16"
+      ],
+      "destination_ip": [
+        "10.20.0.101"
+      ],
+      "session_id": [
+        "D1fcd9"
+      ]
+    },
+    "event_ids": [
+      "ev-e7eb727e8b195863"
+    ],
+    "source_event_ids": [
+      "ev-e7eb727e8b195863"
+    ],
+    "first_time": "2026-11-03T14:29:22.000Z",
+    "last_time": "2026-11-03T14:29:22.000Z",
+    "detected_at_watermark": "2026-11-03T14:29:22.000Z",
+    "attack": [
+      "T1071.004"
+    ],
+    "playbook": "IR-10",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-66f07937987eb9c9",
+    "rule_id": "NX-C-025",
+    "rule_name": "Connections to unapproved network destinations",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "low",
+    "confidence": 0.35,
+    "group_key": "10.10.0.11",
+    "entities": {
+      "hostname": [
+        "WS-ENG-01"
+      ],
+      "asset_id": [
+        "AST-630566"
+      ],
+      "source_ip": [
+        "10.10.0.11"
+      ],
+      "destination_ip": [
+        "10.20.0.101"
+      ],
+      "session_id": [
+        "D1fcda"
+      ]
+    },
+    "event_ids": [
+      "ev-cd4192e04331d6d5",
+      "ev-6d35eec85fd3c2e3"
+    ],
+    "source_event_ids": [
+      "ev-6d35eec85fd3c2e3",
+      "ev-cd4192e04331d6d5"
+    ],
+    "first_time": "2026-11-03T14:31:39.000Z",
+    "last_time": "2026-11-03T14:36:13.000Z",
+    "detected_at_watermark": "2026-11-03T14:31:39.000Z",
+    "attack": [
+      "T1071.004"
+    ],
+    "playbook": "IR-10",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-2ac056d4eab5d4c4",
+    "rule_id": "NX-C-025",
+    "rule_name": "Connections to unapproved network destinations",
+    "rule_version": 1,
+    "category": "C",
+    "severity": "low",
+    "confidence": 0.35,
+    "group_key": "10.10.0.13",
+    "entities": {
+      "hostname": [
+        "WS-FIN-03"
+      ],
+      "asset_id": [
+        "AST-787875"
+      ],
+      "source_ip": [
+        "10.10.0.13"
+      ],
+      "destination_ip": [
+        "10.20.0.101"
+      ],
+      "session_id": [
+        "D1fcdb"
+      ]
+    },
+    "event_ids": [
+      "ev-1f948383230d2eef"
+    ],
+    "source_event_ids": [
+      "ev-1f948383230d2eef"
+    ],
+    "first_time": "2026-11-03T14:33:56.000Z",
+    "last_time": "2026-11-03T14:33:56.000Z",
+    "detected_at_watermark": "2026-11-03T14:33:56.000Z",
+    "attack": [
+      "T1071.004"
+    ],
+    "playbook": "IR-10",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-314d8492b345d31b",
+    "rule_id": "NX-H-074",
+    "rule_name": "Abnormal export request activity",
+    "rule_version": 1,
+    "category": "H",
+    "severity": "medium",
+    "confidence": 0.55,
+    "group_key": "sven.lund",
+    "entities": {
+      "user_id": [
+        "sven.lund"
+      ]
+    },
+    "event_ids": [
+      "ev-9820eebfe1d2ba5e",
+      "ev-510c3bcc777c8c64",
+      "ev-ccc253b704e8a602",
+      "ev-116e687b0b455ec1",
+      "ev-aa7005feea18c843",
+      "ev-0168fdcade646ada",
+      "ev-e8c08d1ff72231a2",
+      "ev-0ed7cc9e517d41da",
+      "ev-601cf3c8bc2b6148",
+      "ev-91d13954282b2a46",
+      "ev-b092d7e03dbf0b49",
+      "ev-772f83ec83544c8e",
+      "ev-cdce937f336d9646",
+      "ev-ccff0dcc4429981b",
+      "ev-963787f1cefb1240",
+      "ev-76bd1548827ee463",
+      "ev-6483061ff36fa9b1",
+      "ev-9f707f2e8e958cdc",
+      "ev-6e0c9ba4a906e27a",
+      "ev-6a715aaee9ff6c6d",
+      "ev-512037b572a8b5fa",
+      "ev-c205300db140d278",
+      "ev-a276b5ef6f0d90ee",
+      "ev-ac31cf1b54fa5dcd"
+    ],
+    "source_event_ids": [
+      "ev-0168fdcade646ada",
+      "ev-0ed7cc9e517d41da",
+      "ev-116e687b0b455ec1",
+      "ev-510c3bcc777c8c64",
+      "ev-512037b572a8b5fa",
+      "ev-601cf3c8bc2b6148",
+      "ev-6483061ff36fa9b1",
+      "ev-6a715aaee9ff6c6d",
+      "ev-6e0c9ba4a906e27a",
+      "ev-76bd1548827ee463",
+      "ev-772f83ec83544c8e",
+      "ev-91d13954282b2a46",
+      "ev-963787f1cefb1240",
+      "ev-9820eebfe1d2ba5e",
+      "ev-9f707f2e8e958cdc",
+      "ev-a276b5ef6f0d90ee",
+      "ev-aa7005feea18c843",
+      "ev-ac31cf1b54fa5dcd",
+      "ev-b092d7e03dbf0b49",
+      "ev-c205300db140d278",
+      "ev-ccc253b704e8a602",
+      "ev-ccff0dcc4429981b",
+      "ev-cdce937f336d9646",
+      "ev-e8c08d1ff72231a2"
+    ],
+    "first_time": "2026-11-03T14:49:55.000Z",
+    "last_time": "2026-11-03T15:17:49.000Z",
+    "detected_at_watermark": "2026-11-03T15:01:09.000Z",
+    "attack": [],
+    "playbook": "IR-18",
+    "duplicate_count": 14,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {
+      "count": 10
+    }
+  },
+  {
+    "alert_id": "alr-a418837d4538ef30",
+    "rule_id": "NX-I-088",
+    "rule_name": "Response execution without valid approval",
+    "rule_version": 1,
+    "category": "I",
+    "severity": "high",
+    "confidence": 0.9,
+    "group_key": "op.jordan",
+    "entities": {
+      "user_id": [
+        "op.jordan"
+      ]
+    },
+    "event_ids": [
+      "ev-unappr-JOB-43822914c9684e7d-1793727373491",
+      "ev-unappr-JOB-43822914c9684e7d-1793729233491"
+    ],
+    "source_event_ids": [
+      "ev-unappr-JOB-43822914c9684e7d-1793727373491",
+      "ev-unappr-JOB-43822914c9684e7d-1793729233491"
+    ],
+    "first_time": "2026-11-03T17:36:13.491Z",
+    "last_time": "2026-11-03T18:07:13.491Z",
+    "detected_at_watermark": "2026-11-03T17:36:13.491Z",
+    "attack": [],
+    "playbook": "IR-20",
+    "duplicate_count": 1,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-e66603a963e2a9c7",
+    "rule_id": "NX-I-087",
+    "rule_name": "Unapproved incident closure attempt",
+    "rule_version": 1,
+    "category": "I",
+    "severity": "medium",
+    "confidence": 0.9,
+    "group_key": "inv.alex",
+    "entities": {
+      "user_id": [
+        "inv.alex"
+      ]
+    },
+    "event_ids": [
+      "ev-f04a9bc51849af30"
+    ],
+    "source_event_ids": [
+      "ev-f04a9bc51849af30"
+    ],
+    "first_time": "2026-11-03T18:07:13.491Z",
+    "last_time": "2026-11-03T18:07:13.491Z",
+    "detected_at_watermark": "2026-11-03T18:07:13.491Z",
+    "attack": [],
+    "playbook": "IR-20",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  },
+  {
+    "alert_id": "alr-73d61ca732bb416f",
+    "rule_id": "NX-I-085",
+    "rule_name": "Security evidence integrity mismatch",
+    "rule_version": 1,
+    "category": "I",
+    "severity": "critical",
+    "confidence": 0.95,
+    "group_key": "EVD-05a11ef372554ebb",
+    "entities": {},
+    "event_ids": [
+      "ev-evdfail-EVD-05a11ef372554ebb-1793729233"
+    ],
+    "source_event_ids": [
+      "ev-evdfail-EVD-05a11ef372554ebb-1793729233"
+    ],
+    "first_time": "2026-11-03T18:07:13.491Z",
+    "last_time": "2026-11-03T18:07:13.491Z",
+    "detected_at_watermark": "2026-11-03T18:07:13.491Z",
+    "attack": [],
+    "playbook": "IR-20",
+    "duplicate_count": 0,
+    "status": "new",
+    "verification_class": "SIMULATED",
+    "details": {}
+  }
+]

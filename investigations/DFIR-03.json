@@ -1,0 +1,65 @@
+{
+  "investigation_id": "DFIR-03",
+  "title": "Unexpected endpoint process activity",
+  "scenario": "SCN-10",
+  "incident_id": "INC-897F245991",
+  "verification_class": "SIMULATED",
+  "events": 1,
+  "alerts": [
+    "alr-3e51c8dab6de6255",
+    "alr-6053bd2e5cb79616"
+  ],
+  "rules_fired": [
+    "NX-B-011",
+    "NX-B-012"
+  ],
+  "evidence": [
+    {
+      "evidence_id": "EVD-b0cb6b5a37074fe4",
+      "sha256": "68042654f302d2317a66a74766337b212ef863947bcff2c16d04957a82992a4d",
+      "type": "alert_bundle"
+    }
+  ],
+  "integrity_verified": true,
+  "timeline_entries": 4,
+  "response_jobs": [],
+  "incident_state": "new_alert",
+  "recovery_verification": null,
+  "timeline": [
+    {
+      "time": "2026-11-03T09:10:00.000Z",
+      "kind": "event",
+      "source": "sysmon",
+      "summary": "process process_start user_id=kofi.mensah hostname=WS-HUM-06 process_name=powershell.exe file_path=C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe outcome=success",
+      "ingestion_time": "2026-11-03T09:09:54.699Z",
+      "ref": "ev-0f99597b066c2251",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T09:10:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-B-011 Unapproved process execution (medium)",
+      "detected_at": "2026-11-03T09:10:00.000Z",
+      "ref": "alr-3e51c8dab6de6255",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T09:10:00.000Z",
+      "kind": "detection",
+      "source": "nexus_detection",
+      "summary": "NX-B-012 Unexpected parent-child process relationship (high)",
+      "detected_at": "2026-11-03T09:10:00.000Z",
+      "ref": "alr-6053bd2e5cb79616",
+      "verification_class": "SIMULATED"
+    },
+    {
+      "time": "2026-11-03T18:07:13.491Z",
+      "kind": "evidence",
+      "source": "nexus_evidence",
+      "summary": "alert_bundle sha256=68042654f302d231...",
+      "ref": "EVD-b0cb6b5a37074fe4",
+      "verification_class": "SIMULATED"
+    }
+  ]
+}

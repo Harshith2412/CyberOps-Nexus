@@ -1,0 +1,7 @@
+# NOT_RUN. Intended topic layout for the Local SOC profile.
+topics:
+  - {name: nexus.raw.v1, partitions: 6, retention_ms: 604800000, key: "source|host"}
+  - {name: nexus.normalized.v1, partitions: 6, retention_ms: 604800000, key: "asset_id"}
+  - {name: nexus.dlq.v1, partitions: 1, retention_ms: 2592000000}
+  - {name: nexus.alerts.v1, partitions: 3, retention_ms: 2592000000, key: "rule_id|group_key"}
+consumer: {group: nexus-detection, enable_auto_commit: false, max_retries: 3, on_poison: dlq}

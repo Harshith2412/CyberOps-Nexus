@@ -1,0 +1,64 @@
+{
+  "index": "nexus-events-*",
+  "body": {
+    "query": {
+      "bool": {
+        "filter": [
+          {
+            "term": {
+              "event_category": "configuration"
+            }
+          },
+          {
+            "terms": {
+              "event_type": [
+                "service_created",
+                "scheduled_task_created",
+                "scheduled_task_modified",
+                "startup_modified"
+              ]
+            }
+          }
+        ],
+        "must_not": [
+          {
+            "terms": {
+              "change_id": [
+                "CHG-1001",
+                "CHG-1002",
+                "CHG-1003",
+                "CHG-1004",
+                "CHG-1005",
+                "CHG-1006",
+                "CHG-1007",
+                "CHG-1008",
+                "CHG-1009",
+                "CHG-1010"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "size": 0,
+    "aggs": {
+      "by_key": {
+        "multi_terms": {
+          "terms": [
+            {
+              "field": "hostname"
+            },
+            {
+              "field": "event_type"
+            }
+          ],
+          "min_doc_count": 1,
+          "size": 100
+        }
+      }
+    }
+  },
+  "post_filter_in_nexus": [],
+  "fully_translatable": true,
+  "verification_class": "NOT_RUN"
+}

@@ -1,0 +1,63 @@
+id: IR-01
+title: Suspicious employee authentication
+version: 1
+domain: identity
+1_trigger_criteria:
+  rules:
+  - NX-A-001
+  - NX-A-002
+  - NX-A-004
+  - NX-A-007
+  - NX-A-008
+  - NX-C-030
+  also: Analyst escalation or hunt finding in the same domain.
+2_initial_triage:
+- Confirm alert is not a known false positive or suppressed change
+- Check asset criticality and identity privilege (SOAR-01/03)
+- Review risk score explanation
+- Assign owner (SOAR-07)
+3_required_evidence:
+- authentication events for the identity (24h)
+- source IP ownership/geo
+- MFA prompt history
+- device inventory
+- alert bundle hashed by SOAR-19
+4_investigation_steps:
+- Compare failure and success sources
+- Check whether the source is in the identity baseline
+- Contact the user out-of-band
+- Search for post-logon activity (HUNT-ID-02, HUNT-MS-02)
+5_severity_classification:
+  critical: privileged identity, critical asset, confirmed data access, or correlated J-rule
+  high: confirmed malicious activity on non-critical asset
+  medium: suspicious, unconfirmed
+  low: policy deviation without malicious indicators
+6_business_impact: Credential misuse may expose the user's data and access.
+7_containment_options:
+- SOAR-11 revoke session
+- SOAR-12 suspend account
+8_required_approval: Independent approver (role 'approver', not the requester); approval expires after 30 minutes.
+  Indicator-based justification requires an active indicator with confidence >= 80.
+9_remediation: Remove the root cause in the identity domain via approved change; update baselines/allowlists only
+  with justification.
+10_recovery: Reverse temporary containment (inverse operation) once remediation is verified; restore service.
+11_independent_verification: SOAR-20 re-observes target state through an independent read path; a different analyst
+  signs off.
+12_escalation_criteria:
+- Response job ends rolled_back/escalated
+- Scope includes privileged identities or critical assets
+- Evidence of data leaving the organisation
+- Approval not obtainable within SLA
+13_evidence_preservation: Collect via evidence service (SHA-256, write-once storage, chain of custody); verify hashes
+  before export.
+14_closure_criteria:
+- disposition recorded
+- '>=1 evidence record'
+- verification passed (true positive)
+- or authorized escalated closure by administrator with justification
+15_post_incident_review:
+- timeline review
+- detection gaps
+- SOAR-22 hardening recommendations (proposed, not auto-applied)
+- rule tuning notes
+verification_class: SIMULATED
